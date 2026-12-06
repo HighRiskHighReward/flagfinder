@@ -49,3 +49,15 @@ Every athlete has a pod (pinnie color: Red, Blue, Green, White) run by one train
 - No body-type rating. Position fit uses tests and ratings only.
 - Real use needs a backend, family and coach logins, parental consent, and a text/email service.
   Store jersey number, first name + last initial, division, age group, position and one parent contact. Never birthdates.
+
+## HR² platform (HQ + athlete app)
+- **Head → HQ** (owner only): a home screen with tiles for Camps, Personal training, Group training, Recruiting and Workout plans; today's verse and quote; a composer that sends to all athletes, one group or one athlete's app; and live athlete activity.
+  - *Personal* / *Groups*: client cards (plan, workouts this week, recruiting-profile ring). A client profile has plan assignment, testing with Verify / Save as verified, a recruiter evaluation, a message to the athlete and private notes. Groups have a group plan and a group message.
+  - *Recruiting*: filter by class year; GPA, 40, profile %, school list; a one-page **Recruiter view** with a "copy for an email" button.
+  - *Plans*: plan builder (name, weeks, level, progression note, days, add/remove exercises, save) and a 26-exercise library (what, how, cues, why).
+- **App** (`#app`, athlete or parent mode): **Today** (fuel, Coach Niko's messages, today's workout, profile ring, next roadmap step, reminders) · **Train** (assigned plan, library) · **Progress** (9 measurables with trend lines and a verified or self-reported label, result logging, workout history) · **Recruit** (athletic, academics, film & stats, character and contacts; target schools with status; 9th–12th-grade college roadmap linking to official NCAA, College Board and FAFSA sites) · **Fuel** (KJV scripture, sourced quotes from legends, HR² words for real moments, themes, favorites, reminders).
+- Quotes carry their documented source (commercial, book, speech, epitaph); unclear origins are labeled "attributed". Scripture is the King James Version (public domain).
+- Storage rules: inbox, evaluations, plans and assignments are owner-write; app data (`app/`) is written by athletes and parents.
+
+## Path to the real app
+This prototype keeps every athlete's data readable by anyone with page access, so use fictional athletes only. The live version needs: per-family accounts (athlete + parent) with each athlete's data private to that family and HR²; parental consent (COPPA under 13); the athlete choosing what a recruiter link shows; push notifications (installable PWA or native app); email/text sending from the HR² domain; and payments and licensing for other trainers.
