@@ -77,3 +77,25 @@ This prototype keeps every athlete's data readable by anyone with page access, s
 - **Game log**: position-specific stats (QB, RB, WR, TE, OL, DL, LB, DB, flag C and Rusher), season totals, and checks that completions ≤ attempts and the score matches the result. Shown on the recruiter view and in the copied profile.
 - **Urgent stats reminder**: after a Game event, or on fall weekends with no game logged, the athlete gets an urgent banner, a three-tone chime and a strong vibration pattern (sound plays after the first tap, as browsers require).
 - **HQ → Live Growth**: publish per athlete. The college view shows verified-vs-self-reported testing charts over time, workouts per week (8 weeks), the last game and season totals, film, evaluation, academics, a coach growth note, and "Copy update for coaches". In the launch version, each athlete gets a private link a coach can open without logging in.
+
+## Round 10: portal links, Position Academy, Get Ahead, Recruit Mail
+
+- **Portal links.** Each link opens one portal with the other tabs hidden: `#athlete-app`, `#parent-app`, `#trainer-app`, `#head-app`. HQ → *Links & name* has copy buttons, and lets the head trainer set the name the app uses (e.g. "Coach Thomas"). The head portal still checks `isOwner`. Anyone opening a link needs access to the artifact. The launch app gives each portal its own sign-in.
+- **Position Academy** (athlete app → Train → Academy). Covers QB, RB, WR, TE, OL, DL, OLB, MLB, CB, SS, FS, K, P and ATH. Each position has:
+  - what college coaches look for;
+  - lessons on stance and alignment, footwork, technique and the player's job (+10 XP each);
+  - rules to know, with a note that rules differ by level;
+  - common mistakes;
+  - linked Motion Lab drills;
+  - a quiz that explains wrong answers;
+  - a follow-along animated figure. New animations: three-point stance, two-point stance and kicking approach.
+- **AI Coach** (`sample` capability). Sends no athlete name, only grade and position. It answers in plain words under 120 words, uses high-school rules, never diagnoses injuries, and falls back to the HR² playbook when AI isn't available.
+- **Get Ahead** (Recruit tab). 4 steps per grade, 6th–12th: body, skill, school & mind, character. +15 XP each.
+- **Recruit Mail** (HQ only):
+  - 7 templates: intro, season, academic, new film, camp follow-up, testing & growth, thank-you.
+  - Every position, in two voices: the head trainer, or the athlete.
+  - 5 recipient roles (position coach, recruiting coordinator, GM / personnel, head coach, area recruiter), each with its own closing question.
+  - Auto-filled from verified measurables, season totals, the last game, academics (respecting the athlete's share settings), the film link and a "what to watch" line for the position.
+  - Copy, open in an email app, or log as sent (saved to `hq/maillog`).
+  - Owner-only contact book (`hq/contacts`) with title, role, email, official source link and the month it was verified. Seeded with one verified example (Brian Nance, Texas Tech).
+- **Not included:** an automatically updated directory of every FBS/FCS staff member. There's no reliable free source, and scraping athletics sites breaks their terms. Add contacts from official staff pages, or license a coach-contact data service for the launch app.
