@@ -447,10 +447,56 @@ body.has-tbar .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .app{max-width:560px;margin:0 auto;display:grid;gap:16px}
 .app>*{min-width:0}
 .app-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.abar{position:fixed;left:0;right:0;bottom:0;z-index:34;background:var(--hdr-bg);border-top:2px solid #D4C618;display:grid;grid-template-columns:repeat(5,1fr);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.abar{position:fixed;left:0;right:0;bottom:0;z-index:34;background:var(--hdr-bg);border-top:2px solid #D4C618;display:grid;grid-template-columns:repeat(6,1fr);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
 .abar button{background:none;border:0;color:#A6A499;display:grid;justify-items:center;gap:2px;font-size:.68rem;font-weight:700;letter-spacing:.04em;padding:6px 2px}
 .abar button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .abar button[aria-current="page"]{color:#D4C618}
+.abar button{font-size:.62rem}
+.mindhero .mgtop{position:relative;display:flex;gap:14px;align-items:center;margin-top:10px}
+.mgring{--p:0;width:86px;height:86px;flex:none;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,var(--bg) 78%,transparent 80% 100%),conic-gradient(#D4C618 calc(var(--p)*1%),rgba(255,255,255,.12) 0)}
+.mgring b{font-family:Audiowide,Poppins,sans-serif;font-size:1.5rem;color:#D4C618;line-height:1}.mgring small{font-size:.6rem;color:var(--muted);letter-spacing:.04em}
+.mgring.big{width:132px;height:132px;margin:6px auto}.mgring.big b{font-size:2.4rem}.mgring.sm{width:52px;height:52px}.mgring.sm b{font-size:1rem}
+.mgpromo{display:flex;gap:14px;align-items:center;border-color:rgba(212,198,24,.45)}
+.mgtoday{display:grid;gap:8px;margin-top:10px}.mgstep{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card2,rgba(255,255,255,.04));border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:inherit}.mgstep>span:nth-child(2){flex:1}.mgstep small{display:block;color:var(--muted);font-size:.75rem}.mgstep.on{border-color:#D4C618}.mgstep .mchk{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;border:2px solid rgba(255,255,255,.3);font-weight:800;font-size:.8rem}.mgstep.on .mchk{background:#D4C618;border-color:#D4C618;color:#111}
+.mgpils{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.mgpil-h{display:flex;justify-content:space-between;align-items:baseline}.mgpil-h .num{color:#D4C618;font-weight:800}
+.mggrid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}@media(min-width:560px){.mggrid{grid-template-columns:1fr 1fr}}
+.mgcard{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card2,rgba(255,255,255,.04));border:1px solid var(--line);border-radius:12px;padding:12px;color:inherit;min-height:64px}
+.mgic{width:40px;height:40px;flex:none;border-radius:10px;display:grid;place-items:center;background:rgba(212,198,24,.12);color:#D4C618;font-size:1.2rem;font-weight:900}
+.mgtx{flex:1;min-width:0}.mgtx b{display:block}.mgtx small{display:block;color:var(--muted);font-size:.75rem}.mgmeta{display:block;font-size:.72rem;color:#D4C618;font-weight:700;margin-top:2px}.mgspark{width:64px;height:18px;flex:none}
+.mgarea{padding:4px 0 18px}.mgintro{display:grid;gap:12px}.mgwhat{font-size:1.1rem;font-weight:700}.mgbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.mgbox p{margin-top:4px}.mgbox.gold{border-color:rgba(212,198,24,.5);background:rgba(212,198,24,.06)}
+.mgbig{width:100%;min-height:52px;font-size:1.05rem}
+.mghud{display:grid;gap:6px;margin-bottom:10px;font-size:.8rem;font-weight:700;color:var(--muted)}
+.mgfield,.mgcv{width:100%;max-width:420px;display:block;margin:0 auto;border-radius:12px;touch-action:none;aspect-ratio:340/300;height:auto}
+.mgq{text-align:center;font-weight:700;margin:10px 0 8px;min-height:1.4em}
+.mgopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mgopts.four{grid-template-columns:repeat(4,1fr)}
+.mgopt{min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--card2,rgba(255,255,255,.05));color:inherit;font-weight:800;font-size:1rem}
+.mgopt.good,.mgrt.good{background:#1f5a2c;border-color:#4FB85A;color:#fff}.mgopt.bad,.mgrt.bad{background:#5a1f25;border-color:#F05A67;color:#fff}
+.mgkey{margin-top:10px;font-size:.9rem;border-left:3px solid #D4C618;padding-left:10px}
+.mgroutes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.mgrt{display:grid;justify-items:center;gap:2px;padding:6px 2px;border-radius:10px;border:1px solid var(--line);background:var(--card2,rgba(255,255,255,.05));color:inherit;font-size:.68rem;font-weight:700}.mgrt svg{width:30px;height:34px}
+.mgpulse{animation:mgpulse 1s ease-in-out infinite}@keyframes mgpulse{50%{opacity:.25}}
+.mgstage{height:200px;border-radius:14px;background:#0f2416;display:grid;place-items:center;position:relative;overflow:hidden}.mgstage.tall{height:170px}
+.mgcue{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-size:3rem;font-weight:900;color:#555;border:3px solid #333;text-align:center;line-height:1.1}
+.mgcue.go{background:#D4C618;color:#111;border-color:#fff}.mgcue.no{background:#F05A67;color:#fff;border-color:#fff}.mgcue.fake{background:#444;color:#ddd}
+.mgcue.good,.mgcue.bad{font-size:.95rem;width:auto;height:auto;padding:14px 18px;border-radius:12px;border:0}.mgcue.good{background:#1f5a2c;color:#fff}.mgcue.bad{background:#5a1f25;color:#fff}
+.mglr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.mglr button{min-height:76px;border-radius:14px;border:1px solid var(--line);background:var(--card2,rgba(255,255,255,.06));color:inherit;font-weight:900;font-size:1.1rem;touch-action:manipulation;user-select:none;-webkit-user-select:none}.mglr button:active{background:rgba(212,198,24,.25)}
+.mgsnap{height:300px;border-radius:16px;background:#151515;border:2px solid #333;display:grid;place-content:center;text-align:center;gap:6px;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer}
+.mgsnap b{font-family:Audiowide,Poppins,sans-serif;font-size:2.6rem}.mgsnap small{color:var(--muted)}
+.mgsnap.go{background:#1f7a3a;border-color:#4FB85A}.mgsnap.go b{color:#fff;font-size:3.4rem}.mgsnap.fake{background:#7a1f28;border-color:#F05A67}.mgsnap.good{border-color:#4FB85A}.mgsnap.good b{color:#4FB85A}.mgsnap.bad{border-color:#F05A67}.mgsnap.bad b{color:#F05A67;font-size:1.8rem}
+.mgzones{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#0f2416;border-radius:14px;padding:8px;max-width:420px;margin:0 auto}
+.mgz{aspect-ratio:1.25;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:rgba(255,255,255,.55);font-size:.7rem;font-weight:700;touch-action:manipulation}
+.mgz.lit{background:#D4C618;color:#111;border-color:#fff}.mgz.bad{background:#F05A67;color:#fff}
+.mgrule{text-align:center;font-weight:900;font-size:1.05rem;padding:8px;border-radius:10px;background:rgba(255,255,255,.06);margin-bottom:10px}.mgrule.hot{background:#D4C618;color:#111}
+.mgarrow{position:absolute;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:150px;height:74px;background:#F1F0EA;color:#111;font-weight:900;font-size:1.25rem}
+.mgarrow.c{left:50%}.mgarrow.l{left:28%}.mgarrow.r{left:72%}
+.mgarrow.pl{clip-path:polygon(0 50%,32% 0,32% 25%,100% 25%,100% 75%,32% 75%,32% 100%)}.mgarrow.pr{clip-path:polygon(100% 50%,68% 0,68% 25%,0 25%,0 75%,68% 75%,68% 100%)}
+.mgarrow span{position:relative}.mgarrow.pl span{left:8%}.mgarrow.pr span{left:-8%}
+.flash-good{box-shadow:inset 0 0 0 3px #4FB85A}.flash-bad{box-shadow:inset 0 0 0 3px #F05A67}
+.mgbreath{display:grid;justify-items:center;gap:10px;padding:20px 0}.mgcirc{width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(212,198,24,.55),rgba(212,198,24,.08) 70%);border:2px solid #D4C618;transform:scale(.45);transition:transform 4s ease-in-out}.mgbreath b{font-size:1.4rem}
+.mgrep{border:1px solid rgba(212,198,24,.5);border-radius:14px;padding:18px;margin-bottom:12px;background:rgba(212,198,24,.05)}.mgrep p{font-size:1.15rem;line-height:1.5;font-weight:600}
+.mgres{display:grid;gap:12px;text-align:center}.mgdone{font-size:3rem;color:#4FB85A}.mgstats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.mgstats span{display:grid;min-width:84px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;font-size:.72rem;color:var(--muted)}.mgstats b{font-size:1.1rem;color:var(--fg,#fff)}
+.mgres-msg{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05)}.mgres-msg.ok{background:rgba(79,184,90,.15)}.mgres-msg.warn{background:rgba(240,90,103,.12)}
+.mgres .mgbox{text-align:left}.mgbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.mgbtns .btn{min-height:46px}
+@media (prefers-reduced-motion:reduce){.mgpulse{animation:none}}
 body.has-abar main{padding-bottom:100px}
 body.has-abar .toast{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 .exrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
@@ -1135,7 +1181,7 @@ function openSheet(id){
   renderSheet(); $('#sheet').hidden=false; document.body.style.overflow='hidden';
   setTimeout(function(){var f=$('#sheetClose');if(f)f.focus();},30);
 }
-function closeSheet(){$('#sheet').hidden=true;document.body.style.overflow='';draft=null;}
+function closeSheet(){if(typeof mgStop==='function')mgStop();$('#sheet').hidden=true;document.body.style.overflow='';draft=null;}
 function rubric(t,v,carried){return v?(carried?'Last session: <b>'+v+'</b> · '+esc(t.r[v-1])+'. Tap to confirm or change.':'<b>'+v+' · </b>'+esc(t.r[v-1])):'Tap 1–5. 3 = solid for this age group.';}
 function rateRow(t){var v=draft.r[t.id],cr=!!draft.c[t.id];return '<div class="rate" data-tid="'+t.id+'"><div class="rate-h"><b>'+t.name+'</b><span>'+t.d+'</span></div><div class="scale" role="group" aria-label="'+t.name+' rating">'+[1,2,3,4,5].map(function(k){var on=v===k&&!cr;return '<button type="button" data-act="rate" data-tid="'+t.id+'" data-v="'+k+'" class="'+(on?'on':(v===k&&cr?'carry':''))+'" aria-pressed="'+on+'">'+k+'</button>';}).join('')+'</div><p class="rub" id="rub_'+t.id+'">'+rubric(t,v,cr)+'</p></div>';}
 function workChips(){
@@ -2635,6 +2681,7 @@ function renderClient(){
    '<div class="sheet-sec"><h3>Equipment & consistency</h3><div class="chips">'+equipOf(d).map(function(k){return '<span class="chip">'+((EQUIP.filter(function(x){return x[0]===k;})[0]||[k,k])[1])+'</span>';}).join('')+'</div><p class="note">'+missedThisMonth(c,d)+' missed workouts so far this month · '+((d.photos||[]).length)+' photos · '+filmsOf(d).length+' film links</p></div>'+'<div class="sheet-sec"><h3>Workout plan</h3><div class="field"><label for="ca_plan">Assigned plan</label><select id="ca_plan" data-pick="assign-c" data-c="'+c.id+'"><option value=""'+(cur?'':' selected')+'>'+(c.grp?'Use group plan':'Default plan')+' ('+esc(pl.name)+')</option>'+allPlans().map(function(p){return '<option value="'+p.id+'"'+(p.id===cur?' selected':'')+'>'+esc(p.name)+'</option>';}).join('')+'</select></div><p class="note">'+pl.days.map(function(x){return x.dow+': '+x.title;}).join(' · ')+'</p></div>'+
    '<div class="sheet-sec"><h3>Testing</h3><div class="tbl-wrap"><table style="min-width:0"><thead><tr><th>Test</th><th>Latest</th><th>Best</th><th></th></tr></thead><tbody>'+mrows+'</tbody></table></div>'+
      '<div class="formgrid" style="align-items:end"><div class="field"><label for="cv_k">Log a verified result</label><select id="cv_k">'+MET.map(function(m){return '<option value="'+m.k+'">'+m.name+' ('+m.unit+')</option>';}).join('')+'</select></div><div class="field"><label for="cv_v">Value</label><input id="cv_v" type="number" step="0.01" inputmode="decimal"></div><div><button type="button" class="btn" data-act="cvlog" style="width:100%">Save as verified</button></div></div></div>'+
+   (function(){var mr=mindRating(d),ms=mindOf(d).s,wk=ms.filter(function(x){return x.at>Date.now()-7*86400000;}).length;return '<div class="sheet-sec"><h3>Mind Gym</h3><div class="chips"><span class="chip gold">Mind Rating '+(mr==null?'—':mr)+'</span><span class="chip">'+wk+' sessions this week</span><span class="chip">'+mindStreak(d)+' day streak</span></div><p class="note">'+Object.keys(MPIL).map(function(p){var v=mindPillar(d,p);return MPIL[p][0]+' '+(v==null?'—':v);}).join(' · ')+' · Coverage Read level '+mgLv(d,'cover')+' · Route Recall level '+mgLv(d,'routes')+'</p></div>';})()+
    '<div class="sheet-sec"><h3>Recruiting</h3><p>'+ringSm(cp.pct,'Profile')+' <span class="note" style="vertical-align:middle">Missing: '+(cp.missing.join(', ')||'nothing')+'</span></p>'+
      '<div class="field"><label for="ce_text">Your evaluation (shows on the recruiter view)</label><textarea id="ce_text" maxlength="800" placeholder="What a college coach should know: work ethic, coachability, upside, character.">'+esc(ev.text||'')+'</textarea></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-acc" data-act="saveeval">Save evaluation</button><button type="button" class="btn" data-act="recview" data-id="'+c.id+'">Open recruiter view</button></div></div>'+
    '<div class="sheet-sec"><h3>Message '+esc(first(c.name))+'</h3><div class="field"><label for="cm_text">Shows on their Today screen</label><textarea id="cm_text" maxlength="500" placeholder="Great work this week. Keep stacking days."></textarea></div><div><button type="button" class="btn" data-act="cmsend">Send to '+esc(first(c.name))+'</button></div></div>'+
@@ -2642,7 +2689,7 @@ function renderClient(){
    '<div class="sheet-f"><button type="button" class="btn" data-act="close">Close</button></div>';
   rebuild($('#sheetP'),html);
 }
-var ICO={today:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',train:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>',progress:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/></svg>',recruit:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l10 5-10 5L2 9z"/><path d="M6 11.5V16c3 2.2 9 2.2 12 0v-4.5"/></svg>',fuel:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3-1-3 0-5 0-7z"/></svg>'};
+var ICO={mind:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V3z"/><path d="M15 3a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-1V3z"/></svg>',today:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',train:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>',progress:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/></svg>',recruit:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l10 5-10 5L2 9z"/><path d="M6 11.5V16c3 2.2 9 2.2 12 0v-4.5"/></svg>',fuel:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3-1-3 0-5 0-7z"/></svg>'};
 /* ---------- HR² athlete & parent app ---------- */
 var DOWS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 function todayPlanDay(pl){var t=new Date().getDay();for(var k=0;k<7;k++){var dw=DOWS[(t+k)%7];for(var i=0;i<pl.days.length;i++){if(pl.days[i].dow===dw)return {i:i,today:k===0,dow:dw};}}return {i:0,today:false,dow:pl.days[0].dow};}
@@ -2652,12 +2699,310 @@ function fuelCard(f,favs,small){
   if(f.who)return '<div class="fuel">'+heart+'<p>“'+esc(f.text)+'”</p><cite>'+esc(f.who)+(small?'':'<small>'+esc(f.src)+'</small>')+'</cite></div>';
   return '<div class="fuel hr">'+heart+'<div class="eyebrow">'+esc(f.title)+'</div><p>'+esc(f.text)+'</p><cite>HR² Sports Performance</cite></div>';
 }
+/* ===================== MIND GYM: perceptual-cognitive games + mental skills ===================== */
+var MGAMES=[
+ {id:'cover',name:'Coverage Read',p:'vision',ic:'👁',t:'Pattern recognition',
+  what:'See the defense for a split second. Name the coverage.',
+  why:'Elite QBs and DBs are not faster. They see the key sooner: how many safeties are deep and how deep the corners play. This is the skill that separates experts most in research.',
+  how:'Watch the defense. When it disappears, pick the coverage. The picture gets shorter every level. From level 7 the defense rotates after the snap.',
+  tip:'Count the safeties first: 0, 1 or 2 deep. Then check the corners: pressed, squatting or bailing.'},
+ {id:'routes',name:'Route Recall',p:'memory',ic:'🧠',t:'Visual memory + chunking',
+  what:'Study the play. Rebuild every route from memory.',
+  why:'Experts remember real plays far better than random dots because they group routes into concepts ("Smash", "Flood"). Learning the concept name makes the whole play stick.',
+  how:'Memorize the routes before the clock runs out. Then answer which route each receiver ran. From level 7 you study two plays in a row, like a coach\'s script.',
+  tip:'Say the concept name in your head. Read the play left to right, the same way every time.'},
+ {id:'read',name:'Read & React',p:'react',ic:'↔',t:'Choice reaction + not biting',
+  what:'Break the way the ball carrier commits. Never bite on a fake.',
+  why:'Reaction time on a light barely changes with training. Making the right choice fast, and holding still on a fake, does improve. That is inhibition.',
+  how:'Tap LEFT or RIGHT for a gold arrow. Red means pump fake: do not touch anything. From level 4 a head fake flashes first. Wait for the gold commit.',
+  tip:'Read the hips, not the head. Hips do not lie.'},
+ {id:'eyes',name:'Eyes Up',p:'vision',ic:'◎',t:'Peripheral vision',
+  what:'Read the middle and spot the open man at the edge, at the same time.',
+  why:'Training your useful field of view helps you take in more of the field in one look. QBs need it to find the open receiver. Defenders need it to spot crossers.',
+  how:'Remember the number in the middle and where the gold open receiver flashed. The flash gets faster each level and decoys appear.',
+  tip:'Keep your eyes soft on the middle. Do not chase the flash with your eyes.'},
+ {id:'script',name:'Progression Memory',p:'memory',ic:'▦',t:'Working memory span',
+  what:'Remember the read order. Repeat it.',
+  why:'Working memory holds the play call, the snap count and your read while the play speeds up. A longer span means fewer missed assignments.',
+  how:'Watch the field zones light up in order, then tap them back in the same order. Each correct play adds one more read. From level 8, tap them in reverse.',
+  tip:'Chunk the zones in pairs: "deep left, short middle".'},
+ {id:'track',name:'Track the Receivers',p:'vision',ic:'⦿',t:'Multiple-object tracking',
+  what:'Lock onto your men while everyone moves.',
+  why:'Tracking several moving players at once is what DBs, linebackers and QBs do every snap. Elite athletes keep more players in view at higher speed.',
+  how:'Remember the gold players. They turn white and everyone moves. When they stop, tap the ones you tracked.',
+  tip:'Do not chase one player with your eyes. Look at the middle of the group.'},
+ {id:'snap',name:'Snap Count',p:'react',ic:'⚡',t:'Get-off + false-start control',
+  what:'Explode on HIKE. Stay frozen on the hard count.',
+  why:'Getting off on the snap is a timing skill. Holding still through a hard count is impulse control, and it saves your team penalties.',
+  how:'Wait for the green HIKE, then tap anywhere as fast as you can. A red HUT is a hard count: do not move.',
+  tip:'Relax your hands. Tension makes you slower and jumpier.'},
+ {id:'audible',name:'Audible',p:'composure',ic:'⇄',t:'Focus + switching rules',
+  what:'Follow the rule, even when the picture lies. Switch fast when the audible comes.',
+  why:'Ignoring distractions and switching plans in a moment are executive functions. Researchers have linked them to playmaking in elite young athletes.',
+  how:'Tap the side the current rule tells you: follow the ARROW, or follow the WORD. When "AUDIBLE!" flashes, the rule flips. You have 30 seconds.',
+  tip:'Say the rule quietly to yourself: "arrow, arrow, arrow".'},
+ {id:'breathe',name:'Reset Breath',p:'composure',ic:'◯',skill:1,t:'Calm down in 60 seconds',
+  what:'One minute of paced breathing to reset before a big moment.',
+  why:'Slow breathing with a long exhale lowers your heart rate and calms nerves. Elite athletes use it between plays and before kicks.',
+  how:'Follow the circle. Box breathing: in 4, hold 4, out 4, hold 4. Or the sigh: two breaths in through the nose, then a long breath out.',
+  tip:'Use it before tests, games and free throws too.'},
+ {id:'reps',name:'Mental Reps',p:'composure',ic:'✦',skill:1,t:'Visualization',
+  what:'Two minutes of guided mental reps for your position.',
+  why:'Picturing the skill uses many of the same brain pathways as doing it. It works best in first person, with real feelings, sounds and game speed.',
+  how:'Read each step, close your eyes and live it. Tap Next when you finish each rep.',
+  tip:'See it from your own eyes, at full speed, and always finish with success.'}
+];
+var MPIL={react:['React','Speed and discipline'],memory:['Memory','Plays, routes, reads'],vision:['Field vision','See more, faster'],composure:['Composure','Clear mind under pressure']};
+var MPOS={QB:['cover','eyes','script'],WR:['routes','read','track'],RB:['read','eyes','snap'],TE:['routes','cover','read'],OL:['snap','script','read'],DL:['snap','read','track'],OLB:['read','cover','snap'],MLB:['cover','read','script'],LB:['cover','read','script'],SS:['cover','track','read'],FS:['cover','track','eyes'],CB:['track','read','cover'],DB:['cover','track','read'],ATH:['read','routes','cover'],K:['audible','snap','script'],P:['audible','snap','script']};
+function MG_(id){return MGAMES.filter(function(g){return g.id===id;})[0];}
+function mindOf(d){var m=(d&&d.mind)||{};return {s:m.s||[],lv:m.lv||{},bank:m.bank||[],routine:m.routine||''};}
+function mgSess(d,g){return mindOf(d).s.filter(function(x){return x.g===g;});}
+function mgRating(d,g){var s=mgSess(d,g).filter(function(x){return x.rt!=null;}).slice(-5);return s.length?Math.max.apply(null,s.map(function(x){return x.rt;})):null;}
+function mgLv(d,g){return Math.min(10,mindOf(d).lv[g]||1);}
+function mindDays(d,n){var ks={},from=Date.now()-n*86400000;mindOf(d).s.forEach(function(x){if(x.at>=from)ks[dkey(x.at)]=1;});return Object.keys(ks).length;}
+function mindStreak(d){var ks={};mindOf(d).s.forEach(function(x){ks[dkey(x.at)]=1;});var n=0,t=Date.now();if(!ks[dkey(t)])t-=86400000;while(ks[dkey(t)]){n++;t-=86400000;}return n;}
+function mindPillar(d,p){var r=MGAMES.filter(function(g){return g.p===p&&!g.skill;}).map(function(g){return mgRating(d,g.id);}).filter(function(v){return v!=null;});
+  if(p==='composure'){var sk=mindOf(d).s.filter(function(x){return (x.g==='breathe'||x.g==='reps')&&x.at>Date.now()-14*86400000;}).length;if(sk)r.push(Math.min(100,40+sk*10));}
+  return r.length?Math.round(r.reduce(function(a,b){return a+b;},0)/r.length):null;}
+function mindRating(d){var v=Object.keys(MPIL).map(function(p){return mindPillar(d,p);}).filter(function(x){return x!=null;});return v.length?Math.round(v.reduce(function(a,b){return a+b;},0)/v.length):null;}
+function mindToday(c){var g=MPOS[c.pos]||MPOS.ATH;return g.concat(['breathe']);}
+function mgSpark(vals){if(vals.length<2)return '';var w=64,h=18,mx=100,pts=vals.map(function(v,i){return (i*(w/(vals.length-1))).toFixed(1)+','+(h-v/mx*h).toFixed(1);}).join(' ');return '<svg class="mgspark" viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="#D4C618" stroke-width="1.6"/></svg>';}
+function mgWho(){return cliById(state.appWho)||CLIENTS[0];}
+function appMind(c,d){
+  var mr=mindRating(d),st=mindStreak(d),m=mindOf(d),wk=m.s.filter(function(x){return x.at>Date.now()-7*86400000;}).length,td=dkey(Date.now()),fn=first(c.name);
+  var doneToday=function(g){return m.s.some(function(x){return x.g===g&&dkey(x.at)===td;});},today=mindToday(c),tdone=today.filter(doneToday).length;
+  var card=function(g){var G=MG_(g),r=mgRating(d,g),lv=mgLv(d,g),hist=mgSess(d,g).filter(function(x){return x.rt!=null;}).slice(-8).map(function(x){return x.rt;});
+    return '<button type="button" class="mgcard" data-act="mind" data-g="'+g+'"><span class="mgic" aria-hidden="true">'+G.ic+'</span><span class="mgtx"><b>'+G.name+'</b><small>'+G.t+'</small><span class="mgmeta">'+(G.skill?(mgSess(d,g).length?mgSess(d,g).length+' done':'Mental skill'):'Level '+lv+(r!=null?' · best '+r:''))+'</span></span>'+(G.skill?'':mgSpark(hist))+'</button>';};
+  var pil=Object.keys(MPIL).map(function(p){var v=mindPillar(d,p);return '<div class="mgpil"><div class="mgpil-h"><b>'+MPIL[p][0]+'</b><span class="num">'+(v==null?'—':v)+'</span></div><div class="bar2"><i style="width:'+(v||0)+'%"></i></div><small class="note">'+MPIL[p][1]+'</small></div>';}).join('');
+  var sec=function(p,title){return '<div class="card"><div class="card-h"><h3>'+title+'</h3><span class="muted">'+MPIL[p][1]+'</span></div><div class="mggrid">'+MGAMES.filter(function(g){return g.p===p;}).map(function(g){return card(g.id);}).join('')+'</div></div>';};
+  var bank=m.bank.slice(-4).reverse();
+  return '<section class="pcard mindhero"><div class="eyebrow" style="position:relative">Mind Gym · HR² sports science</div><h1 style="font-size:clamp(1.6rem,6vw,2.3rem)">Train your <span class="gold-txt">instincts</span></h1>'+
+    '<div class="mgtop"><div class="mgring" style="--p:'+(mr||0)+'"><b>'+(mr==null?'—':mr)+'</b><small>Mind Rating</small></div><div class="statrow" style="flex:1"><span><b class="gold-txt">'+st+'</b>day streak</span><span><b class="gold-txt">'+wk+'</b>this week</span><span><b class="gold-txt">'+tdone+'/'+today.length+'</b>today</span></div></div>'+
+    (mr==null?'<p class="note" style="position:relative;margin-top:8px">Play any game once to set your baseline. Your rating comes from your best of the last 5 sessions in each game.</p>':'')+'</section>'+
+    '<div class="card update"><div class="card-h"><div><div class="eyebrow">Today\'s mind workout · '+esc(c.pos)+' · about 6 minutes</div><h3 style="margin-top:4px">'+(tdone>=today.length?'Mind work done. Locked in.':'Three games and one reset breath')+'</h3></div></div><div class="mgtoday">'+
+      today.map(function(g,i){var G=MG_(g),ok=doneToday(g);return '<button type="button" class="mgstep'+(ok?' on':'')+'" data-act="mind" data-g="'+g+'"><span class="mchk">'+(ok?'✓':(i+1))+'</span><span><b>'+G.name+'</b><small>'+G.t+'</small></span><span class="chip gold">'+(ok?'Again':'Play')+'</span></button>';}).join('')+'</div></div>'+
+    '<div class="card"><div class="card-h"><h3>Your mind profile</h3><span class="muted">0–100</span></div><div class="mgpils">'+pil+'</div></div>'+
+    sec('vision','See the field')+sec('memory','Remember the play')+sec('react','React')+sec('composure','Composure')+
+    '<div class="card"><div class="card-h"><h3>My pre-snap routine</h3><span class="muted">Same every play</span></div><p class="note">Elite athletes use the same short routine before every rep. It pulls your focus back to right now. Use 3 steps, for example: <b>breathe out · eyes on my key · "explode"</b>.</p><div class="field" style="margin-top:8px"><label for="mg_rt">My routine</label><input id="mg_rt" maxlength="80" value="'+esc(m.routine)+'" placeholder="e.g. Exhale · eyes on the safety · trust it"></div><button type="button" class="btn" data-act="mgroutine" style="margin-top:8px">Save routine</button></div>'+
+    '<div class="card"><div class="card-h"><h3>Confidence bank</h3><span class="chip gold">'+m.bank.length+' saved</span></div><p class="note">Confidence mostly comes from proof: things you have already done well. Add one win a day, on the field, in the weight room or in class. Read your bank before games.</p><div class="field" style="margin-top:8px"><label for="mg_win">Today\'s win</label><input id="mg_win" maxlength="120" placeholder="e.g. Read Cover 2 and hit the hole shot in 7-on-7"></div><button type="button" class="btn btn-acc" data-act="mgwin" style="margin-top:8px">Deposit win</button>'+
+      (bank.length?'<ul class="list" style="margin-top:10px">'+bank.map(function(b){return '<li><span>'+esc(b.t)+'</span><span class="note">'+ago(b.at)+'</span></li>';}).join('')+'</ul>':'')+'</div>'+
+    '<details class="card fam"><summary><span><b>The science: what makes elite instincts</b><small>Why these games, and what they can and cannot do</small></span><span class="chip gold">Read</span></summary><div class="stack" style="gap:10px;margin-top:10px">'+
+      '<p><b>Elite athletes see it sooner. Their reflexes are not much faster.</b> Simple reaction time is similar in experts and beginners. Experts win by anticipation: they read early cues like hips, shoulders and safety depth, and they recognize patterns. They look at fewer spots and stay on each one longer. That is why most games here use football pictures.</p>'+
+      '<p><b>Memory works in chunks.</b> Experienced players remember a real play much better than random dots, because they store it as one idea ("Smash"). Learn the concept names and whole plays stick.</p>'+
+      '<p><b>Holding still and switching fast.</b> Not biting on fakes, and changing plans on an audible, are executive functions. Researchers have linked them to elite young players.</p>'+
+      '<p><b>Honest limits.</b> Brain games mostly make you better at the game itself. The more a drill looks like your sport, the more it carries over. Use these with film study and real reps on the field, not instead of them.</p>'+
+      '<p><b>The mental side.</b> Breathing, self-talk, visualization and routines help with focus and nerves. Confidence grows from saved proof of what you have done: that is your confidence bank.</p>'+
+      '<p><b>How much.</b> 6–12 minutes, 3–5 days a week, when you are fresh. Not right after a max-effort lift. Sleep 8–10 hours: a Stanford study found college athletes reacted faster and shot better when they slept more.</p>'+
+      '<p class="note">Research behind this: Mann et al. 2007, perceptual-cognitive expertise meta-analysis; Vestberg et al. 2012, executive function in elite soccer players; Faubert 2013, multiple-object tracking in pro athletes; Simons et al. 2016, review of brain-training transfer; Mah et al. 2011, sleep extension in college basketball; Bandura, sources of self-efficacy.</p>'+
+    '</div></details>'+
+    '<p class="note" style="text-align:center;margin:6px 0 4px">'+esc(fn)+'\'s mind sessions stay on this athlete profile and earn +10 XP each. '+esc(HEAD)+' can see your Mind Rating.</p>';
+}
+/* ---------- game engine ---------- */
+var MG=null;
+function mgRnd(a,b){return a+Math.random()*(b-a);}
+function mgPick(a){return a[Math.floor(Math.random()*a.length)];}
+function mgShuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function mgStop(){if(!MG)return;(MG.tm||[]).forEach(clearTimeout);if(MG.raf)cancelAnimationFrame(MG.raf);MG.tm=[];MG.raf=0;MG.dead=1;}
+function mgT(fn,ms){var me=MG,id=setTimeout(function(){if(MG!==me||me.dead||$('#sheet').hidden)return;fn();},ms);me.tm.push(id);return id;}
+function mgA(){return document.getElementById('mgArea');}
+function openMind(g,lv){mgStop();var d=appDoc(mgWho().id);MG={g:g,lv:lv||mgLv(d,g),tm:[],ph:'intro'};sheetKind='mind';mgShell();mgIntro();$('#sheet').hidden=false;document.body.style.overflow='hidden';setTimeout(function(){var f=$('#sheetClose');if(f)f.focus();},30);}
+function mgShell(){var G=MG_(MG.g);$('#sheetP').innerHTML='<div class="sheet-h"><div><div class="eyebrow">Mind Gym · '+MPIL[G.p][0]+'</div><h2 id="sheetTitle" style="font-size:1.15rem">'+G.ic+' '+G.name+'</h2></div><button type="button" class="btn" id="sheetClose" data-act="close" aria-label="Close">✕</button></div><div class="sheet-sec"><div id="mgArea" class="mgarea"></div></div>';}
+function mgIntro(){
+  var G=MG_(MG.g),d=appDoc(mgWho().id),un=mgLv(d,MG.g),r=mgRating(d,MG.g),A=mgA();MG.ph='intro';
+  var lvSel=G.skill?'':'<div class="field"><label for="mgLvSel">Level (you have unlocked '+un+' of 10)</label><select id="mgLvSel">'+[1,2,3,4,5,6,7,8,9,10].map(function(n){return '<option value="'+n+'"'+(n===MG.lv?' selected':'')+(n>un?' disabled':'')+'>Level '+n+(n>un?' · locked':'')+'</option>';}).join('')+'</select></div>';
+  A.innerHTML='<div class="mgintro"><p class="mgwhat">'+esc(G.what)+'</p>'+
+    '<div class="mgbox"><div class="eyebrow">How to play</div><p>'+esc(G.how)+'</p></div>'+
+    '<div class="mgbox"><div class="eyebrow">Why it matters</div><p>'+esc(G.why)+'</p></div>'+
+    '<div class="mgbox gold"><div class="eyebrow">Coach\'s tip</div><p>'+esc(G.tip)+'</p></div>'+
+    (G.skill?'':'<p class="note">Score 80% or better to unlock the next level. Your best: <b>'+(r==null?'no score yet':r+' / 100')+'</b>.</p>')+lvSel+
+    '<button type="button" class="btn btn-acc mgbig" data-act="mgstart">'+(G.skill?'Start':'Start level '+MG.lv)+'</button></div>';
+}
+function mgStart(){var sel=document.getElementById('mgLvSel');if(sel)MG.lv=+sel.value;MG.ph='play';MG.res=[];MG.t0=Date.now();({cover:gCover,routes:gRoutes,read:gRead,eyes:gEyes,script:gScript,track:gTrack,snap:gSnap,audible:gAudible,breathe:gBreathe,reps:gReps})[MG.g]();}
+function mgDiff(lv){return 60+4*lv;}
+function mgFinish(o){
+  if(!MG||MG.dead)return;MG.ph='done';var G=MG_(MG.g),c=mgWho(),d=appDoc(c.id),m=mindOf(d),lv=MG.lv,un=mgLv(d,MG.g);
+  var acc=o.acc==null?null:Math.max(0,Math.min(1,o.acc)),rt=o.rt!=null?Math.max(0,Math.min(100,Math.round(o.rt))):(acc==null?null:Math.round(acc*mgDiff(lv)));
+  var pass=acc!=null&&acc>=.8,newUn=un;if(pass&&lv>=un&&un<10)newUn=un+1;
+  var sess={g:MG.g,at:Date.now(),lv:lv,rt:rt,acc:acc==null?null:Math.round(acc*100),x:o.x||null,by:state.amode||'athlete'};
+  var lvs=Object.assign({},m.lv);lvs[MG.g]=newUn;var best=mgRating(d,MG.g);
+  appSet(c.id,{mind:{s:m.s.concat([sess]).slice(-300),lv:lvs,bank:m.bank,routine:m.routine}});
+  var A=mgA();if(!A)return;
+  var msg=G.skill?'<p class="mgres-msg ok">Done. That counts toward your composure score.</p>':pass?(newUn>un?'<p class="mgres-msg ok"><b>Level '+lv+' mastered.</b> Level '+newUn+' unlocked.</p>':'<p class="mgres-msg ok"><b>Mastered.</b> '+(lv<un?'Try your top level, '+un+'.':lv>=10?'Top level. Elite.':'')+'</p>'):acc>=.5?'<p class="mgres-msg">So close. <b>80%</b> unlocks the next level. Run it back.</p>':'<p class="mgres-msg warn"><b>Reteach:</b> '+esc(G.tip)+(lv>1?' Drop to level '+(lv-1)+' to rebuild, then come back.':'')+'</p>';
+  A.innerHTML='<div class="mgres">'+(rt!=null?'<div class="mgring big" style="--p:'+rt+'"><b>'+rt+'</b><small>score</small></div>':'<div class="mgdone">✓</div>')+
+    '<div class="mgstats">'+(acc!=null?'<span><b>'+Math.round(acc*100)+'%</b>accuracy</span>':'')+(o.stat||[]).map(function(s){return '<span><b>'+esc(s[0])+'</b>'+esc(s[1])+'</span>';}).join('')+(best!=null&&rt!=null?'<span><b>'+(rt>best?'New best':best)+'</b>'+(rt>best?'+'+(rt-best):'best')+'</span>':'')+'</div>'+
+    msg+(o.learn?'<div class="mgbox gold"><div class="eyebrow">Learn from this rep</div>'+o.learn+'</div>':'')+
+    '<div class="mgbtns"><button type="button" class="btn" data-act="mgagain">Run it back</button>'+(!G.skill&&newUn>lv?'<button type="button" class="btn btn-acc" data-act="mgnext">Level '+(lv+1)+' ›</button>':'')+'<button type="button" class="btn" data-act="close">Done</button></div></div>';
+}
+function mgHud(txt,prog){return '<div class="mghud"><span>'+txt+'</span><div class="bar2"><i style="width:'+Math.round((prog||0)*100)+'%"></i></div></div>';}
+function mgTap(el,fn){el.addEventListener('pointerdown',function(e){e.preventDefault();fn(e);});}
+/* ----- shared field drawing (SVG, yards: x across from center, y downfield from LOS) ----- */
+var FX=170,FY=232,SX=5.6,SY=8.6;
+function mgFp(x,y){return [(FX+x*SX).toFixed(1),(FY-y*SY).toFixed(1)];}
+function fieldSvg(inner,h){var ln='';for(var y=-2;y<=24;y+=5){var p=mgFp(0,y)[1];ln+='<line x1="0" x2="340" y1="'+p+'" y2="'+p+'" stroke="rgba(255,255,255,.13)"/>';}
+  return '<svg class="mgfield" viewBox="0 0 340 '+(h||300)+'" role="img" aria-label="Football field diagram"><defs><marker id="mgarr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#D4C618"/></marker></defs><rect width="340" height="'+(h||300)+'" rx="12" fill="#0f2416"/>'+ln+'<line x1="0" x2="340" y1="'+FY+'" y2="'+FY+'" stroke="rgba(212,198,24,.55)" stroke-width="1.5"/>'+inner+'</svg>';}
+function offLine(){var o='';[-4,-2,0,2,4].forEach(function(x){var p=mgFp(x,-1);o+='<rect x="'+(p[0]-5)+'" y="'+(p[1]-5)+'" width="10" height="10" rx="2" fill="#2a2a2a" stroke="#888"/>';});var q=mgFp(0,-4.5);return o+'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="8" fill="#F1F0EA"/><text x="'+q[0]+'" y="'+(+q[1]+3.5)+'" font-size="8" font-weight="800" text-anchor="middle" fill="#111">QB</text>';}
+function mgPl(x,y,lab,fill,stroke,tc){var p=mgFp(x,y);return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="9" fill="'+(fill||'#F1F0EA')+'" stroke="'+(stroke||'none')+'" stroke-width="2"/><text x="'+p[0]+'" y="'+(+p[1]+3.6)+'" font-size="9" font-weight="800" text-anchor="middle" fill="'+(tc||'#111')+'">'+lab+'</text>';}
+/* ----- 1. Coverage Read ----- */
+var COVS={C0:{n:'Cover 0',k:'No deep safety, corners pressed, extra rushers. Throw hot and fast: slants, quick outs.'},C1:{n:'Cover 1',k:'One deep safety, corners pressed in man. Win your 1-on-1: slants, fades, crossers.'},C2:{n:'Cover 2',k:'Two deep safeties, corners squat short. Attack the hole between corner and safety: Smash corner, seams.'},C3:{n:'Cover 3',k:'One deep safety, corners bail to deep thirds. Attack underneath and the seams: curl-flat, flood.'},C4:{n:'Cover 4',k:'Two safeties near 10 yards, corners off and deep. Four deep zones: throw underneath, curls and drives.'}};
+function covDef(cv,flip){var j=function(){return mgRnd(-.8,.8);},s=flip?-1:1,D=[];
+  [-6,-2,2,6].forEach(function(x){D.push(['v',x+j()*.3,1]);});
+  var cD={C0:1,C1:1.5,C2:5,C3:7.5,C4:8.5}[cv],cX={C0:0,C1:0,C2:1.8,C3:-.5,C4:0}[cv];
+  D.push(['C',-22-cX+j(),cD+j()*.6]);D.push(['C',22+cX+j(),cD+j()*.6]);
+  D.push(['N',14*s+j(),(cv==='C0'||cv==='C1'?2:5.5)+j()*.5]);
+  var lb=cv==='C0'?2.5:5;D.push(['L',-4+j(),lb+j()*.4]);D.push(['L',3+j(),lb+j()*.4]);
+  if(cv==='C0'){D.push(['S',-7*s+j(),6+j()]);D.push(['S',8*s+j(),5.5+j()]);}
+  if(cv==='C1'){D.push(['S',j(),14+j()]);D.push(['S',8*s+j(),7.5+j()]);}
+  if(cv==='C2'){D.push(['S',-12+j(),12.5+j()]);D.push(['S',12+j(),12.5+j()]);}
+  if(cv==='C3'){D.push(['S',j(),14+j()]);D.push(['S',9*s+j(),8+j()]);}
+  if(cv==='C4'){D.push(['S',-9+j(),10+j()*.6]);D.push(['S',9+j(),10+j()*.6]);}
+  return D;}
+function covSvg(D,label){var o=offLine()+mgPl(-22,0,'X')+mgPl(22,0,'Z')+mgPl(14*(D.flip?-1:1),0,'H');
+  D.forEach(function(p){var q=mgFp(p[1],p[2]);o+=p[0]==='v'?'<text x="'+q[0]+'" y="'+(+q[1]+4)+'" font-size="13" font-weight="800" text-anchor="middle" fill="#F05A67">V</text>':'<text x="'+q[0]+'" y="'+(+q[1]+5)+'" font-size="14" font-weight="900" text-anchor="middle" fill="#F05A67" stroke="#0f2416" stroke-width=".6">'+p[0]+'</text>';});
+  if(label)o+='<text x="12" y="20" font-size="11" font-weight="800" fill="#D4C618">'+label+'</text>';
+  return fieldSvg(o);}
+function gCover(){var lv=MG.lv,N=10,i=0,ok=0,miss=[],pool=lv<=2?['C2','C3']:lv<=4?['C1','C2','C3']:['C0','C1','C2','C3','C4'],exp=Math.max(.55,3.2-lv*.28),A=mgA();
+  var rep=function(){if(i>=N){var learn=miss.length?miss.filter(function(m,ix){return miss.indexOf(m)===ix;}).slice(0,3).map(function(m){return '<p><b>'+COVS[m].n+':</b> '+esc(COVS[m].k)+'</p>';}).join(''):'<p>Perfect reads. Keep counting safeties first, then check corner depth.</p>';mgFinish({acc:ok/N,stat:[[exp.toFixed(1)+'s','look time']],learn:learn});return;}
+    var cv=mgPick(pool),flip=Math.random()<.5,rot=lv>=7&&Math.random()<.6,pre=rot?(cv==='C3'||cv==='C1'?'C2':'C3'):null,D=covDef(cv,flip);D.flip=flip;
+    var show=function(){A.innerHTML=mgHud('Rep '+(i+1)+' of '+N,i/N)+covSvg(D,rot?'AFTER THE SNAP':'')+'<p class="mgq">Read it…</p>';mgT(ask,exp*1000);};
+    if(pre){var P=covDef(pre,flip);P.flip=flip;A.innerHTML=mgHud('Rep '+(i+1)+' of '+N,i/N)+covSvg(P,'PRE-SNAP')+'<p class="mgq">Watch the safeties…</p>';mgT(show,1200);}else show();
+    function ask(){var off=fieldSvg(offLine()+mgPl(-22,0,'X')+mgPl(22,0,'Z')+mgPl(14*(flip?-1:1),0,'H'));
+      A.innerHTML=mgHud('Rep '+(i+1)+' of '+N,i/N)+off+'<p class="mgq">'+(rot?'What did it rotate to?':'What\'s the coverage?')+'</p><div class="mgopts">'+pool.map(function(k){return '<button type="button" class="mgopt" data-v="'+k+'">'+COVS[k].n+'</button>';}).join('')+'</div>';
+      Array.prototype.forEach.call(A.querySelectorAll('.mgopt'),function(b){mgTap(b,function(){if(MG.lock)return;MG.lock=1;var v=b.getAttribute('data-v'),good=v===cv;if(good)ok++;else miss.push(cv);b.classList.add(good?'good':'bad');if(!good){var cb=A.querySelector('.mgopt[data-v="'+cv+'"]');if(cb)cb.classList.add('good');}
+        var k=document.createElement('p');k.className='mgkey';k.innerHTML='<b>'+COVS[cv].n+'.</b> '+esc(COVS[cv].k);A.appendChild(k);mgT(function(){MG.lock=0;i++;rep();},good?1100:2300);});});}
+  };rep();}
+/* ----- 2. Route Recall ----- */
+var RT={Flat:[[0,0],[1,1.5],[7,3]],Slant:[[0,0],[0,3],[-7,10]],Hitch:[[0,0],[0,6],[-1,5]],Out:[[0,0],[0,10],[7,10]],Curl:[[0,0],[0,11],[-1.5,9.5]],Dig:[[0,0],[0,12],[-12,12]],Corner:[[0,0],[0,10],[6.5,17]],Post:[[0,0],[0,10],[-6,18]],Go:[[0,0],[0,20]],Drag:[[0,0],[-1,1.5],[-15,3]]};
+var CONC=[{n:'Smash',d:'Hitch under a corner route: a high-low on the cornerback. Beats Cover 2.',r:[[-22,'Hitch'],[-14,'Corner']]},{n:'Slant-Flat',d:'Quick high-low on the flat defender.',r:[[22,'Slant'],[14,'Flat']]},{n:'Four Verts',d:'Four vertical routes stretch the deep safeties.',r:[[-22,'Go'],[-14,'Go'],[14,'Go'],[22,'Go']]},{n:'Mesh',d:'Two shallow crossers rub off each other. Beats man coverage.',r:[[-14,'Drag'],[14,'Drag'],[-22,'Go'],[22,'Dig']]},{n:'Flood',d:'Three levels to one side: deep, middle, short. Beats Cover 3.',r:[[22,'Go'],[14,'Out'],[-22,'Post']]},{n:'Drive',d:'A shallow crosser under a dig: high-low the linebacker.',r:[[-14,'Drag'],[-22,'Dig'],[22,'Go']]},{n:'Dagger',d:'A seam clears the safety for the dig behind it.',r:[[-14,'Go'],[-22,'Dig'],[22,'Hitch']]},{n:'Curl-Flat',d:'Curl and flat put the flat defender in a bind.',r:[[-22,'Curl'],[-14,'Flat'],[22,'Curl'],[14,'Flat']]},{n:'Post-Corner',d:'Post and corner split a deep safety.',r:[[-22,'Post'],[-14,'Corner'],[22,'Slant']]}];
+var SLOTS=[[-22,'X'],[-14,'H'],[14,'Y'],[22,'Z']];
+function mkPlay(n){var c=mgPick(CONC),used={},rs=[];c.r.forEach(function(p){if(rs.length<n&&!used[p[0]]){used[p[0]]=1;rs.push({x:p[0],r:p[1]});}});
+  mgShuf(SLOTS).forEach(function(s){if(rs.length<n&&!used[s[0]]){used[s[0]]=1;rs.push({x:s[0],r:mgPick(['Go','Hitch','Slant','Out','Curl'])});}});
+  rs.sort(function(a,b){return a.x-b.x;});rs.forEach(function(p){p.lab=SLOTS.filter(function(s){return s[0]===p.x;})[0][1];});return {c:c,rs:rs};}
+function routePts(p){var s=p.x<0?-1:1,yo=p.r==='Drag'?(p.x<0?0:1.4):0;return RT[p.r].map(function(q){return mgFp(p.x+q[0]*s,q[1]+yo);});}
+function playSvg(P,showR,hi){var o=offLine();P.rs.forEach(function(p,k){if(showR){var pts=routePts(p);o+='<polyline points="'+pts.map(function(q){return q.join(',');}).join(' ')+'" fill="none" stroke="#D4C618" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#mgarr)"/>';}
+  o+=mgPl(p.x,0,p.lab,k===hi?'#D4C618':'#F1F0EA',k===hi?'#fff':'none');if(k===hi){var q=mgFp(p.x,0);o+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="15" fill="none" stroke="#D4C618" stroke-width="2" class="mgpulse"/>';}});return fieldSvg(o);}
+function routeIcon(r){var pts=RT[r].map(function(q){return [(14+q[0]*1.5).toFixed(1),(34-q[1]*1.45).toFixed(1)];});return '<svg viewBox="0 0 34 38" aria-hidden="true"><polyline points="'+pts.map(function(q){return q.join(',');}).join(' ')+'" fill="none" stroke="#D4C618" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="14" cy="34" r="3" fill="#F1F0EA"/></svg>';}
+function gRoutes(){var lv=MG.lv,nR=lv<=2?2:lv<=4?3:lv<=6?4:3,script=lv>=7,rounds=script?2:3,study=Math.max(2,7.5-lv*.55)*(script?1:1),A=mgA(),ok=0,tot=0,ri=0,seen=[];
+  var round=function(){if(ri>=rounds){var learn=seen.map(function(P){return '<p><b>'+P.c.n+':</b> '+esc(P.c.d)+'</p>';}).join('');mgFinish({acc:ok/tot,stat:[[study.toFixed(1)+'s','study time'],[ok+'/'+tot,'routes']],learn:learn});return;}
+    var plays=script?[mkPlay(nR+(lv>=9?1:0)),mkPlay(nR)]:[mkPlay(nR)];seen=seen.concat(plays);var si=0;
+    var studyOne=function(){if(si>=plays.length){quiz(0,0);return;}var P=plays[si],t0=Date.now();
+      A.innerHTML=mgHud((script?'Script '+(ri+1)+' · play '+(si+1)+' of 2':'Play '+(ri+1)+' of '+rounds)+' · memorize',0)+playSvg(P,true,-1)+'<p class="mgq">'+(lv<=4?'<span class="chip gold">'+P.c.n+'</span> ':'')+'Lock it in…</p>';
+      var tick=function(){var f=(Date.now()-t0)/(study*1000);var bar=A.querySelector('.mghud i');if(bar)bar.style.width=Math.min(100,f*100)+'%';if(f>=1){si++;studyOne();}else mgT(tick,100);};mgT(tick,100);};
+    var quiz=function(pi,k){var P=plays[pi];if(!P){ri++;round();return;}if(k>=P.rs.length){quiz(pi+1,0);return;}tot++;
+      A.innerHTML=mgHud((script?'Play '+(pi+1)+' · ':'')+'Receiver '+(k+1)+' of '+P.rs.length,k/P.rs.length)+playSvg(P,false,k)+'<p class="mgq">What did <b>'+P.rs[k].lab+'</b> run'+(script?' on play '+(pi+1):'')+'?</p><div class="mgroutes">'+Object.keys(RT).map(function(r){return '<button type="button" class="mgrt" data-v="'+r+'">'+routeIcon(r)+'<span>'+r+'</span></button>';}).join('')+'</div>';
+      Array.prototype.forEach.call(A.querySelectorAll('.mgrt'),function(b){mgTap(b,function(){if(MG.lock)return;MG.lock=1;var good=b.getAttribute('data-v')===P.rs[k].r;if(good)ok++;b.classList.add(good?'good':'bad');if(!good){var cb=A.querySelector('.mgrt[data-v="'+P.rs[k].r+'"]');if(cb)cb.classList.add('good');}mgT(function(){MG.lock=0;quiz(pi,k+1);},good?500:1300);});});};
+    studyOne();};round();}
+/* ----- 3. Read & React ----- */
+function gRead(){var lv=MG.lv,N=16,i=0,ok=0,rts=[],bites=0,win=Math.max(520,1250-lv*70),pNo=Math.min(.4,.18+lv*.022),A=mgA();
+  A.innerHTML=mgHud('Rep 1 of '+N,0)+'<div class="mgstage" id="mgSt"><div class="mgcue" id="mgCue"></div></div><div class="mglr"><button type="button" id="mgL">◀ LEFT</button><button type="button" id="mgR">RIGHT ▶</button></div>';
+  var cue=document.getElementById('mgCue'),st=null;
+  var press=function(side){if(!st||st.done)return;if(st.phase!=='go'){if(st.phase==='fake'){st.done=1;cue.className='mgcue bad';cue.textContent='Bit on the fake';mgT(next,700);}return;}
+    st.done=1;var rt=performance.now()-st.t;if(st.no){bites++;cue.className='mgcue bad';cue.textContent='Pump fake! Hold.';}else if(side===st.dir){ok++;rts.push(rt);cue.className='mgcue good';cue.textContent=Math.round(rt)+' ms';}else{cue.className='mgcue bad';cue.textContent='Wrong way';}mgT(next,600);};
+  mgTap(document.getElementById('mgL'),function(){press('L');});mgTap(document.getElementById('mgR'),function(){press('R');});
+  var next=function(){i++;if(i>=N){var avg=rts.length?rts.reduce(function(a,b){return a+b;},0)/rts.length:0,acc=ok/N;mgFinish({acc:acc,rt:acc*(50+3*lv)+(avg?Math.max(0,Math.min(20,(750-avg)/12)):0),stat:[[avg?Math.round(avg)+' ms':'—','avg decision'],[String(bites),'bites on fakes']],learn:bites?'<p>You bit on '+bites+' fake'+(bites>1?'s':'')+'. Elite defenders read the hips and wait for the commit. Head, eyes and shoulders can lie. The hips can\'t.</p>':'<p>Zero bites. That is disciplined eyes.</p>'});return;}rep();};
+  var rep=function(){var hud=A.querySelector('.mghud span');if(hud)hud.textContent='Rep '+(i+1)+' of '+N;A.querySelector('.mghud i').style.width=(i/N*100)+'%';
+    var dir=Math.random()<.5?'L':'R',no=Math.random()<pNo;st={phase:'wait',dir:dir,no:no};cue.className='mgcue';cue.textContent='•';
+    mgT(function(){var fake=lv>=4&&Math.random()<.5;var go=function(){st.phase='go';st.t=performance.now();cue.className='mgcue '+(no?'no':'go');cue.textContent=dir==='L'?'◀':'▶';
+        mgT(function(){if(st.done)return;st.done=1;if(no){ok++;cue.className='mgcue good';cue.textContent='Disciplined ✓';}else{cue.className='mgcue bad';cue.textContent='Too slow';}mgT(next,550);},win);};
+      if(fake){st.phase='fake';cue.className='mgcue fake';cue.textContent=dir==='L'?'▶':'◀';mgT(function(){if(!st.done)go();},Math.max(140,260-lv*10));}else go();},mgRnd(500,1100));};
+  rep();}
+/* ----- 4. Eyes Up ----- */
+function gEyes(){var lv=MG.lv,N=10,i=0,ok=0,flash=Math.max(70,460-lv*40),dec=lv>=4?Math.min(5,lv-2):0,A=mgA();
+  var spots=[];for(var k=0;k<8;k++){var a=k*Math.PI/4-Math.PI/2;spots.push([170+Math.cos(a)*130,150+Math.sin(a)*112]);}
+  var svg=function(inner){return '<svg class="mgfield" viewBox="0 0 340 300" role="img" aria-label="Field of view drill"><rect width="340" height="300" rx="12" fill="#0f2416"/><circle cx="170" cy="150" r="3" fill="rgba(255,255,255,.4)"/>'+inner+'</svg>';};
+  var rep=function(){if(i>=N){mgFinish({acc:ok/N,stat:[[flash+' ms','flash']],learn:'<p>Keep your eyes centered and let the edges come to you. QBs call this "seeing the whole picture". It lets you find the open man without staring him down.</p>'});return;}
+    var num=1+Math.floor(Math.random()*9),tgt=Math.floor(Math.random()*8),ds=mgShuf([0,1,2,3,4,5,6,7].filter(function(x){return x!==tgt;})).slice(0,dec);
+    A.innerHTML=mgHud('Rep '+(i+1)+' of '+N,i/N)+svg('<text x="170" y="160" font-size="30" font-weight="900" text-anchor="middle" fill="#F1F0EA">+</text>')+'<p class="mgq">Eyes on the middle…</p>';
+    mgT(function(){var o='<text x="170" y="162" font-size="34" font-weight="900" text-anchor="middle" fill="#F1F0EA">'+num+'</text>';o+='<circle cx="'+spots[tgt][0]+'" cy="'+spots[tgt][1]+'" r="13" fill="#D4C618"/><text x="'+spots[tgt][0]+'" y="'+(spots[tgt][1]+4)+'" font-size="9" font-weight="900" text-anchor="middle" fill="#111">WR</text>';
+      ds.forEach(function(k){o+='<text x="'+spots[k][0]+'" y="'+(spots[k][1]+6)+'" font-size="18" font-weight="900" text-anchor="middle" fill="#F05A67">X</text>';});
+      A.querySelector('svg').outerHTML=svg(o);
+      mgT(function(){A.querySelector('svg').outerHTML=svg('<text x="170" y="162" font-size="34" font-weight="900" text-anchor="middle" fill="#555">#</text>'+spots.map(function(s){return '<text x="'+s[0]+'" y="'+(s[1]+6)+'" font-size="16" text-anchor="middle" fill="#3a5a44">▒</text>';}).join(''));
+        mgT(function(){var opts=mgShuf([num].concat(mgShuf([1,2,3,4,5,6,7,8,9].filter(function(x){return x!==num;})).slice(0,3)));
+          A.querySelector('.mgq').textContent='What number was in the middle?';var box=document.createElement('div');box.className='mgopts four';box.innerHTML=opts.map(function(n){return '<button type="button" class="mgopt" data-v="'+n+'">'+n+'</button>';}).join('');A.appendChild(box);
+          Array.prototype.forEach.call(box.querySelectorAll('.mgopt'),function(b){mgTap(b,function(){if(MG.lock)return;var g1=+b.getAttribute('data-v')===num;b.classList.add(g1?'good':'bad');box.remove();
+            A.querySelector('.mgq').textContent='Where was the open receiver?';A.querySelector('svg').outerHTML=svg('<text x="170" y="162" font-size="34" font-weight="900" text-anchor="middle" fill="'+(g1?'#4FB85A':'#F05A67')+'">'+num+'</text>'+spots.map(function(s,k){return '<circle class="mgspot" data-k="'+k+'" cx="'+s[0]+'" cy="'+s[1]+'" r="20" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.35)"/>';}).join(''));
+            Array.prototype.forEach.call(A.querySelectorAll('.mgspot'),function(c){mgTap(c,function(){if(MG.lock)return;MG.lock=1;var g2=+c.getAttribute('data-k')===tgt;c.setAttribute('fill',g2?'#4FB85A':'#F05A67');if(!g2){var cc=A.querySelector('.mgspot[data-k="'+tgt+'"]');if(cc)cc.setAttribute('fill','#4FB85A');}if(g1&&g2)ok++;mgT(function(){MG.lock=0;i++;rep();},g1&&g2?500:1100);});});});});
+        },350);},flash);},mgRnd(600,1000));};
+  rep();}
+/* ----- 5. Progression Memory ----- */
+var ZN=['Deep left','Deep middle','Deep right','Mid left','Mid middle','Mid right','Short left','Short middle','Short right'];
+function gScript(){var lv=MG.lv,len=lv>=5?4:3,strikes=0,best=0,rev=lv>=8,on=Math.max(300,620-lv*30),A=mgA(),target=4+Math.ceil(lv/2);
+  var grid=function(hi,cls){return '<div class="mgzones">'+ZN.map(function(z,k){return '<button type="button" class="mgz'+(k===hi?' '+(cls||'lit'):'')+'" data-k="'+k+'"><span>'+z+'</span></button>';}).join('')+'</div>';};
+  var round=function(){if(strikes>=2){var acc=Math.min(1,best/target);mgFinish({acc:acc,rt:Math.min(100,acc*mgDiff(lv)+Math.max(0,best-target)*3),stat:[[String(best),'longest read'],[String(target),'goal for this level']],learn:'<p>Goal at level '+lv+': '+target+' reads in a row. Elite QBs hold the play call, the snap count and a 3–5 read progression while the play speeds up. Chunking reads into pairs helps.</p>'});return;}
+    var seq=[];for(var k=0;k<len;k++){var z;do{z=Math.floor(Math.random()*9);}while(seq.length&&z===seq[seq.length-1]);seq.push(z);}
+    A.innerHTML=mgHud((rev?'Reverse · ':'')+len+' reads · strikes '+strikes+'/2',Math.min(1,best/target))+'<div class="mgfieldwrap">'+grid(-1)+'</div><p class="mgq">Watch the order…</p>';var s=0;
+    var show=function(){if(s>=seq.length){input();return;}A.querySelector('.mgfieldwrap').innerHTML=grid(seq[s]);mgT(function(){A.querySelector('.mgfieldwrap').innerHTML=grid(-1);s++;mgT(show,180);},on);};mgT(show,600);
+    var input=function(){var want=rev?seq.slice().reverse():seq,p=0;A.querySelector('.mgq').textContent=rev?'Tap them in REVERSE order':'Tap them in order';
+      var bind=function(){Array.prototype.forEach.call(A.querySelectorAll('.mgz'),function(b){mgTap(b,function(){if(MG.lock)return;var k=+b.getAttribute('data-k');if(k===want[p]){p++;b.classList.add('lit');mgT(function(){b.classList.remove('lit');},160);if(p>=want.length){MG.lock=1;best=Math.max(best,len);len++;A.querySelector('.mgq').textContent='✓ Correct. One more read.';mgT(function(){MG.lock=0;round();},700);}}
+        else{MG.lock=1;strikes++;b.classList.add('bad');var cb=A.querySelector('.mgz[data-k="'+want[p]+'"]');if(cb)cb.classList.add('lit');A.querySelector('.mgq').textContent='Missed read. Strike '+strikes+'.';mgT(function(){MG.lock=0;round();},1100);}});});};bind();};};
+  round();}
+/* ----- 6. Track the Receivers (MOT) ----- */
+function gTrack(){var lv=MG.lv,n=8+Math.floor(lv/3),k=Math.min(5,2+Math.floor((lv-1)/3)),sp=55+lv*13,dur=5+lv*.3,rounds=3,ri=0,hit=0,A=mgA(),W=340,H=300,dpr=Math.min(2,window.devicePixelRatio||1);
+  var round=function(){if(ri>=rounds){mgFinish({acc:hit/(k*rounds),stat:[[k+' of '+n,'tracked'],[Math.round(sp)+'','speed']],learn:'<p>Soft eyes on the middle of the group work better than chasing one player. DBs use this to keep the QB, their man and the crosser in view at once.</p>'});return;}
+    A.innerHTML=mgHud('Round '+(ri+1)+' of '+rounds+' · track '+k,ri/rounds)+'<canvas class="mgcv" width="'+W*dpr+'" height="'+H*dpr+'" aria-label="Moving players"></canvas><p class="mgq">Remember the gold players…</p>';
+    var cv=A.querySelector('canvas'),g=cv.getContext('2d');g.scale(dpr,dpr);
+    var P=[];for(var q=0;q<n;q++){var a=Math.random()*6.283,x,y,tries=0;do{x=mgRnd(30,W-30);y=mgRnd(30,H-30);tries++;}while(tries<50&&P.some(function(o){return Math.hypot(o.x-x,o.y-y)<40;}));P.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t:q<k,sel:false});}
+    var ph='show',t0=performance.now(),last=t0,picked=0;
+    var draw=function(){g.fillStyle='#0f2416';g.fillRect(0,0,W,H);g.strokeStyle='rgba(255,255,255,.12)';for(var yy=40;yy<H;yy+=50){g.beginPath();g.moveTo(0,yy);g.lineTo(W,yy);g.stroke();}
+      P.forEach(function(p){var gold=(ph==='show'&&p.t)||(ph==='reveal'&&p.t);g.beginPath();g.arc(p.x,p.y,13,0,6.283);g.fillStyle=gold?'#D4C618':'#F1F0EA';g.fill();
+        if(p.sel){g.lineWidth=3;g.strokeStyle=ph==='reveal'?(p.t?'#4FB85A':'#F05A67'):'#2BC4BC';g.stroke();}});};
+    var step=function(now){if(!MG||MG.dead)return;var dt=Math.min(.05,(now-last)/1000);last=now;
+      if(ph==='move'){P.forEach(function(p){if(Math.random()<.02){var a=Math.atan2(p.vy,p.vx)+mgRnd(-.9,.9);p.vx=Math.cos(a)*sp;p.vy=Math.sin(a)*sp;}p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.x<14){p.x=14;p.vx=Math.abs(p.vx);}if(p.x>W-14){p.x=W-14;p.vx=-Math.abs(p.vx);}if(p.y<14){p.y=14;p.vy=Math.abs(p.vy);}if(p.y>H-14){p.y=H-14;p.vy=-Math.abs(p.vy);}});
+        for(var a1=0;a1<P.length;a1++)for(var b1=a1+1;b1<P.length;b1++){var dx=P[b1].x-P[a1].x,dy=P[b1].y-P[a1].y,dd=Math.hypot(dx,dy);if(dd<26&&dd>0){var nx=dx/dd,ny=dy/dd,va=P[a1].vx*nx+P[a1].vy*ny,vb=P[b1].vx*nx+P[b1].vy*ny;if(va-vb>0){P[a1].vx+=(vb-va)*nx;P[a1].vy+=(vb-va)*ny;P[b1].vx+=(va-vb)*nx;P[b1].vy+=(va-vb)*ny;}}}
+        if(now-t0>dur*1000){ph='pick';A.querySelector('.mgq').textContent='Tap the '+k+' players you tracked';}}
+      if(ph==='show'&&now-t0>2200){ph='move';t0=now;A.querySelector('.mgq').textContent='Track them…';}
+      draw();if(ph!=='reveal')MG.raf=requestAnimationFrame(step);};
+    MG.raf=requestAnimationFrame(step);
+    mgTap(cv,function(e){if(ph!=='pick')return;var r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height,best=null,bd=30;P.forEach(function(p){var dd=Math.hypot(p.x-x,p.y-y);if(dd<bd&&!p.sel){bd=dd;best=p;}});if(!best)return;best.sel=true;picked++;if(best.t)hit++;draw();
+      if(picked>=k){ph='reveal';draw();var got=P.filter(function(p){return p.sel&&p.t;}).length;A.querySelector('.mgq').textContent=got+' of '+k+' correct';mgT(function(){ri++;round();},1300);}});
+  };round();}
+/* ----- 7. Snap Count ----- */
+function gSnap(){var lv=MG.lv,N=8,i=0,rts=[],fs=0,miss=0,pFake=lv>=2?Math.min(.45,.15+lv*.03):0,A=mgA(),st=null;
+  A.innerHTML=mgHud('Snap 1 of '+N,0)+'<div class="mgsnap" id="mgSnap" role="button" aria-label="Tap on HIKE"><b>READY</b><small>Tap anywhere in this box on HIKE</small></div>';
+  var box=document.getElementById('mgSnap'),set=function(c,t,s){box.className='mgsnap '+c;box.innerHTML='<b>'+t+'</b><small>'+(s||'')+'</small>';};
+  mgTap(box,function(){if(!st)return;if(st.ph==='go'){st.ph='x';var rt=performance.now()-st.t;rts.push(rt);set('good',Math.round(rt)+' ms',rt<300?'Explosive':'Good');mgT(next,800);}
+    else if(st.ph==='set'||st.ph==='fake'){st.ph='x';fs++;set('bad','FALSE START','5 yards. Wait for HIKE.');(st.tms||[]).forEach(clearTimeout);mgT(snap,1100);}});
+  var next=function(){i++;if(i>=N){var s=rts.slice().sort(function(a,b){return a-b;}),med=s.length?s[Math.floor(s.length/2)]:0,acc=Math.max(0,(N-miss-fs)/N);
+      mgFinish({acc:acc,rt:(med?Math.max(0,Math.min(100,(520-med)/2.6)):0)-fs*8-miss*6,stat:[[med?Math.round(med)+' ms':'—','median get-off'],[String(fs),'false starts']],learn:fs?'<p>'+fs+' false start'+(fs>1?'s':'')+'. Lock your eyes on the cue. Breathe out during "SET". The hard count only works on players who guess.</p>':'<p>No false starts. The hard count can\'t touch you.</p>'});return;}snap();};
+  var snap=function(){var hud=A.querySelector('.mghud span');hud.textContent='Snap '+(i+1)+' of '+N;A.querySelector('.mghud i').style.width=(i/N*100)+'%';
+    st={ph:'set',tms:[]};set('','SET…','Hold still');var wait=mgRnd(1100,lv>=5?3800:2600),fake=Math.random()<pFake;
+    if(fake)st.tms.push(mgT(function(){if(st.ph!=='set')return;st.ph='fake';set('fake','HUT!','Hard count. Don\'t move.');st.tms.push(mgT(function(){if(st.ph==='fake'){st.ph='set';set('','SET…','');}},650));},wait*.5));
+    st.tms.push(mgT(function(){if(st.ph!=='set')return;st.ph='go';st.t=performance.now();set('go','HIKE!','');st.tms.push(mgT(function(){if(st.ph==='go'){st.ph='x';miss++;set('bad','Late','Too slow off the ball');mgT(next,800);}},1200));},wait+(fake?700:0)));};
+  mgT(snap,700);}
+/* ----- 8. Audible ----- */
+function gAudible(){var lv=MG.lv,T=30000,ok=0,bad=0,rule='ARROW',cnt=0,sw=lv>=3?Math.floor(mgRnd(6,10)):1e9,A=mgA(),t0=performance.now(),cur=null,target=10+Math.round(lv*1.5);
+  A.innerHTML=mgHud('30s',0)+'<div class="mgrule" id="mgRule">Follow the ARROW</div><div class="mgstage tall" id="mgAu"></div><div class="mglr"><button type="button" id="mgL">◀ LEFT</button><button type="button" id="mgR">RIGHT ▶</button></div>';
+  var stg=document.getElementById('mgAu'),rl=document.getElementById('mgRule');
+  var nextT=function(){var arrow=Math.random()<.5?'L':'R',word=Math.random()<(lv<=1?.5:.7)?(arrow==='L'?'R':'L'):arrow,pos=lv>=4?mgPick(['l','c','r']):'c';cur={arrow:arrow,word:word};
+    stg.innerHTML='<div class="mgarrow '+pos+' '+(arrow==='L'?'pl':'pr')+'"><span>'+(word==='L'?'LEFT':'RIGHT')+'</span></div>';};
+  var answer=function(side){if(!cur)return;var want=rule==='ARROW'?cur.arrow:cur.word;if(side===want){ok++;stg.className='mgstage tall flash-good';}else{bad++;stg.className='mgstage tall flash-bad';}setTimeout(function(){stg.className='mgstage tall';},120);
+    cnt++;if(cnt>=sw){cnt=0;sw=Math.floor(mgRnd(6,10));rule=rule==='ARROW'?'WORD':'ARROW';rl.textContent='AUDIBLE! Follow the '+rule;rl.className='mgrule hot';cur=null;stg.innerHTML='';mgT(function(){rl.className='mgrule';nextT();},700);}else nextT();};
+  mgTap(document.getElementById('mgL'),function(){answer('L');});mgTap(document.getElementById('mgR'),function(){answer('R');});
+  var tick=function(){var el=performance.now()-t0,h=A.querySelector('.mghud');if(h){h.querySelector('span').textContent=Math.max(0,Math.ceil((T-el)/1000))+'s · '+ok+' right';h.querySelector('i').style.width=Math.min(100,el/T*100)+'%';}
+    if(el>=T){cur=null;var acc=ok+bad?ok/(ok+bad):0,m=acc*Math.min(1,ok/target);mgFinish({acc:m,rt:m*mgDiff(lv),stat:[[String(ok),'right'],[String(bad),'wrong'],[String(target),'goal']],x:{ok:ok,bad:bad},learn:'<p>Goal at level '+lv+': '+target+' right with 80% accuracy. On the field this is an audible at the line: drop the old plan right away and run the new one with no hesitation.</p>'});return;}mgT(tick,200);};
+  nextT();mgT(tick,200);}
+/* ----- 9. Reset Breath ----- */
+function gBreathe(){var A=mgA();A.innerHTML='<div class="mgbtns" style="justify-content:center"><button type="button" class="btn btn-acc" id="mgBox">Box breathing · 4-4-4-4</button><button type="button" class="btn" id="mgSigh">Calming sigh · 5 breaths</button></div><p class="note" style="text-align:center">About one minute. Sit or stand tall, shoulders down.</p>';
+  var run=function(steps,reps){var r=0,s=0;A.innerHTML='<div class="mgbreath"><div class="mgcirc" id="mgCirc"></div><b id="mgBt">Get ready</b><small id="mgBs"></small></div>';var c=document.getElementById('mgCirc');
+    var go=function(){if(r>=reps){A.innerHTML='<p class="mgq">How do you feel now?</p><div class="mgopts">'+['Locked in','Calmer','About the same'].map(function(f,k){return '<button type="button" class="mgopt" data-v="'+k+'">'+f+'</button>';}).join('')+'</div>';
+        Array.prototype.forEach.call(A.querySelectorAll('.mgopt'),function(b){mgTap(b,function(){mgFinish({acc:null,rt:null,x:{feel:+b.getAttribute('data-v')},stat:[[reps+'','breaths']]});});});return;}
+      var p=steps[s];document.getElementById('mgBt').textContent=p[0];document.getElementById('mgBs').textContent='Breath '+(r+1)+' of '+reps;c.style.transitionDuration=p[1]+'s';c.style.transform='scale('+p[2]+')';
+      mgT(function(){s++;if(s>=steps.length){s=0;r++;}go();},p[1]*1000);};mgT(go,800);};
+  mgTap(document.getElementById('mgBox'),function(){run([['Breathe in',4,1],['Hold',4,1],['Breathe out',4,.45],['Hold',4,.45]],4);});
+  mgTap(document.getElementById('mgSigh'),function(){run([['Breathe in (nose)',2,.85],['Top it off',1,1],['Long breath out',6,.45]],5);});}
+/* ----- 10. Mental Reps ----- */
+var MREPS={QB:['Feel your cleats in the grass. Hear the crowd fade. You are calm and in charge.','Walk to the line. Your eyes go to the safeties: two high. You know where the ball is going.','Call the cadence loud and steady. Feel the ball smack your hands on the snap.','Three-step drop, hitch and throw. See the spiral hit your receiver in stride.','Pressure from your left. Step up, eyes downfield, and fire to the open man.','Hear your teammates cheering. Feel the confidence. You were ready for that.'],
+ WR:['Feel your stance: weight on the front foot, eyes on the ball.','The ball is snapped. Explode off the line. The corner is pressing. Swipe his hands and win.','Sell the vertical for three hard steps, then snap your hips into your break.','Look the ball in, hands as a diamond. Feel the ball land in your fingertips.','Tuck it high and tight and turn upfield. See the sideline and accelerate.','Hear the crowd. You win your matchup every time.'],
+ RB:['Feel the ball tight in your hands. Eyes on the second level.','Press the hole and read the block. Be patient.','The linebacker overflows. Plant and cut back. Feel your cleats grab the turf.','Lower your pads through contact and keep your legs driving.','See the open field. Shift into top speed and finish in the end zone.','Ball secure, head up. You are the hardest player on the field to tackle.'],
+ DB:['Feel your back-pedal stance, low and loose, eyes on your key.','Read the receiver\'s hips. He breaks. You break with him, no wasted steps.','See the ball in the air. Find it, go up and high-point it.','Feel the ball in your hands. Tuck it and look for the end zone.','Next play: reset. Clear head, same focus.','You trust your eyes. They never fool you.'],
+ GEN:['Close your eyes. Breathe out slowly. Feel your feet on the ground.','See yourself warming up with sharp, confident movement.','First play: you explode off the line and do your job perfectly.','A mistake happens. You breathe, say your cue word and reset right away.','Big moment in the fourth quarter. Calm mind, strong body. You make the play.','Feel the pride after the game. You prepared for this.']};
+function gReps(){var c=mgWho(),key=c.pos==='QB'?'QB':c.pos==='WR'||c.pos==='TE'?'WR':c.pos==='RB'?'RB':['CB','SS','FS','DB'].indexOf(c.pos)>=0?'DB':'GEN',S=MREPS[key],k=0,A=mgA();
+  var show=function(){if(k>=S.length){mgFinish({acc:null,rt:null,stat:[[S.length+'','mental reps']]});return;}A.innerHTML=mgHud('Rep '+(k+1)+' of '+S.length,k/S.length)+'<div class="mgrep"><p>'+esc(S[k])+'</p><small class="note">Close your eyes and play it at full speed, in first person. Then tap Next.</small></div><button type="button" class="btn btn-acc mgbig" id="mgNx">'+(k===S.length-1?'Finish':'Next rep')+'</button>';mgTap(document.getElementById('mgNx'),function(){k++;show();});};show();}
 function renderApp(){
   var c=cliById(state.appWho)||CLIENTS[0], d=appDoc(c.id), sec=state.asec||'today', mode=state.amode||'athlete';
   var who='<select id="appWho" data-pick="appWho" aria-label="Demo: choose athlete">'+CLIENTS.map(function(x){return '<option value="'+x.id+'"'+(x.id===c.id?' selected':'')+'>#'+x.num+' '+esc(x.name)+' · '+x.pos+' · '+x.cls+'</option>';}).join('')+'</select>';
   var modeSeg='<div class="seg" role="group" aria-label="Who is using the app"><button type="button" data-act="amode" data-m="athlete" aria-pressed="'+(mode==='athlete')+'">Athlete</button><button type="button" data-act="amode" data-m="parent" aria-pressed="'+(mode==='parent')+'">Parent</button></div>';
-  var body=sec==='workout'?appWorkout(c,d):sec==='train'?appTrain(c,d):sec==='progress'?appProgress(c,d):sec==='recruit'?appRecruit(c,d):sec==='fuel'?appFuel(c,d):appToday(c,d,mode);
-  var tabs=[['today','Today'],['train','Train'],['progress','Progress'],['recruit','Recruit'],['fuel','Fuel']];
+  var body=sec==='workout'?appWorkout(c,d):sec==='train'?appTrain(c,d):sec==='progress'?appProgress(c,d):sec==='recruit'?appRecruit(c,d):sec==='fuel'?appFuel(c,d):sec==='mind'?appMind(c,d):appToday(c,d,mode);
+  var tabs=[['today','Today'],['train','Train'],['mind','Mind'],['progress','Progress'],['recruit','Recruit'],['fuel','Fuel']];
   var bar='<nav class="abar" aria-label="App">'+tabs.map(function(t){var on=sec===t[0]||(sec==='workout'&&t[0]==='today');return '<button type="button" data-act="asec" data-s="'+t[0]+'" aria-current="'+(on?'page':'false')+'">'+ICO[t[0]]+''+t[1]+'</button>';}).join('')+'</nav>';
   return '<div class="app"><div class="app-top"><span class="eyebrow">Demo: switch athlete</span>'+who+modeSeg+'</div>'+
     (mode==='parent'?'<p class="flagban" style="margin-bottom:12px"><b>Parent view.</b> Anything you enter is marked "entered by parent" so coaches know who added it.</p>':'')+body+bar+'</div>';
@@ -2813,7 +3158,7 @@ function missionDone(d,k){var m=missionOf(d,k);return m.move&&m.fuel&&m.grind;}
 function streakOf(d){var n=0,t=Date.now(),day=86400000;if(!missionDone(d,dkey(t)))t-=day;while(n<400&&missionDone(d,dkey(t))){n++;t-=day;}return n;}
 function missionDays(d){return Object.keys(d.missions||{}).filter(function(k){return missionDone(d,k);}).length;}
 var ALEVELS=[[0,'Rookie'],[500,'Starter'],[1200,'Playmaker'],[2200,'Captain'],[3500,'HR² Elite']];
-function appXP(d){var cp=completeness(d).pct;return (d.logs||[]).length*50+missionDays(d)*25+(d.measures||[]).filter(function(m){return m.ver&&m.by==='trainer';}).length*30+(d.listened||[]).length*20+Object.keys(d.checklist||{}).length*15+cp*5+Object.keys(d.ahead||{}).length*15+Object.keys(d.acad||{}).reduce(function(a,k){var x=d.acad[k]||{};return a+Object.keys(x.done||{}).length*10+Object.keys(x.q||{}).length*5;},0);}
+function appXP(d){var cp=completeness(d).pct;return (d.logs||[]).length*50+missionDays(d)*25+(d.measures||[]).filter(function(m){return m.ver&&m.by==='trainer';}).length*30+(d.listened||[]).length*20+Object.keys(d.checklist||{}).length*15+cp*5+Object.keys(d.ahead||{}).length*15+(((d.mind||{}).s)||[]).length*10+Object.keys(d.acad||{}).reduce(function(a,k){var x=d.acad[k]||{};return a+Object.keys(x.done||{}).length*10+Object.keys(x.q||{}).length*5;},0);}
 function appLevel(x){var cur=ALEVELS[0],next=null;ALEVELS.forEach(function(l,i){if(x>=l[0]){cur=l;next=ALEVELS[i+1]||null;}});return {cur:cur,next:next,idx:ALEVELS.indexOf(cur)+1};}
 var ABADGES=[
  {code:'1R',name:'First Rep',how:'Log your first workout',ok:function(d){return (d.logs||[]).length>0;}},
@@ -2825,7 +3170,9 @@ var ABADGES=[
  {code:'3.5',name:'Scholar',how:'GPA of 3.5 or higher',ok:function(d){return +((d.profile||{}).gpa||0)>=3.5;}},
  {code:'DS',name:'Dream Big',how:'Set your dream school',ok:function(d){return !!(d.profile||{}).dream;}},
  {code:'RM',name:'Road Mapped',how:'Finish 5 roadmap steps',ok:function(d){return Object.keys(d.checklist||{}).length>=5;}},
- {code:'EP',name:'On a Mission',how:'Listen to 3 podcast episodes',ok:function(d){return (d.listened||[]).length>=3;}}
+ {code:'EP',name:'On a Mission',how:'Listen to 3 podcast episodes',ok:function(d){return (d.listened||[]).length>=3;}},
+ {code:'MG',name:'Mind Gym',how:'Finish 10 Mind Gym sessions',ok:function(d){return mindOf(d).s.length>=10;}},
+ {code:'IQ',name:'Field General',how:'Reach level 5 in Coverage Read or Route Recall',ok:function(d){return mgLv(d,'cover')>=5||mgLv(d,'routes')>=5;}}
 ];
 // Averages come only from HR² athletes in the platform, never invented national numbers.
 function metAvg(k,filter){var v=CLIENTS.filter(filter||function(){return true;}).map(function(c){var l=latestMet(appDoc(c.id),k);return l?l.v:null;}).filter(function(x){return x!=null;});return v.length?{v:avg(v),n:v.length}:null;}
@@ -2905,6 +3252,7 @@ function appToday(c,d,mode){
     (par&&help.length?'<div class="card update"><div class="eyebrow">This week</div><h3 style="margin-top:6px">How you can help '+esc(fn)+'</h3><ul class="list" style="margin-top:10px">'+help.map(function(h){return '<li><span>'+esc(h)+'</span></li>';}).join('')+'</ul></div>':'')+
     '<div class="card"><div class="card-h"><div><div class="eyebrow">Daily mission · '+done+'/3</div><h3 style="margin-top:4px">'+(done===3?'Mission complete. See you tomorrow.':'Three things. Every day.')+'</h3></div><span class="chip gold">'+st+' day streak</span></div><div class="missions">'+
       mi('move','Move',m.auto?'Workout logged':'Workout, or 10 minutes of recovery and stretching',m.move,m.auto)+mi('fuel','Fuel your mind','Read today\'s verse or quote below',m.fuel)+mi('grind','Grind in class','30 minutes of homework or study',m.grind)+'</div></div>'+
+    (function(){var mr=mindRating(d),tg=mindToday(c),td2=dkey(Date.now()),nd=tg.filter(function(g){return mindOf(d).s.some(function(x){return x.g===g&&dkey(x.at)===td2;});}).length;return '<button type="button" class="card mgpromo" data-act="asec" data-s="mind" style="text-align:left;width:100%"><span class="mgring sm" style="--p:'+(mr||0)+'"><b>'+(mr==null?'—':mr)+'</b></span><span><span class="eyebrow">Mind Gym · '+nd+'/'+tg.length+' today</span><b style="display:block;margin-top:2px">'+(nd>=tg.length?'Mind work done. Locked in.':'Train your instincts: '+MG_(tg[0]).name+' + '+(tg.length-1)+' more')+'</b><small class="note">About 6 minutes · reads, memory, reaction</small></span></button>';})()+
     '<div class="card"><div class="card-h"><h3>Today\'s fuel</h3><button type="button" class="linkbtn" data-act="asec" data-s="fuel">More</button></div><div class="stack" style="gap:10px">'+fuelCard(todayVerse(),favs)+fuelCard(todayQuote(),favs,true)+'</div></div>'+
     (inbox.length?'<div class="card"><div class="card-h"><h3>From '+HEAD+'</h3>'+(unread?'<span class="chip gold">'+unread+' new</span>':'')+'</div><div class="stack" style="gap:10px">'+inbox.map(function(x){return '<div class="mcard'+(x.at>(d.lastRead||0)?' unread':'')+'"><p class="mtext">'+esc(x.text)+'</p><span class="note">'+ago(x.at)+'</span></div>';}).join('')+'</div>'+(unread?'<div style="margin-top:10px"><button type="button" class="btn btn-acc" data-act="aread">Got it</button></div>':'')+'</div>':'')+
     '<div class="card update"><div class="card-h"><div><div class="eyebrow">'+(td.today?'Today':'Next workout · '+td.dow)+'</div><h2 style="margin-top:6px;font-size:1.15rem">'+esc(day.title)+'</h2></div><span class="muted">'+day.ex.length+' exercises</span></div><p class="note">'+day.ex.map(function(id){var e=EX_(id);return e?e.name:'';}).join(' · ')+'</p><div style="margin-top:12px"><button type="button" class="btn btn-acc btn-big" data-act="wostart" data-d="'+td.i+'">'+(par?'Open workout':'Start workout ›')+'</button></div></div>'+
@@ -3473,6 +3821,12 @@ document.addEventListener('click',function(e){
     if(act==='pbday'){var used=cur.days.map(function(x){return x.dow;}),free=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].filter(function(x){return used.indexOf(x)<0;})[0]||'Sat';cur.days.push({dow:free,title:'Day '+(cur.days.length+1),ex:['wgs']});}
     if(act==='pbsave'){sset('plans/'+cur.id,cur);state.pbDraft=null;state.planSel=cur.id;clean('pb_');save();render();toast('Saved "'+cur.name+'"');return;}
     state.pbDraft=cur;state.planSel=cur.id;clean('pb_');render();}
+  else if(act==='mind'){openMind(el.getAttribute('data-g'));}
+  else if(act==='mgstart'){mgStart();}
+  else if(act==='mgagain'){openMind(MG.g,MG.lv);}
+  else if(act==='mgnext'){openMind(MG.g,Math.min(10,MG.lv+1));}
+  else if(act==='mgroutine'){var rc=mgWho(),rm=mindOf(appDoc(rc.id));rm.routine=($('#mg_rt').value||'').trim().slice(0,80);appSet(rc.id,{mind:rm});toast('Routine saved. Use it before every rep.');}
+  else if(act==='mgwin'){var wc0=mgWho(),wt=($('#mg_win').value||'').trim();if(!wt){toast('Write today\'s win first.');return;}var wm=mindOf(appDoc(wc0.id));wm.bank=wm.bank.concat([{t:wt.slice(0,120),at:Date.now()}]).slice(-200);$('#mg_win').value='';appSet(wc0.id,{mind:wm});toast('Win deposited. '+wm.bank.length+' in the bank.');}
   else if(act==='asec'){if(el.getAttribute('data-fty'))state.fuelTy=el.getAttribute('data-fty');state.asec=el.getAttribute('data-s');save();render();window.scrollTo(0,0);}
   else if(act==='amode'){state.amode=el.getAttribute('data-m');save();render();}
   else if(act==='wostart'){state.wo={cid:(cliById(state.appWho)||CLIENTS[0]).id,d:+el.getAttribute('data-d'),done:{}};state.asec='workout';save();render();window.scrollTo(0,0);}

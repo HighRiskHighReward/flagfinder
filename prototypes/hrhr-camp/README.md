@@ -127,3 +127,25 @@ This prototype keeps every athlete's data readable by anyone with page access, s
 - How it works: three.js MeshToonMaterial with a 4-step gradient. Outlines are inverted hulls drawn with a shader that keeps line width constant on screen. Tone mapping is turned off in Hero mode so colors stay clean.
 - The Classic 2D figure and library thumbnails also use the green.
 - Camp and showcase research is in progress: see `RESEARCH_NOTES.md`.
+
+## Round 13: Mind Gym (sports-science brain training)
+
+A new **Mind** tab in the athlete app. It has 8 football-specific brain games and 2 mental skills. Every game has 10 levels, and 80% accuracy unlocks the next one. Below 50%, a reteach tip appears with a suggestion to drop a level.
+
+| Game | Trains | Football link |
+|---|---|---|
+| Coverage Read | Pattern recognition under a short look | Count the safeties, read corner depth. Cover 0–4, plus post-snap rotation from level 7 |
+| Route Recall | Visual memory and chunking | Real concepts: Smash, Mesh, Flood, Drive, Dagger. Two-play scripts from level 7 |
+| Read & React | Choice reaction and not biting on fakes | Gold arrow = break, red = pump fake. Head fakes from level 4 |
+| Eyes Up | Peripheral vision | Read the middle number and find the open WR at the edge, with decoys |
+| Progression Memory | Working memory span | Read order across 9 field zones. Reverse order from level 8 |
+| Track the Receivers | Tracking several moving players | Follow 2–5 players among 8–11 |
+| Snap Count | Get-off speed and false-start control | Tap on HIKE; a red HUT is a hard count |
+| Audible | Ignoring distractions and switching rules | Follow the arrow or the word; the rule flips on "AUDIBLE!" |
+| Reset Breath | Calming down | Box breathing or the calming sigh |
+| Mental Reps | Visualization | First-person scripts for QB, WR/TE, RB, DB and other positions |
+
+- **Mind Rating** (0–100) comes from 4 pillars: React, Memory, Field vision and Composure. Each pillar uses the best of the last 5 sessions per game. There is also a mind streak and a "today's mind workout" picked by position (about 6 minutes).
+- **Pre-snap routine** and **Confidence bank** (one saved win a day) are also on the tab.
+- Data lives in the athlete doc (`app/<id>.mind`). Each session earns +10 XP. There are new badges (Mind Gym, Field General). The head trainer sees the Mind Rating, pillars and levels in the athlete sheet. The Today screen has a Mind Gym card.
+- An in-app science card states the evidence and its honest limits. Main sources: Mann 2007, Vestberg 2012, Faubert 2013, Simons 2016 and Mah 2011.
