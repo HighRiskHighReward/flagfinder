@@ -99,3 +99,22 @@ This prototype keeps every athlete's data readable by anyone with page access, s
   - Copy, open in an email app, or log as sent (saved to `hq/maillog`).
   - Owner-only contact book (`hq/contacts`) with title, role, email, official source link and the month it was verified. Seeded with one verified example (Brian Nance, Texas Tech).
 - **Not included:** an automatically updated directory of every FBS/FCS staff member. There's no reliable free source, and scraping athletics sites breaks their terms. Add contacts from official staff pages, or license a coach-contact data service for the launch app.
+
+## Round 11: 3D training partner, 111-exercise library, auto-built sessions
+
+- **3D training partner (Motion Lab demos).** Built with Three.js r128, loaded from cdnjs only when a demo opens. Every exercise drives the same rig as the 2D figure, so all 111 movements play in 3D.
+  - **Anatomy:** 59 individual muscles (quads with three heads, hamstrings, adductors, calves with two heads, tibialis, three-head delts, biceps, triceps, forearms, pecs, six-pack, obliques, lats, traps, rhomboids, rotator cuff, spinal erectors, glutes, glute medius, hip flexors, neck).
+  - **Muscle feedback:** working muscles glow gold and swell with effort through each rep; stretched muscles glow teal.
+  - **Face:** nose, mouth, eyes, brow, ears and jaw.
+  - **Controls:** drag to rotate, pinch or scroll to zoom, camera presets (3/4, side, front, back, top, spin). Tap a muscle to learn what it does and whether it's working, stretching or supporting in this move.
+  - **Views:** *Athlete* (skin, shorts, shoes; sports top on the female figure), *Muscles* (red anatomy chart with fiber texture), *Classic* (the 2D figure).
+  - **Customize** (saved on the device): male or female; four original builds (Power, Explosive, Long & lean, Sprinter); 6 skin tones; 10 hair styles (bald, buzz, fade, waves, afro, locs, braids, ponytail, bun, puffs); 7 hair colors; a partner name.
+  - **Builds aren't real people.** They're original body types, not likenesses of real athletes.
+  - **Fallback:** if WebGL or the library is unavailable, the page falls back to the 2D figure automatically.
+- **2D figure upgrade** (thumbnails and fallback): tapered muscle bellies (quads, hamstrings, calves, biceps, deltoids, glutes, chest), a face profile with nose and chin, hair in the chosen style and color, and definition lines. Thumbnails now zoom to fit the figure.
+- **Library grew from 56 to 111.**
+  - 55 new exercises, each with its own animation, cues, dose, joints, equipment and target muscles.
+  - New **Stretch** category: 16 stretches, from the seated hamstring and half-kneeling hip flexor stretches to thread the needle and downward dog.
+  - Also new: lunges (forward, reverse, lateral), single-leg RDL, step-ups, kettlebell swings, carries, bear crawls, burpees, plyometrics (skaters, tuck jumps, pogo hops, split jumps, snap-downs, med ball slams), core work (hollow hold, V-ups, Russian twists, shoulder taps, Superman), sprint drills and shoulder prehab.
+- **Auto-build a day** (HQ → Plans). Pick a focus (Speed, Strength, Power, Conditioning, Position, Recovery), a length (30, 45 or 60 minutes) and equipment (bodyweight + bands, or full gym). The app builds a warm-up → main work → prehab → core → cool-down stretch session into the plan. Edit it, then save.
+- **Testing note:** the build sandbox can't reach cdnjs, so tests serve the same Three.js r128 file from npm.
