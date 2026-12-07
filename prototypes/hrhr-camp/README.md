@@ -118,3 +118,12 @@ This prototype keeps every athlete's data readable by anyone with page access, s
   - Also new: lunges (forward, reverse, lateral), single-leg RDL, step-ups, kettlebell swings, carries, bear crawls, burpees, plyometrics (skaters, tuck jumps, pogo hops, split jumps, snap-downs, med ball slams), core work (hollow hold, V-ups, Russian twists, shoulder taps, Superman), sprint drills and shoulder prehab.
 - **Auto-build a day** (HQ → Plans). Pick a focus (Speed, Strength, Power, Conditioning, Position, Recovery), a length (30, 45 or 60 minutes) and equipment (bodyweight + bands, or full gym). The app builds a warm-up → main work → prehab → core → cool-down stretch session into the plan. Edit it, then save.
 - **Testing note:** the build sandbox can't reach cdnjs, so tests serve the same Three.js r128 file from npm.
+
+## Round 12: HR² Hero look (green toon athlete)
+
+- New default **HR² Hero** look for the 3D partner. It's an original character with green skin, a bald head, glowing white eyes, cel shading and ink outlines. He wears black joggers with a gold waistband and drawstrings, gold wristbands, and black sneakers with gold soles.
+- Customize → **Look** switches between HR² Hero and Realistic. Hero mode has 3 green shades. Picking a hairstyle shows hair; the default is bald.
+- Working muscles glow gold and stretching muscles glow teal. Leg muscles sit under the joggers in Hero mode; **Muscles** view shows the full anatomy.
+- How it works: three.js MeshToonMaterial with a 4-step gradient. Outlines are inverted hulls drawn with a shader that keeps line width constant on screen. Tone mapping is turned off in Hero mode so colors stay clean.
+- The Classic 2D figure and library thumbnails also use the green.
+- Camp and showcase research is in progress: see `RESEARCH_NOTES.md`.

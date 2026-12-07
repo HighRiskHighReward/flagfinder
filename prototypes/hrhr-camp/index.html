@@ -1877,8 +1877,8 @@ var SKINS=['#F3D5BF','#E2B48F','#C68C5F','#A0663F','#76452A','#4A2B1B'];
 var HAIRC=['#141010','#3A2316','#6E4626','#B98B4C','#E3CF8F','#9A9A9A','#B8202B'];
 var HAIRS=[['none','Bald'],['buzz','Buzz'],['fade','Fade'],['waves','Waves'],['afro','Afro'],['locs','Locs'],['braids','Braids'],['ponytail','Ponytail'],['bun','Bun'],['puffs','Puffs']];
 var BUILDS={power:{n:'Power',d:'Heavy, thick muscle. Linemen and strength athletes.',m:1.3,sh:1.16,wa:1.16,limb:1.24,hm:1.1},ath:{n:'Explosive',d:'Balanced, compact athlete. Backs, linebackers, all-around.',m:1.08,sh:1.04,wa:1,limb:1.06,hm:1.08},lean:{n:'Long & lean',d:'Tall, wiry, long levers. Receivers, guards, wings.',m:.86,sh:.98,wa:.88,limb:.84,hm:.94},speed:{n:'Sprinter',d:'Big glutes and hamstrings, light upper body.',m:.96,sh:1,wa:.9,limb:.98,hm:1.22}};
-var AV_DEF={build:'ath',skin:3,hair:'fade',hc:0,view:'skin',name:''};
-function avatar(){var sa=state.avatar||{},a=Object.assign({},AV_DEF,sa);a.sex=state.figSex||'m';if(!sa.hair&&a.sex==='f')a.hair='ponytail';if(!BUILDS[a.build])a.build='ath';return a;}
+var AV_DEF={build:'ath',skin:3,hair:'fade',hc:0,view:'skin',name:'',style:'hero',tone:0};
+function avatar(){var sa=state.avatar||{},a=Object.assign({},AV_DEF,sa);a.sex=state.figSex||'m';if(!sa.hair)a.hair=a.style!=='real'?'none':a.sex==='f'?'ponytail':'fade';if(!BUILDS[a.build])a.build='ath';return a;}
 var MFN={quads:'Straighten the knee. They drive you up out of a squat, a jump and every sprint step.',ham:'Bend the knee and extend the hip. Your sprint engine, and the muscle athletes pull most often.',glutes:'Extend and turn out the hip. The biggest power muscle in your body.',hipflex:'Lift the knee and swing the leg forward when you run.',abd:'Hold the pelvis level and keep the knees from caving in on cuts and landings.',add:'Pull the legs together and protect the groin when you change direction.',calves:'Point the foot and push you off the ground on every step and jump.',tib:'Lift the toes, absorb landings and protect the shins.',core:'Brace the spine and pass force between your legs and arms.',lowback:'Hold the spine tall and strong when you hinge, lift or get hit.',chest:'Push the arms forward: blocks, stiff-arms, push-ups.',back:'Pull the arms back and down and hold posture under contact.',shoulder:'Lift and move the arm in every direction.',rotator:'Keep the shoulder joint centered and healthy when you throw and tackle.',biceps:'Bend the elbow and help you grab, pull and secure the ball.',triceps:'Straighten the elbow: punches, pushes, stiff-arms.',forearm:'Grip and wrist strength for ball security and catching.',neck:'Hold the head steady and help protect it on contact.'};
 var B3={st:'idle',cbs:[],T:null,ren:null,scene:null,cam:null,root:null,limbs:{},joints:{},musc:[],base:[],head:null,hair:null,props:null,propUpd:[],hairKey:'',matKey:'',propKey:'',yaw:.4,pitch:.1,dist:3.2,tgt:null,auto:false,sel:null,exId:null,drag:null,ptr:{},lastFrame:null};
 function b3Load(cb){
@@ -1889,6 +1889,90 @@ function b3Load(cb){
   if(window.THREE){go();return;}
   var s=document.createElement('script'),to=setTimeout(function(){done(false);},15000);s.src=THREE_URL;s.async=true;
   s.onload=function(){clearTimeout(to);go();};s.onerror=function(){clearTimeout(to);done(false);};document.head.appendChild(s);
+}
+/* ---- HR² Hero look: original green toon athlete (cel shading, ink outlines, glowing eyes, joggers) ---- */
+var GREENS=['#78C487','#57A867','#A3D69C'],HERO_INK=0x07160a;
+function heroOn(av){return (av||avatar()).style!=='real';}
+function b3HeroInit(){
+  var T=B3.T,L=function(h){return new T.Color(h).convertSRGBToLinear();},G=B3.geo,M=B3.mat;
+  var gd=new Uint8Array([95,95,95,255,160,160,160,255,215,215,215,255,240,240,240,255]),gm=new T.DataTexture(gd,4,1,T.RGBAFormat);gm.minFilter=gm.magFilter=T.NearestFilter;gm.generateMipmaps=false;gm.needsUpdate=true;B3.grad=gm;
+  var toon=function(c){return new T.MeshToonMaterial({color:L(c),gradientMap:gm});};
+  B3.tm={skin:toon(GREENS[0]),pants:toon(0x151515),trim:toon(0xD4C618),shoe:toon(0x101010),sole:toon(0xD4C618),top:toon(0x141414),
+    eye:new T.MeshBasicMaterial({color:0xffffff})};
+  var ink=function(th){return new T.ShaderMaterial({side:T.BackSide,uniforms:{th:{value:th},c:{value:new T.Color(HERO_INK)}},vertexShader:'uniform float th;void main(){vec4 p=modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);p.xyz+=n*th*max(-p.z,.5)/4.0;gl_Position=projectionMatrix*p;}',fragmentShader:'uniform vec3 c;void main(){gl_FragColor=vec4(c,1.0);}'});};
+  B3.tm.ink=ink(.0105);B3.tm.inkFine=ink(.0055);
+  B3.ground=B3.scene.children.filter(function(o){return o.geometry&&o.geometry.type==='CircleGeometry';})[0];B3.lights=B3.scene.children.filter(function(o){return o.isLight;}).map(function(l){return {l:l,i:l.intensity};});
+  B3.tm.trim.emissive=L(0x3a3300);
+  // background: dark green-black vignette with a faint gold core
+  var cv=document.createElement('canvas');cv.width=8;cv.height=256;var g=cv.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#0c1a10');gr.addColorStop(.55,'#13281a');gr.addColorStop(1,'#060a07');g.fillStyle=gr;g.fillRect(0,0,8,256);
+  B3.heroBg=new T.CanvasTexture(cv);B3.heroBg.encoding=T.sRGBEncoding;B3.realBg=B3.scene.background;
+  // joggers: thigh + shin sleeves, waistband, drawstrings, cuffs; wristbands
+  B3.hero={pants:{},extra:[]};
+  ['L','R'].forEach(function(s){
+    B3.hero.pants['thigh'+s]=b3Mesh(b3Lathe([[0,.096],[.15,.1],[.55,.088],[.9,.072],[1,.068]]),B3.tm.pants);
+    B3.hero.pants['shin'+s]=b3Mesh(b3Lathe([[0,.07],[.25,.068],[.7,.058],[.86,.05],[1,.042]]),B3.tm.pants);
+    B3.hero.pants['cuff'+s]=b3Mesh(b3Lathe([[0,.044],[1,.042]]),B3.tm.pants);
+    B3.hero.pants['band'+s]=b3Mesh(b3Lathe([[0,.033],[1,.033]]),B3.tm.trim);
+  });
+  B3.hero.waist=b3Mesh(G.sph,B3.tm.pants);B3.hero.belt=b3Mesh(b3Lathe([[0,1],[1,1]]),B3.tm.trim);
+  B3.hero.str=[0,1].map(function(){return b3Mesh(G.cyl,B3.tm.trim);});
+  // eyes (glowing white, angled)
+  B3.hero.eyes=[1,-1].map(function(z){var m=b3Mesh(G.sph,B3.tm.eye,B3.head);m.castShadow=false;m.position.set(.084,.014,z*.034);m.scale.set(.006,.0085,.022);m.rotation.set(-z*.32,z*.35,0);return m;});
+  B3.hero.glow=[1,-1].map(function(z){var m=b3Mesh(G.sph,new T.MeshBasicMaterial({color:0xE9FFE0,transparent:true,opacity:.22,depthWrite:false}),B3.head);m.castShadow=false;m.position.set(.088,.014,z*.034);m.scale.set(.008,.016,.032);m.rotation.set(-z*.32,z*.35,0);return m;});
+  // material swap list
+  B3.swap=[];var add=function(m,h){if(m&&m.material)B3.swap.push({m:m,real:m.material,hero:h});};
+  B3.base.forEach(function(b){add(b.m,B3.tm.skin);});B3.bust.forEach(function(b){add(b.m,B3.tm.top);});
+  Object.keys(B3.limbs).forEach(function(k){add(B3.limbs[k],B3.tm.skin);});
+  Object.keys(B3.joints).forEach(function(k){var m=B3.joints[k];add(m,/^(knee|ankle)/.test(k)?B3.tm.pants:m.material===M.shoe?B3.tm.shoe:m.material===M.sole?B3.tm.sole:m.material===M.short?B3.tm.pants:B3.tm.skin);});
+  add(B3.bra,B3.tm.top);B3.head.children.forEach(function(c){if(c.material===M.skin)add(c,B3.tm.skin);});
+  B3.musc.forEach(function(x){var h=new T.MeshToonMaterial({color:L(GREENS[0]),gradientMap:gm});add(x.m,h);x.hero=h;});
+  // ink outlines (inverted hulls) on the skin + clothing silhouette
+  B3.hulls=[];var hull=function(m,s,fine){var h=new T.Mesh(m.geometry,fine?B3.tm.inkFine:B3.tm.ink);h.scale.set(1,1,1);h.castShadow=false;h.receiveShadow=false;h.userData.hull=1;m.add(h);B3.hulls.push(h);};
+  B3.base.forEach(function(b){hull(b.m,[1.035,1.035,1.035]);});
+  ['thigh','shin','uarm','farm'].forEach(function(k){['L','R'].forEach(function(s){hull(B3.limbs[k+s],[1.12,1.01,1.12]);hull(B3.hero.pants[k+s]||B3.limbs[k+s],[1.08,1.01,1.08]);});});
+  ['L','R'].forEach(function(s){['foot','hand','sho','knee','elbow'].forEach(function(k){hull(B3.joints[k+s],[1.08,1.08,1.08]);});});
+  hull(B3.limbs.neck,[1.1,1,1.1]);hull(B3.hero.waist,[1.04,1.04,1.04]);
+  B3.head.children.slice(0,3).forEach(function(c){hull(c,[1.045,1.045,1.045]);});
+  B3.musc.forEach(function(x){hull(x.m,0,1);});
+  B3.heroOn=null;
+}
+var HERO_HIDE_HEAD=[3,4,5,6,7,9,10,12],HERO_UNDER=['quads','ham','add','calves','tib','glutes','abd','hipflex'];
+function b3HeroApply(av){
+  var on=!!av&&heroOn(av)&&av.view!=='muscle',T=B3.T;
+  B3.swap.forEach(function(x){x.m.material=on?x.hero:x.real;});
+  B3.tm.skin.color.set(GREENS[(av&&av.tone)|0]||GREENS[0]).convertSRGBToLinear();
+  B3.musc.forEach(function(x){x.hero.color.copy(B3.tm.skin.color);});
+  B3.hulls.forEach(function(h){h.visible=on;});
+  B3.head.children.forEach(function(c,i){if(HERO_HIDE_HEAD.indexOf(i)>=0)c.visible=!on;});
+  B3.hero.eyes.concat(B3.hero.glow).forEach(function(m){m.visible=on;});
+  B3.scene.background=on?B3.heroBg:B3.realBg;B3.scene.fog.color.set(on?0x0a140c:0x0b0b0a).convertSRGBToLinear();
+  if(B3.ground){if(!B3.groundReal){B3.groundReal=B3.ground.material;B3.groundHero=new T.MeshToonMaterial({color:new T.Color(0x0d1a11).convertSRGBToLinear(),gradientMap:B3.grad});}B3.ground.material=on?B3.groundHero:B3.groundReal;}
+  B3.lights.forEach(function(x){x.l.intensity=x.i*(on?(x.l.isHemisphereLight?.55:x.l.castShadow?.95:.55):1);});
+  var tm=on?T.NoToneMapping:T.ACESFilmicToneMapping;if(B3.ren.toneMapping!==tm){B3.ren.toneMapping=tm;B3.scene.traverse(function(o){if(o.material)o.material.needsUpdate=true;});}
+  B3.heroOn=on;
+}
+function b3HeroFrame(J,limbs,trunk,av,hl,e,stretch){
+  var on=B3.heroOn,bw=BUILDS[av.build],fem=av.sex==='f',P=B3.hero.pants;
+  var showHair=!on||!!((state.avatar||{}).hair&&(state.avatar||{}).hair!=='none');if(B3.hair)B3.hair.visible=showHair;
+  Object.keys(P).forEach(function(k){P[k].visible=on;});[B3.hero.waist,B3.hero.belt].concat(B3.hero.str).forEach(function(m){m.visible=on;});
+  if(!on){['L','R'].forEach(function(s){B3.limbs['thigh'+s].visible=true;B3.limbs['shin'+s].visible=true;});return;}
+  B3.shorts.visible=false;['L','R'].forEach(function(s){B3.joints['short'+s].visible=false;});
+  B3.musc.forEach(function(x){if(HERO_UNDER.indexOf(x.d[0])>=0)x.m.visible=false;});
+  ['L','R'].forEach(function(s){B3.limbs['thigh'+s].visible=false;B3.limbs['shin'+s].visible=false;});
+  var legAct=hl.some(function(g){return HERO_UNDER.indexOf(g)>=0;}),pe=0;
+  B3.tm.pants.emissive.set(stretch?0x2BC4BC:0xB8A400).convertSRGBToLinear();B3.tm.pants.emissiveIntensity=pe;
+  ['L','R'].forEach(function(s){
+    var th=limbs['thigh'+s],sh=limbs['shin'+s],fa=limbs['farm'+s],r=bw.hm*bw.limb,r2=bw.limb;
+    B3.joints['knee'+s].scale.setScalar(.066*r);B3.joints['ankle'+s].scale.setScalar(.04*r2);
+    P['thigh'+s].position.copy(th.A).addScaledVector(th.d,-.05);P['thigh'+s].quaternion.copy(th.q);P['thigh'+s].scale.set(r*(fem?1.04:1),th.len+.07,r*(fem?1.04:1));
+    P['shin'+s].position.copy(sh.A).addScaledVector(sh.d,-.03);P['shin'+s].quaternion.copy(sh.q);P['shin'+s].scale.set(r2,sh.len*.93+.03,r2);
+    P['cuff'+s].position.copy(sh.A).addScaledVector(sh.d,sh.len*.86);P['cuff'+s].quaternion.copy(sh.q);P['cuff'+s].scale.set(r2*1.05,sh.len*.1,r2*1.05);
+    P['band'+s].position.copy(fa.A).addScaledVector(fa.d,fa.len*.78);P['band'+s].quaternion.copy(fa.q);P['band'+s].scale.set(bw.limb,fa.len*.16,bw.limb);
+  });
+  var w=B3.hero.waist,b=B3.hero.belt,hw=.152*(fem?1.1:1)*Math.max(.95,bw.wa);
+  w.position.copy(J.pelvis).addScaledVector(trunk.d,.02);w.quaternion.copy(trunk.q);w.scale.set(.108,.105,hw);
+  b.position.copy(J.pelvis).addScaledVector(trunk.d,.085);b.quaternion.copy(trunk.q);b.scale.set(.098*(1+.05*bw.wa),.03,hw*.94);
+  B3.hero.str.forEach(function(m,i){var z=(i?-1:1)*.022,A=J.pelvis.clone().addScaledVector(trunk.d,.08).addScaledVector(trunk.a,.1).addScaledVector(trunk.z,z),Bp=A.clone().addScaledVector(trunk.d,-.09).addScaledVector(trunk.a,.006).addScaledVector(trunk.z,z*.3);b3Cyl(m,A,Bp,.0035);});
 }
 function b3Init(){
   var T=B3.T,L=function(h){return new T.Color(h).convertSRGBToLinear();},ren=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
@@ -1915,7 +1999,7 @@ function b3Init(){
     prop:new T.MeshStandardMaterial({color:L(0x2b2a25),roughness:.6,metalness:.2}),steel:new T.MeshStandardMaterial({color:L(0xc9c7bc),roughness:.28,metalness:.85}),gold:new T.MeshStandardMaterial({color:L(0xD4C618),roughness:.35,metalness:.6}),band:new T.MeshStandardMaterial({color:L(0xF05A67),roughness:.5}),ball:new T.MeshStandardMaterial({color:L(0x7A3B1A),roughness:.7}),cone:new T.MeshStandardMaterial({color:L(0xF07F3C),roughness:.6}),wall:new T.MeshStandardMaterial({color:L(0x1d1c1a),roughness:.95}),
     shoe:new T.MeshStandardMaterial({color:L(0x111111),roughness:.55}),sole:new T.MeshStandardMaterial({color:L(0xD4C618),roughness:.5}),short:new T.MeshStandardMaterial({color:L(0x0f0f0f),roughness:.8}),top:new T.MeshStandardMaterial({color:L(0x161616),roughness:.75})};
   var root=new T.Group();sc.add(root);B3.root=root;
-  b3BuildBody();b3Pointer(ren.domElement);
+  b3BuildBody();b3HeroInit();b3Pointer(ren.domElement);
 }
 function b3Mesh(geo,mat,parent){var m=new B3.T.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;(parent||B3.root).add(m);return m;}
 var PROF={thigh:[[0,.08],[.1,.085],[.4,.075],[.78,.057],[1,.048]],shin:[[0,.049],[.18,.052],[.5,.043],[.82,.031],[1,.028]],uarm:[[0,.047],[.3,.044],[.7,.039],[1,.034]],farm:[[0,.035],[.22,.037],[.7,.027],[1,.023]],neck:[[0,.052],[.6,.046],[1,.044]]};
@@ -1972,11 +2056,11 @@ function b3Hair(av){
     if(av.hair==='braids')for(var r=0;r<5;r++)add(new T.TorusGeometry(.1,.006,6,24,Math.PI*1.1),[-.02,.02,(r-2)*.032],[1,1,1],[0,0,.3]);}
 }
 function b3Mats(av,mode){
-  var key=av.skin+'|'+av.view;if(key===B3.matKey)return;B3.matKey=key;var skin=new B3.T.Color(SKINS[av.skin]||SKINS[3]).convertSRGBToLinear(),anat=av.view==='muscle';
+  var key=av.skin+'|'+av.view+'|'+av.style+'|'+av.tone;if(key===B3.matKey)return;B3.matKey=key;if(B3.swap)b3HeroApply(null);var skin=new B3.T.Color(SKINS[av.skin]||SKINS[3]).convertSRGBToLinear(),anat=av.view==='muscle';
   B3.mat.skin.color.copy(anat?new B3.T.Color(0x4a1813).convertSRGBToLinear():skin);B3.mat.lip.color.copy(anat?new B3.T.Color(0x3a100c).convertSRGBToLinear():skin.clone().multiplyScalar(.5));
   var shortC=new B3.T.Color(0x0f0f0f).convertSRGBToLinear();B3.musc.forEach(function(x){var m=x.m.material,under=['glutes','abd','hipflex'].indexOf(x.d[0])>=0;m.map=anat?B3.fiber:null;m.color.copy(anat?new B3.T.Color(0xffffff):under?shortC:skin);m.emissive=new B3.T.Color(0);m.roughness=anat?.62:.46;m.needsUpdate=true;});
   B3.head.children.forEach(function(c){if(c.material===B3.mat.skin)c.visible=true;});
-  B3.mat.short.visible=!anat;B3.mat.top.visible=!anat;
+  B3.mat.short.visible=!anat;B3.mat.top.visible=!anat;if(B3.swap)b3HeroApply(av);
 }
 function b3Joints(P,v,av){
   var T=B3.T,K=.01,J={},bw=BUILDS[av.build],f=av.sex==='f',sh=.17*bw.sh*(f?.92:1),hp=.085*(f?1.1:1)*Math.max(.9,bw.wa);
@@ -2007,7 +2091,7 @@ function b3Frame3(ex,P,v,t){
   var tw={pelvis:fem?1.12:1,waist:bw.wa*(fem?.92:1),ribs:bw.sh*(fem?.93:1),girdle:bw.sh*(fem?.88:1)},tm=bw.m;
   B3.base.forEach(function(b){var d=b.d,w=tw[d[0]],s=d[4];b.m.position.copy(J.pelvis).addScaledVector(trunk.a,d[1]).addScaledVector(trunk.d,d[2]);b.m.quaternion.copy(trunk.q);b.m.scale.set(s[0]*(d[0]==='ribs'?Math.sqrt(tm):1),s[1],s[2]*w);});
   B3.bra.visible=fem&&!anat;if(B3.bra.visible){B3.bra.position.copy(J.pelvis).addScaledVector(trunk.a,.012).addScaledVector(trunk.d,.35);B3.bra.quaternion.copy(trunk.q);B3.bra.scale.set(.128,.068,.156);}
-  B3.bust.forEach(function(b){b.m.visible=fem;b.m.material=anat?B3.mat.skin:B3.mat.top;if(fem){b.m.position.copy(J.pelvis).addScaledVector(trunk.a,.088).addScaledVector(trunk.d,.352).addScaledVector(trunk.z,b.s*.052);b.m.quaternion.copy(trunk.q);b.m.scale.set(.05,.052,.06);}});
+  B3.bust.forEach(function(b){b.m.visible=fem;b.m.material=anat?B3.mat.skin:B3.mat.top;if(fem){b.m.position.copy(J.pelvis).addScaledVector(trunk.a,.088).addScaledVector(trunk.d,.352).addScaledVector(trunk.z,b.s*.052);b.m.quaternion.copy(trunk.q);b.m.scale.set(.05,.052,.06);if(B3.heroOn&&!anat)b.m.scale.set(.036,.044,.056);}});
   B3.shorts.visible=!anat;B3.shorts.position.copy(J.pelvis).addScaledVector(trunk.d,.025);B3.shorts.quaternion.copy(trunk.q);B3.shorts.scale.set(.106,.1,.152*(fem?1.1:1));
   // limbs + joints
   Object.keys(limbs).forEach(function(k){var F=limbs[k],m=B3.limbs[k],r=(k.indexOf('thigh')===0?bw.hm:1)*bw.limb;m.position.copy(F.A);m.quaternion.copy(F.q);m.scale.set(r,F.len,r);});
@@ -2030,9 +2114,10 @@ function b3Frame3(ex,P,v,t){
     m.visible=!(fem&&!anat&&g==='chest');
     var col=stretch?0x2BC4BC:0xB8A400;
     if(sel){mat.emissive.set(0xffffff);mat.emissiveIntensity=.35+.2*Math.sin(Date.now()/160);}
-    else if(act){mat.emissive.set(col);mat.emissiveIntensity=stretch?.6+.25*Math.sin(Date.now()/500):.12+.5*e;}
+    else if(act){mat.emissive.set(col);mat.emissiveIntensity=stretch?.6+.25*Math.sin(Date.now()/500):(B3.heroOn?.2:.12)+(B3.heroOn?.42:.5)*e;}
     else{mat.emissive.set(0x000000);mat.emissiveIntensity=0;}
   });
+  b3HeroFrame(J,limbs,trunk,av,hl,e,stretch);
   // head
   B3.head.position.copy(J.head);B3.head.quaternion.copy(head.q);
   b3Props(ex,J,limbs,trunk);
@@ -2104,13 +2189,14 @@ function b3Attach(){
 }
 window.addEventListener('resize',function(){if(sheetKind==='demo'&&B3.st==='ready'&&!$('#sheet').hidden)b3Attach();});
 function b3View(k){if(k==='side')B3.yaw=0;if(k==='front')B3.yaw=Math.PI/2;if(k==='back')B3.yaw=-Math.PI/2;if(k==='q')B3.yaw=.6;if(k==='auto')B3.auto=!B3.auto;B3.pitch=k==='top'?1.1:.12;}
-var PARTNER_EX={id:'partner',name:'Your HR² training partner',cat:'Partner',eq:['bw'],jt:['Shoulders','Elbows','Core'],mu:['biceps','shoulder','back','chest','core','quads'],dose:'Every day',pat:'flex',what:'Your partner trains with you in every demo.',how:'Drag to spin your partner. Pinch or scroll to zoom. Tap any muscle to learn what it does.',cue:'Pick a build, skin tone and hair below.',feel:'Gold glow means a muscle is working. Teal means it is stretching.',why:'Seeing the muscle work helps you feel it in your own body.',pr:[]};
+var PARTNER_EX={id:'partner',name:'Your HR² training partner',cat:'Partner',eq:['bw'],jt:['Shoulders','Elbows','Core'],mu:['biceps','shoulder','back','chest','core','quads'],dose:'Every day',pat:'flex',what:'Your partner trains with you in every demo.',how:'Drag to spin your partner. Pinch or scroll to zoom. Tap any muscle to learn what it does.',cue:'Pick a look, build, color and hair below.',feel:'Gold glow means a muscle is working. Teal means it is stretching.',why:'Seeing the muscle work helps you feel it in your own body.',pr:[]};
 function demoEx(){return demo.id==='partner'?PARTNER_EX:EX_(demo.id);}
 function avatarPanel(){var av=avatar(),sw=function(arr,k,cur){return arr.map(function(c,i){return '<button type="button" class="swatch" data-act="avset" data-k="'+k+'" data-v="'+i+'" style="--sw:'+c+'" aria-pressed="'+(i===cur)+'" aria-label="'+(k==='skin'?'Skin tone ':'Hair color ')+(i+1)+'"></button>';}).join('');};
   return '<details class="fam avp"'+(demo.id==='partner'?' open':'')+'><summary><span><b>Customize your partner</b><small>'+esc((av.name?av.name+' · ':'')+BUILDS[av.build].n+' · '+(av.sex==='f'?'Female':'Male'))+'</small></span><span class="chip gold">Edit</span></summary>'+
    '<div class="stack" style="gap:12px;margin-top:10px">'+
    '<div><div class="eyebrow">Build</div><div class="builds">'+Object.keys(BUILDS).map(function(k){return '<button type="button" class="tier'+(k===av.build?' on':'')+'" data-act="avset" data-k="build" data-v="'+k+'" aria-pressed="'+(k===av.build)+'"><b>'+BUILDS[k].n+'</b><small>'+BUILDS[k].d+'</small></button>';}).join('')+'</div></div>'+
-   '<div><div class="eyebrow">Skin tone</div><div class="swatches">'+sw(SKINS,'skin',av.skin)+'</div></div>'+
+   '<div><div class="eyebrow">Look</div><div class="seg" role="group" aria-label="Look" style="margin-top:6px"><button type="button" data-act="avset" data-k="style" data-v="hero" aria-pressed="'+heroOn(av)+'">HR² Hero</button><button type="button" data-act="avset" data-k="style" data-v="real" aria-pressed="'+!heroOn(av)+'">Realistic</button></div></div>'+
+   (heroOn(av)?'<div><div class="eyebrow">Green shade</div><div class="swatches">'+GREENS.map(function(c,i){return '<button type="button" class="swatch" data-act="avset" data-k="tone" data-v="'+i+'" style="--sw:'+c+'" aria-pressed="'+(i===(av.tone|0))+'" aria-label="Green shade '+(i+1)+'"></button>';}).join('')+'</div></div>':'<div><div class="eyebrow">Skin tone</div><div class="swatches">'+sw(SKINS,'skin',av.skin)+'</div></div>')+
    '<div><div class="eyebrow">Hair</div><div class="chips" style="margin-top:6px">'+HAIRS.map(function(h){return '<button type="button" class="tagbtn" data-act="avset" data-k="hair" data-v="'+h[0]+'" aria-pressed="'+(h[0]===av.hair)+'">'+h[1]+'</button>';}).join('')+'</div><div class="swatches" style="margin-top:8px">'+sw(HAIRC,'hc',av.hc)+'</div></div>'+
    '<div class="field"><label for="avName">Partner name</label><input id="avName" maxlength="16" value="'+esc(av.name)+'" placeholder="e.g. Ace"></div></div></details>';}
 
@@ -2143,7 +2229,7 @@ function head2(P,side,av,c){
   return o;
 }
 function body2(P,side,sex,av){
-  var bw=BUILDS[av.build]||BUILDS.ath,k=Math.pow(bw.m,.7),hk=k*(bw.hm||1),N=FIG.near,Fa=FIG.far,o='',f=sex==='f';
+  var bw=BUILDS[av.build]||BUILDS.ath,k=Math.pow(bw.m,.7),hk=k*(bw.hm||1),N=heroOn(av)?GREENS[av.tone|0]||GREENS[0]:FIG.near,Fa=heroOn(av)?'#2C5E36':FIG.far,o='',f=sex==='f';
   var leg=function(s,c,hipPt){var hp=hipPt||P['hip'+s];return mseg(hp,P['knee'+s],(side?20:16)*hk,17*hk,10.5*k,1.12,1.1,c)+mseg(P['knee'+s],P['ankle'+s],10.5*k,11.5*k,6.4,1,1.28,c)+ln(P['ankle'+s],P['toe'+s],6,c)+circ(P['ankle'+s],3.6,c);};
   var arm=function(s,c){return mseg(P['sho'+s],P['elbow'+s],10.5*k,9.6*k,7,1.16,1.12,c)+mseg(P['elbow'+s],P['hand'+s],7.6*k,8.2*k,5,1.08,1,c)+circ(P['hand'+s],3.7,c);};
   if(side){
@@ -3326,7 +3412,7 @@ document.addEventListener('click',function(e){
   else if(act==='demoplay'){demo.play=!demo.play;demo.last=0;renderDemo();}
   else if(act==='demospeed'){demo.speed=+el.getAttribute('data-v');renderDemo();}
   else if(act==='figsex'){state.figSex=el.getAttribute('data-v');save();if(sheetKind==='demo'&&!$('#sheet').hidden)renderDemo();scheduleRender();}
-  else if(act==='avset'){var ak=el.getAttribute('data-k'),avv=el.getAttribute('data-v');state.avatar=Object.assign({},state.avatar||{});state.avatar[ak]=(ak==='skin'||ak==='hc')?+avv:avv;if(ak==='view')state.fig2d=false;save();renderDemo();scheduleRender();}
+  else if(act==='avset'){var ak=el.getAttribute('data-k'),avv=el.getAttribute('data-v');state.avatar=Object.assign({},state.avatar||{});state.avatar[ak]=(ak==='skin'||ak==='hc'||ak==='tone')?+avv:avv;if(ak==='view')state.fig2d=false;save();renderDemo();scheduleRender();}
   else if(act==='fig2d'){state.fig2d=!state.fig2d;save();renderDemo();}
   else if(act==='b3view'){b3View(el.getAttribute('data-v'));if(el.getAttribute('data-v')==='auto')renderDemo();}
   else if(act==='demohl'){var hm=el.getAttribute('data-m');demo.hl=hm?[hm]:null;renderDemo();}
