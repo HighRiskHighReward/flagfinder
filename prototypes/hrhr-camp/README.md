@@ -149,3 +149,23 @@ A new **Mind** tab in the athlete app. It has 8 football-specific brain games an
 - **Pre-snap routine** and **Confidence bank** (one saved win a day) are also on the tab.
 - Data lives in the athlete doc (`app/<id>.mind`). Each session earns +10 XP. There are new badges (Mind Gym, Field General). The head trainer sees the Mind Rating, pillars and levels in the athlete sheet. The Today screen has a Mind Gym card.
 - An in-app science card states the evidence and its honest limits. Main sources: Mann 2007, Vestberg 2012, Faubert 2013, Simons 2016 and Mah 2011.
+
+## Round 14: Smooth HR² Hero figure + 296-exercise database
+
+**Smooth figure**
+- The Hero is now one smooth, tight-built body in a darker green. There are no separate 3D muscle shapes, no bulging eyes and no outlines.
+- The torso is a single sculpted shape (superellipse rings on a Catmull-Rom profile). It breathes slightly while idle.
+- The eyes are flat glowing marks on the face.
+- Working muscles **light up as a soft glow on the skin** instead of sticking out: gold while working, teal while stretching, white when you tap a muscle. Only the top 3 muscle groups for each exercise glow. This is done in a shader using capsule-distance falloff.
+- Motion: patterns with 3 or more keyframes now flow through each frame (Catmull-Rom blended with ease), so lifts and jumps look less robotic.
+
+**Exercise database**
+- The library grew from 111 to **296 exercises**. The new ones cover:
+  - Barbell: bench, squat, front squat, deadlift, sumo, RDL, rows, overhead press.
+  - Olympic lifts: clean, snatch, jerk, thrusters.
+  - Machines: leg press, leg extension and leg curl, lat pulldown, cable row, pec deck, hack squat, calf machines.
+  - Cables, dips, pull-up variants, arms and core, plus more stretches.
+- New equipment options: **Barbell & plates** and **Gym machines**.
+- 40 new 3D movement patterns and gym props: barbell with plates, back/front rack, flat and incline bench, seat, back pad, leg-press sled, dip bars, lat-pulldown bar, ab wheel, hyperextension bench, hip-thrust bench and rear-foot bench.
+- Motion Lab has search, a **Body** filter (Chest, Back, Shoulders, Arms, Legs, Glutes, Core), and a live count.
+- About sources: exercise *names* are standard, common movements. Every description, cue, "what you'll feel" and "why it matters" line was written fresh by HR². Nothing was copied from JEFIT or any other app's database, because that text is copyrighted.

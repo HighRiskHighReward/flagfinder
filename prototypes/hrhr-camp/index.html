@@ -1000,6 +1000,9 @@ function rebuild(el,html){
   Object.keys(keep).forEach(function(id){var x=document.getElementById(id);if(x&&el.contains(x)){if(x.type==='checkbox')x.checked=keep[id];else x.value=keep[id];}});
   if(fid){var f=document.getElementById(fid);if(f&&el.contains(f)){f.focus();try{if(ss!=null)f.setSelectionRange(ss,se);}catch(e){}}}
 }
+var BODYP={All:null,Chest:['chest'],Back:['back','lowback'],Shoulders:['shoulder','rotator'],Arms:['biceps','triceps','forearm'],Legs:['quads','ham','calves','tib','add','abd'],Glutes:['glutes'],Core:['core']};
+function applyMlSearch(){var el=document.getElementById('mlSearch');if(!el)return;var q=el.value.trim().toLowerCase(),n=0;document.querySelectorAll('#mlList .mlx').forEach(function(r){var h=!!q&&r.getAttribute('data-q').indexOf(q)<0;r.hidden=h;if(!h)n++;});var c=document.getElementById('mlCount');if(c)c.textContent=n+' exercises · tap Watch for the 3D demo';}
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='mlSearch')applyMlSearch();});
 function applyLibSearch(){var el=document.getElementById('libSearch');if(!el)return;var q=el.value.trim().toLowerCase();document.querySelectorAll('#libList .lx').forEach(function(r){r.hidden=!!q&&r.getAttribute('data-q').indexOf(q)<0;});}
 document.addEventListener('input',function(e){if(e.target&&e.target.id==='libSearch')applyLibSearch();});
 function applySearch(){var el=document.getElementById('pSearch');if(!el)return;var q=el.value.trim().toLowerCase();document.querySelectorAll('#pList .pl').forEach(function(r){r.hidden=!!q&&r.getAttribute('data-q').indexOf(q)<0;});}
@@ -1678,6 +1681,11 @@ function fk(p){
     P['knee'+s]=kn;P['ankle'+s]=an;P['toe'+s]=vadd(an,vd(fa,SEGL.ft));var el=vadd(P.sho,vd(q.s,SEGL.ua));P['elbow'+s]=el;P['hand'+s]=vadd(el,vd(q.e,SEGL.fa));P['sho'+s]=P.sho;P['hip'+s]=P.pelvis;});
   return P;
 }
+// Catmull-Rom through keyframes: continuous velocity, no robotic stop at each frame
+function crPose(p0,p1,p2,p3,t){var o={},t2=t*t,t3=t2*t;Object.keys(p1).forEach(function(k){var x=p1[k];
+  if(typeof x==='number'){var a=typeof p0[k]==='number'?p0[k]:x,b=typeof p2[k]==='number'?p2[k]:x,c=typeof p3[k]==='number'?p3[k]:b;o[k]=.5*(2*x+(-a+b)*t+(2*a-5*x+4*b-c)*t2+(-a+3*x-3*b+c)*t3);}
+  else if(x&&typeof x==='object')o[k]=crPose(p0[k]||x,x,p2[k]||x,p3[k]||p2[k]||x,t);else o[k]=x;});
+  Object.keys(p2).forEach(function(k){if(!(k in o)&&typeof p2[k]==='number')o[k]=p2[k]*t;});return o;}
 function lerpPose(a,b,t){var o={};Object.keys(a).forEach(function(k){var x=a[k],y=b[k];if(typeof x==='number')o[k]=x+((typeof y==='number'?y:x)-x)*t;else if(x&&typeof x==='object')o[k]=lerpPose(x,y||x,t);else o[k]=x;});return o;}
 function placed(pat,pose){var P=fk(pose),an=pat.an,src=P[an.pt],dx=an.x-src[0],dy=an.y-src[1];dx+=pose.dx||0;dy-=pose.lift||0;Object.keys(P).forEach(function(k){P[k]=[P[k][0]+dx,P[k][1]+dy];});return P;}
 // Movement patterns (keyframes loop A → B → … → A). c = coaching cue shown during that phase.
@@ -1884,6 +1892,7 @@ function poseAt(pat,t){ // t: 0..1 over the whole loop
   var fr=pat.f, n=fr.length, seg=fr.length===2?2:n, pos=t*seg, i=Math.floor(pos)%seg, f=pos-Math.floor(pos), e=(1-Math.cos(Math.PI*f))/2;
   var a=fr[i%n][0], b=fr[(i+1)%n][0];
   if(n===2&&i===1){a=fr[1][0];b=fr[0][0];}
+  if(n>2){var lin=lerpPose(a,b,e),cr=crPose(fr[(i+n-1)%n][0],a,b,fr[(i+2)%n][0],(e+f)/2),ps=lerpPose(lin,cr,.6);if(ps.lift<0)ps.lift=0;return {pose:ps,cue:fr[(f<.5?i:(i+1))%n][1]};}
   return {pose:lerpPose(a,b,e),cue:fr[(f<.5?i:(i+1))%n][1]};
 }
 function figStatic(ex,sex,size){var pat=PAT[ex.pat]||PAT.squat,pp=poseAt(pat,.5),P=placed(pat,pp.pose),x0=1e9,x1=-1e9,y0=1e9,y1=0;Object.keys(P).forEach(function(k){var q=P[k];x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1]);});y0-=16;y1=Math.max(y1,0)+8;x0-=18;x1+=18;var w=Math.max(x1-x0,y1-y0,90),cx=(x0+x1)/2,cy=(y0+y1)/2;return '<svg class="figmini" viewBox="'+(cx-w/2).toFixed(0)+' '+(cy-w/2).toFixed(0)+' '+w.toFixed(0)+' '+w.toFixed(0)+'" width="'+(size||64)+'" aria-hidden="true">'+figureSVG(ex,P,pp.pose.v,sex)+'</svg>';}
@@ -1937,13 +1946,17 @@ function b3Load(cb){
   s.onload=function(){clearTimeout(to);go();};s.onerror=function(){clearTimeout(to);done(false);};document.head.appendChild(s);
 }
 /* ---- HR² Hero look: original green toon athlete (cel shading, ink outlines, glowing eyes, joggers) ---- */
-var GREENS=['#78C487','#57A867','#A3D69C'],HERO_INK=0x07160a;
+var GREENS=['#4F9A60','#3B7F4C','#6DB57A'],HERO_INK=0x07160a;
 function heroOn(av){return (av||avatar()).style!=='real';}
 function b3HeroInit(){
   var T=B3.T,L=function(h){return new T.Color(h).convertSRGBToLinear();},G=B3.geo,M=B3.mat;
   var gd=new Uint8Array([95,95,95,255,160,160,160,255,215,215,215,255,240,240,240,255]),gm=new T.DataTexture(gd,4,1,T.RGBAFormat);gm.minFilter=gm.magFilter=T.NearestFilter;gm.generateMipmaps=false;gm.needsUpdate=true;B3.grad=gm;
-  var toon=function(c){return new T.MeshToonMaterial({color:L(c),gradientMap:gm});};
-  B3.tm={skin:toon(GREENS[0]),pants:toon(0x151515),trim:toon(0xD4C618),shoe:toon(0x101010),sole:toon(0xD4C618),top:toon(0x141414),
+  var V3=function(){return new T.Vector3();},U={hlA:{value:[]},hlB:{value:[]},hlR:{value:[]},hlN:{value:0},hlC:{value:new T.Color(0xD4C618)},hlI:{value:0},rimC:{value:L(0xC9F2C0)},rimI:{value:.32}};for(var ui=0;ui<HLMAX;ui++){U.hlA.value.push(V3());U.hlB.value.push(V3());U.hlR.value.push(1);}B3.hlU=U;
+  var glow=function(mat,rim){mat.onBeforeCompile=function(sh){Object.keys(U).forEach(function(k){sh.uniforms[k]=U[k];});
+      sh.vertexShader='varying vec3 vWPos;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvWPos=(modelMatrix*vec4(transformed,1.0)).xyz;');
+      sh.fragmentShader='varying vec3 vWPos;\nuniform vec3 hlA['+HLMAX+'];uniform vec3 hlB['+HLMAX+'];uniform float hlR['+HLMAX+'];uniform int hlN;uniform vec3 hlC;uniform float hlI;uniform vec3 rimC;uniform float rimI;\n'+sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nfloat hg=0.0;for(int i=0;i<'+HLMAX+';i++){if(i>=hlN)break;vec3 pa=vWPos-hlA[i];vec3 ba=hlB[i]-hlA[i];float hh=clamp(dot(pa,ba)/max(dot(ba,ba),1e-6),0.0,1.0);float dd=length(pa-ba*hh)/hlR[i];hg=max(hg,1.0-smoothstep(0.0,1.0,dd));}\ntotalEmissiveRadiance+=hlC*hg*hlI;\n'+(rim?'float rimF=pow(1.0-clamp(dot(normal,normalize(vViewPosition)),0.0,1.0),2.6);totalEmissiveRadiance+=rimC*rimF*rimI;':''));};mat.customProgramCacheKey=function(){return 'hrglow'+(rim?1:0);};return mat;};
+  var toon=function(c,r){return new T.MeshStandardMaterial({color:L(c),roughness:r||.55,metalness:0});};
+  B3.tm={skin:glow(toon(GREENS[0],.42),1),pants:glow(toon(0x151515,.85)),trim:toon(0xD4C618),shoe:toon(0x101010),sole:toon(0xD4C618),top:toon(0x141414),
     eye:new T.MeshBasicMaterial({color:0xffffff})};
   var ink=function(th){return new T.ShaderMaterial({side:T.BackSide,uniforms:{th:{value:th},c:{value:new T.Color(HERO_INK)}},vertexShader:'uniform float th;void main(){vec4 p=modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);p.xyz+=n*th*max(-p.z,.5)/4.0;gl_Position=projectionMatrix*p;}',fragmentShader:'uniform vec3 c;void main(){gl_FragColor=vec4(c,1.0);}'});};
   B3.tm.ink=ink(.0105);B3.tm.inkFine=ink(.0055);
@@ -1960,18 +1973,20 @@ function b3HeroInit(){
     B3.hero.pants['cuff'+s]=b3Mesh(b3Lathe([[0,.044],[1,.042]]),B3.tm.pants);
     B3.hero.pants['band'+s]=b3Mesh(b3Lathe([[0,.033],[1,.033]]),B3.tm.trim);
   });
-  B3.hero.waist=b3Mesh(G.sph,B3.tm.pants);B3.hero.belt=b3Mesh(b3Lathe([[0,1],[1,1]]),B3.tm.trim);
+  B3.hero.torso=b3Mesh(new T.BufferGeometry(),B3.tm.skin);B3.hero.top=b3Mesh(new T.BufferGeometry(),B3.tm.top);B3.hero.waist=b3Mesh(G.sph,B3.tm.pants);B3.hero.belt=b3Mesh(b3Lathe([[0,1],[1,1]]),B3.tm.trim);
   B3.hero.str=[0,1].map(function(){return b3Mesh(G.cyl,B3.tm.trim);});
   // eyes (glowing white, angled)
-  B3.hero.eyes=[1,-1].map(function(z){var m=b3Mesh(G.sph,B3.tm.eye,B3.head);m.castShadow=false;m.position.set(.084,.014,z*.034);m.scale.set(.006,.0085,.022);m.rotation.set(-z*.32,z*.35,0);return m;});
-  B3.hero.glow=[1,-1].map(function(z){var m=b3Mesh(G.sph,new T.MeshBasicMaterial({color:0xE9FFE0,transparent:true,opacity:.22,depthWrite:false}),B3.head);m.castShadow=false;m.position.set(.088,.014,z*.034);m.scale.set(.008,.016,.032);m.rotation.set(-z*.32,z*.35,0);return m;});
+  B3.tm.eye=new T.MeshBasicMaterial({color:0xF4FFF0,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+  var eg=new T.CircleGeometry(1,24);B3.hero.eyes=[1,-1].map(function(z){var y=.016,zz=z*.033,cx=-.008,cy=.012,a=.098,b=.112,c=.088,u=1-Math.pow((y-cy)/b,2)-Math.pow(zz/c,2),x=cx+a*Math.sqrt(Math.max(.01,u)),n=new T.Vector3((x-cx)/(a*a),(y-cy)/(b*b),zz/(c*c)).normalize();
+    var m=new T.Mesh(eg,B3.tm.eye);B3.head.add(m);m.position.set(x,y,zz).addScaledVector(n,.0012);m.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),n);m.rotateZ(z*.38);m.scale.set(.0205,.0068,1);return m;});
+  B3.hero.glow=[];
   // material swap list
   B3.swap=[];var add=function(m,h){if(m&&m.material)B3.swap.push({m:m,real:m.material,hero:h});};
   B3.base.forEach(function(b){add(b.m,B3.tm.skin);});B3.bust.forEach(function(b){add(b.m,B3.tm.top);});
   Object.keys(B3.limbs).forEach(function(k){add(B3.limbs[k],B3.tm.skin);});
   Object.keys(B3.joints).forEach(function(k){var m=B3.joints[k];add(m,/^(knee|ankle)/.test(k)?B3.tm.pants:m.material===M.shoe?B3.tm.shoe:m.material===M.sole?B3.tm.sole:m.material===M.short?B3.tm.pants:B3.tm.skin);});
   add(B3.bra,B3.tm.top);B3.head.children.forEach(function(c){if(c.material===M.skin)add(c,B3.tm.skin);});
-  B3.musc.forEach(function(x){var h=new T.MeshToonMaterial({color:L(GREENS[0]),gradientMap:gm});add(x.m,h);x.hero=h;});
+  B3.musc.forEach(function(x){add(x.m,B3.tm.skin);x.hero=B3.tm.skin;});
   // ink outlines (inverted hulls) on the skin + clothing silhouette
   B3.hulls=[];var hull=function(m,s,fine){var h=new T.Mesh(m.geometry,fine?B3.tm.inkFine:B3.tm.ink);h.scale.set(1,1,1);h.castShadow=false;h.receiveShadow=false;h.userData.hull=1;m.add(h);B3.hulls.push(h);};
   B3.base.forEach(function(b){hull(b.m,[1.035,1.035,1.035]);});
@@ -1982,43 +1997,72 @@ function b3HeroInit(){
   B3.musc.forEach(function(x){hull(x.m,0,1);});
   B3.heroOn=null;
 }
-var HERO_HIDE_HEAD=[3,4,5,6,7,9,10,12],HERO_UNDER=['quads','ham','add','calves','tib','glutes','abd','hipflex'];
+var HLMAX=24,HERO_HIDE_HEAD=[3,4,5,6,7,8,9,10,11,12],HERO_CONTOUR=['shoulder','chest','back','biceps','triceps'],HERO_UNDER=['quads','ham','add','calves','tib','glutes','abd','hipflex'];
 function b3HeroApply(av){
   var on=!!av&&heroOn(av)&&av.view!=='muscle',T=B3.T;
   B3.swap.forEach(function(x){x.m.material=on?x.hero:x.real;});
   B3.tm.skin.color.set(GREENS[(av&&av.tone)|0]||GREENS[0]).convertSRGBToLinear();
-  B3.musc.forEach(function(x){x.hero.color.copy(B3.tm.skin.color);});
-  B3.hulls.forEach(function(h){h.visible=on;});
+  B3.hulls.forEach(function(h){h.visible=false;});
   B3.head.children.forEach(function(c,i){if(HERO_HIDE_HEAD.indexOf(i)>=0)c.visible=!on;});
   B3.hero.eyes.concat(B3.hero.glow).forEach(function(m){m.visible=on;});
   B3.scene.background=on?B3.heroBg:B3.realBg;B3.scene.fog.color.set(on?0x0a140c:0x0b0b0a).convertSRGBToLinear();
   if(B3.ground){if(!B3.groundReal){B3.groundReal=B3.ground.material;B3.groundHero=new T.MeshToonMaterial({color:new T.Color(0x0d1a11).convertSRGBToLinear(),gradientMap:B3.grad});}B3.ground.material=on?B3.groundHero:B3.groundReal;}
-  B3.lights.forEach(function(x){x.l.intensity=x.i*(on?(x.l.isHemisphereLight?.55:x.l.castShadow?.95:.55):1);});
-  var tm=on?T.NoToneMapping:T.ACESFilmicToneMapping;if(B3.ren.toneMapping!==tm){B3.ren.toneMapping=tm;B3.scene.traverse(function(o){if(o.material)o.material.needsUpdate=true;});}
+  B3.lights.forEach(function(x){x.l.intensity=x.i*(on?(x.l.isHemisphereLight?.8:x.l.castShadow?1.05:.75):1);});
+  var tm=T.ACESFilmicToneMapping;if(B3.ren.toneMapping!==tm){B3.ren.toneMapping=tm;B3.scene.traverse(function(o){if(o.material)o.material.needsUpdate=true;});}
   B3.heroOn=on;
 }
 function b3HeroFrame(J,limbs,trunk,av,hl,e,stretch){
   var on=B3.heroOn,bw=BUILDS[av.build],fem=av.sex==='f',P=B3.hero.pants;
   var showHair=!on||!!((state.avatar||{}).hair&&(state.avatar||{}).hair!=='none');if(B3.hair)B3.hair.visible=showHair;
-  Object.keys(P).forEach(function(k){P[k].visible=on;});[B3.hero.waist,B3.hero.belt].concat(B3.hero.str).forEach(function(m){m.visible=on;});
+  Object.keys(P).forEach(function(k){P[k].visible=on;});[B3.hero.torso,B3.hero.top,B3.hero.waist,B3.hero.belt].concat(B3.hero.str).forEach(function(m){m.visible=on;});
   if(!on){['L','R'].forEach(function(s){B3.limbs['thigh'+s].visible=true;B3.limbs['shin'+s].visible=true;});return;}
   B3.shorts.visible=false;['L','R'].forEach(function(s){B3.joints['short'+s].visible=false;});
-  B3.musc.forEach(function(x){if(HERO_UNDER.indexOf(x.d[0])>=0)x.m.visible=false;});
+  var act=[],sel=B3.sel,U=B3.hlU,T=B3.T;
+  var prim=sel?[sel]:hl.slice(0,3);
+  B3.musc.forEach(function(x){var g=x.d[0];if(prim.indexOf(g)>=0)act.push(x);x.m.visible=false;});
+  act.sort(function(a,b){var sa=a.m.scale,sb=b.m.scale;return sb.x*sb.y*sb.z-sa.x*sa.y*sa.z;});act=act.slice(0,HLMAX);
+  var dir=new T.Vector3();act.forEach(function(x,i){var m=x.m,s=m.scale;dir.set(0,1,0).applyQuaternion(m.quaternion);var hl2=s.y*.75;U.hlA.value[i].copy(m.position).addScaledVector(dir,-hl2);U.hlB.value[i].copy(m.position).addScaledVector(dir,hl2);U.hlR.value[i]=Math.max(s.x,s.z)*1.0+.006;});
+  U.hlN.value=act.length;U.hlC.value.set(sel?0xffffff:stretch?0x2BC4BC:0xE6D21A).convertSRGBToLinear();U.hlI.value=sel?.3+.1*Math.sin(Date.now()/160):stretch?.24+.08*Math.sin(Date.now()/500):.1+.3*e;
   ['L','R'].forEach(function(s){B3.limbs['thigh'+s].visible=false;B3.limbs['shin'+s].visible=false;});
   var legAct=hl.some(function(g){return HERO_UNDER.indexOf(g)>=0;}),pe=0;
   B3.tm.pants.emissive.set(stretch?0x2BC4BC:0xB8A400).convertSRGBToLinear();B3.tm.pants.emissiveIntensity=pe;
   ['L','R'].forEach(function(s){
     var th=limbs['thigh'+s],sh=limbs['shin'+s],fa=limbs['farm'+s],r=bw.hm*bw.limb,r2=bw.limb;
-    B3.joints['knee'+s].scale.setScalar(.066*r);B3.joints['ankle'+s].scale.setScalar(.04*r2);
+    B3.joints['sho'+s].scale.multiplyScalar(.9);B3.joints['elbow'+s].scale.multiplyScalar(.9);B3.joints['knee'+s].scale.setScalar(.066*r);B3.joints['ankle'+s].scale.setScalar(.04*r2);
     P['thigh'+s].position.copy(th.A).addScaledVector(th.d,-.05);P['thigh'+s].quaternion.copy(th.q);P['thigh'+s].scale.set(r*(fem?1.04:1),th.len+.07,r*(fem?1.04:1));
     P['shin'+s].position.copy(sh.A).addScaledVector(sh.d,-.03);P['shin'+s].quaternion.copy(sh.q);P['shin'+s].scale.set(r2,sh.len*.93+.03,r2);
     P['cuff'+s].position.copy(sh.A).addScaledVector(sh.d,sh.len*.86);P['cuff'+s].quaternion.copy(sh.q);P['cuff'+s].scale.set(r2*1.05,sh.len*.1,r2*1.05);
     P['band'+s].position.copy(fa.A).addScaledVector(fa.d,fa.len*.78);P['band'+s].quaternion.copy(fa.q);P['band'+s].scale.set(bw.limb,fa.len*.16,bw.limb);
   });
   var w=B3.hero.waist,b=B3.hero.belt,hw=.152*(fem?1.1:1)*Math.max(.95,bw.wa);
-  w.position.copy(J.pelvis).addScaledVector(trunk.d,.02);w.quaternion.copy(trunk.q);w.scale.set(.108,.105,hw);
-  b.position.copy(J.pelvis).addScaledVector(trunk.d,.085);b.quaternion.copy(trunk.q);b.scale.set(.098*(1+.05*bw.wa),.03,hw*.94);
+  w.position.copy(J.pelvis).addScaledVector(trunk.d,.03);w.quaternion.copy(trunk.q);w.scale.set(.112,.122,hw*1.03);
+  b.position.copy(J.pelvis).addScaledVector(trunk.d,.075);b.quaternion.copy(trunk.q);b.scale.set(.106*(1+.05*bw.wa),.03,hw*.98);
   B3.hero.str.forEach(function(m,i){var z=(i?-1:1)*.022,A=J.pelvis.clone().addScaledVector(trunk.d,.08).addScaledVector(trunk.a,.1).addScaledVector(trunk.z,z),Bp=A.clone().addScaledVector(trunk.d,-.09).addScaledVector(trunk.a,.006).addScaledVector(trunk.z,z*.3);b3Cyl(m,A,Bp,.0035);});
+}
+// smooth one-piece torso (Hero look): superellipse rings along a sculpted profile [y, forward offset, half-depth, half-width]
+var TORSO_PROF=[[.0,0,.05,.08],[.05,0,.078,.112],[.1,.002,.09,.13],[.17,.004,.09,.124],[.24,.008,.1,.134],[.3,.012,.108,.146],[.36,.012,.11,.156],[.42,.004,.1,.172],[.465,-.008,.086,.182],[.5,-.012,.064,.165],[.528,-.012,.036,.11],[.54,-.012,.012,.04]];
+function b3TorsoGeo(ws,ss,ds,fem,y0,y1,grow){
+  var T=B3.T,P=TORSO_PROF,R=40,SEG=36,pos=[],idx=[],n=P.length;
+  function at(k,f){var i=Math.min(n-2,Math.max(0,Math.floor(f))),u=f-i,p0=P[Math.max(0,i-1)][k],p1=P[i][k],p2=P[i+1][k],p3=P[Math.min(n-1,i+2)][k];return .5*((2*p1)+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u*u+(-p0+3*p1-3*p2+p3)*u*u*u);}
+  var fa=0,fb=n-1;if(y0!=null){for(var i=0;i<n-1;i++){if(P[i][0]<=y0)fa=i+(y0-P[i][0])/(P[i+1][0]-P[i][0]);if(P[i][0]<=y1)fb=i+(y1-P[i][0])/(P[i+1][0]-P[i][0]);}}
+  for(var r=0;r<=R;r++){var f=fa+(fb-fa)*r/R,y=at(0,f),cx=at(1,f),rx=at(2,f)*ds,rz=at(3,f),up=Math.min(1,Math.max(0,(y-.12)/.22));rz*=ws+(ss-ws)*up;
+    if(fem){var b=Math.exp(-Math.pow((y-.335)/.06,2));rx+=.018*b;cx+=.01*b;}
+    rx+=grow||0;rz+=grow||0;
+    for(var j=0;j<=SEG;j++){var a=j/SEG*Math.PI*2,c=Math.cos(a),sn=Math.sin(a),e=2/2.6,x=Math.sign(c)*Math.pow(Math.abs(c),e),z=Math.sign(sn)*Math.pow(Math.abs(sn),e);
+      var back=x<0?.94:1;pos.push(cx+x*rx*back,y,z*rz);}}
+  for(r=0;r<R;r++)for(j=0;j<SEG;j++){var A=r*(SEG+1)+j,B=A+SEG+1;idx.push(A,B,A+1,B,B+1,A+1);}
+  var g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+  // weld the seam normals
+  var nm=g.attributes.normal;for(r=0;r<=R;r++){var i0=r*(SEG+1),i1=i0+SEG;var nx=nm.getX(i0)+nm.getX(i1),ny=nm.getY(i0)+nm.getY(i1),nz=nm.getZ(i0)+nm.getZ(i1),l=Math.hypot(nx,ny,nz)||1;nm.setXYZ(i0,nx/l,ny/l,nz/l);nm.setXYZ(i1,nx/l,ny/l,nz/l);}
+  return g;
+}
+function b3HeroTorso(J,trunk,tw,tm,fem){
+  var H=B3.hero,key=[tw.waist,tw.ribs,tm,fem].join('|');
+  if(H.tkey!==key){H.tkey=key;if(H.torso.geometry)H.torso.geometry.dispose();H.torso.geometry=b3TorsoGeo(tw.waist,tw.ribs,Math.sqrt(tm),fem);
+    if(H.top.geometry)H.top.geometry.dispose();H.top.geometry=b3TorsoGeo(tw.waist,tw.ribs,Math.sqrt(tm),fem,.255,.405,.006);}
+  [H.torso,H.top].forEach(function(m){m.position.copy(J.pelvis);m.quaternion.copy(trunk.q);var br=1+.012*Math.sin(Date.now()/700);m.scale.set(br,1,1);});
+  H.torso.visible=true;H.top.visible=fem;
+  B3.base.forEach(function(b){b.m.visible=false;});B3.bust.forEach(function(b){b.m.visible=false;});B3.bra.visible=false;
 }
 function b3Init(){
   var T=B3.T,L=function(h){return new T.Color(h).convertSRGBToLinear();},ren=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
@@ -2159,11 +2203,12 @@ function b3Frame3(ex,P,v,t){
       var kk=g==='chest'&&fem?.75:k;m.scale.set(sz2[0]*kk*bul,sz2[1]*len,sz2[2]*kk*bul);}
     m.visible=!(fem&&!anat&&g==='chest');
     var col=stretch?0x2BC4BC:0xB8A400;
-    if(sel){mat.emissive.set(0xffffff);mat.emissiveIntensity=.35+.2*Math.sin(Date.now()/160);}
+    if(B3.heroOn){}
+    else if(sel){mat.emissive.set(0xffffff);mat.emissiveIntensity=.35+.2*Math.sin(Date.now()/160);}
     else if(act){mat.emissive.set(col);mat.emissiveIntensity=stretch?.6+.25*Math.sin(Date.now()/500):(B3.heroOn?.2:.12)+(B3.heroOn?.42:.5)*e;}
     else{mat.emissive.set(0x000000);mat.emissiveIntensity=0;}
   });
-  b3HeroFrame(J,limbs,trunk,av,hl,e,stretch);
+  b3HeroFrame(J,limbs,trunk,av,hl,e,stretch);if(B3.heroOn)b3HeroTorso(J,trunk,tw,tm,fem);else B3.base.forEach(function(b){b.m.visible=true;});
   // head
   B3.head.position.copy(J.head);B3.head.quaternion.copy(head.q);
   b3Props(ex,J,limbs,trunk);
@@ -2175,7 +2220,7 @@ function b3Frame3(ex,P,v,t){
 }
 function b3Cyl(m,A,B,r){var T=B3.T,d=B.clone().sub(A),l=d.length()||1e-4;m.position.copy(A).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.divideScalar(l));m.scale.set(r,l,r);}
 function b3Props(ex,J,L,trunk){
-  var T=B3.T,G=B3.geo,M=B3.mat,key=ex.id;
+  var T=B3.T,G=B3.geo,M=B3.mat,key=ex.id;B3.ptrunk=trunk;
   if(key!==B3.propKey){B3.propKey=key;if(B3.props)B3.root.remove(B3.props);B3.props=new T.Group();B3.root.add(B3.props);B3.propUpd=[];
     var P=B3.props,mk=function(geo,mat,s,p){var m=b3Mesh(geo,mat,P);if(s)m.scale.set(s[0],s[1],s[2]);if(p)m.position.set(p[0],p[1],p[2]);return m;},u=function(f){B3.propUpd.push(f);};
     var db=function(s){var h=mk(G.cyl,M.steel),p1=mk(new T.CylinderGeometry(1,1,1,6),M.prop),p2=mk(new T.CylinderGeometry(1,1,1,6),M.prop);u(function(J){var c=J['hand'+s],z=new T.Vector3(0,0,1);b3Cyl(h,c.clone().addScaledVector(z,-.07),c.clone().addScaledVector(z,.07),.012);b3Cyl(p1,c.clone().addScaledVector(z,-.1),c.clone().addScaledVector(z,-.06),.045);b3Cyl(p2,c.clone().addScaledVector(z,.06),c.clone().addScaledVector(z,.1),.045);});};
@@ -2200,7 +2245,7 @@ function b3Props(ex,J,L,trunk){
       if(k==='bandfoot'){band(function(J){return J.ankleL;},function(J){return J.handL;});band(function(J){return J.ankleR;},function(J){return J.handR;});}
       if(k==='bandanchor')band(function(J){return J.kneeL;},function(){return new T.Vector3(.7,.55,0);},.012);
       var cab=function(p){var m=mk(G.cyl,M.steel),st=mk(G.box,M.prop,[.12,2.1,.2],[p[0]+.05,1.05,p[2]]);u(function(J){b3Cyl(m,J.handL,new T.Vector3(p[0],p[1],p[2]),.004);});};
-      if(k==='cablehigh')cab([.55,1.9,0]);if(k==='cableface')cab([1,1.5,0]);if(k==='cablemid')cab([1.05,1.1,0]);if(k==='cableside')cab([0,1.12,-1.1]);
+      b3PropX(k,mk,u);if(k==='cablehigh')cab([.55,1.9,0]);if(k==='cableface')cab([1,1.5,0]);if(k==='cablemid')cab([1.05,1.1,0]);if(k==='cableside')cab([0,1.12,-1.1]);
     });
   }
   B3.propUpd.forEach(function(f){f(J);});
@@ -2409,6 +2454,286 @@ var EXS_NEW=[
  {id:'downdog',name:'Downward Dog',cat:'Stretch',eq:['bw'],jt:['Ankles','Hips','Shoulders','Back'],mu:['ham','calves','back','shoulder'],dose:'2 × 30 sec',pat:'downdog',what:'Full back-side stretch.',how:'Hands and feet on the floor, hips high, press the heels down, pedal the feet.',cue:'Long spine before straight legs.',feel:'Calves, hamstrings and lats.',why:'Total-body mobility and recovery.'}
 ];
 EXS_NEW.forEach(function(e){if(!EX_(e.id))EXS.push(e);});
+/* ---- HR² Exercise Database expansion: gym patterns, props and ~170 exercises (original HR² coaching text) ---- */
+(function(){
+var A=function(k,an,f){PAT[k]={an:an,f:f};};
+var ST={pt:'ankleL',x:0,y:-6},BENCH={pt:'neck',x:-45,y:-40},SEAT={pt:'pelvis',x:0,y:-50};
+// barbell / standing
+A('bentrow',ST,[[S(48,-15,22,-10,22,-10,0,0,0,0),'Hinge to 45°. Flat back. Bar hangs under the shoulders.'],[S(48,-15,22,-10,22,-10,-52,8,-52,8),'Row to the belly button. Squeeze the shoulder blades.']]);
+A('frontraise',ST,[[S(2,0,0,0,0,0,4,4,4,4),'Tall. Soft elbows. Ribs down.'],[S(2,0,0,0,0,0,88,92,88,92),'Raise to eye level. Lower for 3 seconds.']]);
+A('uprow',{pt:'pelvis',x:0,y:-90},[[F(0,4,2,4,2,-8,-8,-8,-8),'Hands close. Weight at the thighs.'],[F(0,4,2,4,2,92,168,92,168),'Lead with the elbows. Stop at chest height.']]);
+A('bbsquat',ST,[[S(6,0,0,0,0,0,-48,192,-48,192),'Bar on the upper back. Big breath. Brace.'],[S(36,0,88,-32,88,-32,-30,200,-30,200),'Sit between the heels. Drive up through the mid-foot.']]);
+A('frontsq',ST,[[S(3,0,0,0,0,0,82,200,82,200),'Elbows high. Bar rests on the shoulders.'],[S(22,0,92,-36,92,-36,82,200,82,200),'Stay tall. Knees travel forward. Elbows up.']]);
+A('ohsquat',ST,[[S(3,0,0,0,0,0,172,176,172,176),'Lock the arms overhead. Wide grip.'],[S(24,0,90,-34,90,-34,165,170,165,170),'Sit straight down. Bar stays over the mid-foot.']]);
+A('bbdl',ST,[[S(52,-18,66,-22,66,-22,0,0,0,0),'Bar over the mid-foot. Chest up. Pull the slack out.'],[S(0,0,0,0,0,0,0,0,0,0),'Push the floor away. Lock out with the glutes.']]);
+A('clean',ST,[[S(50,-18,64,-22,64,-22,0,0,0,0),'Set: flat back, arms long.'],[S(-6,0,-4,-4,-4,-4,14,14,14,14,{lf:45,rf:45}),'Extend: hips through, shrug, up on the toes.'],[S(18,0,48,-22,48,-22,82,205,82,205),'Catch: fast elbows, quarter squat, bar on the shoulders.']]);
+A('snatch',ST,[[S(56,-18,70,-24,70,-24,0,0,0,0),'Wide grip. Hips a little lower than a clean.'],[S(-6,0,-4,-4,-4,-4,30,30,30,30,{lf:45,rf:45}),'Drive the hips. Bar stays close.'],[S(24,0,84,-32,84,-32,168,172,168,172),'Punch under. Catch overhead with locked arms.']]);
+A('thruster',ST,[[S(3,0,0,0,0,0,82,200,82,200),'Front rack. Elbows up.'],[S(22,0,92,-36,92,-36,82,200,82,200),'Front squat down.'],[S(0,0,0,0,0,0,176,178,176,178,{lf:80,rf:80}),'Drive up and press in one motion.']]);
+A('kickback',ST,[[S(72,-15,18,-10,18,-10,-80,0,-80,0),'Hinge. Upper arm parallel to the floor.'],[S(72,-15,18,-10,18,-10,-82,-82,-82,-82),'Straighten the elbow. Squeeze the back of the arm.']]);
+A('dbsquat',ST,[[S(4,0,0,0,0,0,2,2,2,2),'Weights at your sides. Tall chest.'],[S(30,0,88,-32,88,-32,10,10,10,10),'Sit down between the heels. Arms stay long.']]);
+A('cabcurl',ST,[[S(4,0,0,0,0,0,10,15,10,15),'Elbows at your sides.'],[S(4,0,0,0,0,0,14,150,14,150),'Curl up. Don\'t swing.']]);
+A('straightpd',ST,[[S(18,0,6,-6,6,-6,150,150,150,150),'Slight hinge. Arms long toward the cable.'],[S(18,0,6,-6,6,-6,-8,-8,-8,-8),'Sweep the bar to your thighs. Arms stay straight.']]);
+A('crossover',{pt:'pelvis',x:0,y:-88},[[F(0,6,3,6,3,100,95,100,95),'Arms wide. Soft elbows. Chest up.'],[F(0,6,3,6,3,-18,-25,-18,-25),'Hug a big tree. Hands meet in front.']]);
+A('cabwood',{pt:'pelvis',x:0,y:-86},[[F(0,12,8,12,8,150,150,105,120),'Hands high on one side.'],[F(0,12,8,12,8,-40,-40,-10,-20),'Chop down across the body. Pivot the back foot.']]);
+A('bbhipthrust',{pt:'neck',x:-50,y:-40},[[S(-60,0,135,0,135,0,110,100,110,100),'Upper back on the bench. Feet flat.'],[S(-95,0,90,-23,90,-23,120,100,120,100),'Drive the hips up. Ribs down. Squeeze 1 second.']]);
+A('backext',{pt:'ankleL',x:-70,y:-30},[[S(150,0,-45,-45,-45,-45,0,0,0,0,{lf:45,rf:45}),'Hinge over the pad. Flat back.'],[S(45,0,-45,-45,-45,-45,100,200,100,200,{lf:45,rf:45}),'Lift to a straight line. Don\'t over-arch.']]);
+A('bulgarian',ST,[[S(4,0,20,-5,-18,-94,5,5,5,5,{rf:-20}),'Back foot on the bench. Tall torso.'],[S(10,0,80,-15,-20,-153,10,10,10,10,{rf:-80}),'Drop straight down. Front heel stays heavy.']]);
+// bench / lying
+A('flyS',BENCH,[[S(-90,0,70,-63,70,-63,180,182,180,182),'Arms over the chest. Soft elbows.'],[S(-90,0,70,-63,70,-63,128,145,128,145),'Open wide and slow. Feel the chest stretch.']]);
+A('incpress',{pt:'pelvis',x:0,y:-50},[[S(-38,0,88,0,88,0,175,178,175,178),'Bench at 30°. Press over the upper chest.'],[S(-38,0,88,0,88,0,55,175,55,175),'Lower to the top of the chest. Elbows at 45°.']]);
+A('skull',BENCH,[[S(-90,0,70,-63,70,-63,165,170,165,170),'Arms up, angled slightly back.'],[S(-90,0,70,-63,70,-63,165,250,165,250),'Bend only the elbows. Lower toward the forehead.']]);
+A('pullover',BENCH,[[S(-90,0,70,-63,70,-63,172,178,172,178),'One weight over the chest. Arms long.'],[S(-90,0,70,-63,70,-63,250,255,250,255),'Reach back over your head. Ribs stay down.']]);
+A('crunch',{pt:'pelvis',x:0,y:-8},[[S(-90,0,135,38,135,38,100,100,100,100),'Knees bent. Low back down.'],[S(-62,-12,135,38,135,38,108,108,108,108),'Curl the ribs to the hips. Exhale.']]);
+A('situp',{pt:'pelvis',x:0,y:-8},[[S(-90,0,135,38,135,38,180,180,180,180),'Lie back. Arms long overhead.'],[S(-8,0,135,38,135,38,120,120,120,120),'Sit all the way up. Reach past the knees.']]);
+A('legraise',{pt:'pelvis',x:0,y:-8},[[S(-90,0,92,92,92,92,80,80,80,80,{lf:175,rf:175}),'Legs long. Low back pressed down.'],[S(-90,0,178,178,178,178,80,80,80,80,{lf:265,rf:265}),'Raise to vertical. Lower slow.']]);
+A('revcrunch',{pt:'neck',x:-50,y:-9},[[S(-90,0,135,40,135,40,80,80,80,80),'Knees bent over the hips.'],[S(-108,0,175,80,175,80,80,80,80,80),'Curl the hips off the floor. Control down.']]);
+A('bicycle',{pt:'pelvis',x:0,y:-8},[[S(-70,-10,150,60,100,100,150,40,150,40),'Elbow toward the opposite knee.'],[S(-70,-10,100,100,150,60,150,40,150,40),'Switch. Long leg stays low.']]);
+A('legcurl',{pt:'pelvis',x:0,y:-46},[[S(90,-10,-90,-90,-90,-90,20,0,20,0,{lf:-100,rf:-100}),'Face down. Pad above the heels.'],[S(90,-10,-90,-178,-90,-178,20,0,20,0,{lf:-178,rf:-178}),'Curl the heels to the glutes. Hips stay down.']]);
+A('dbrowbench',{pt:'kneeR',x:-12,y:-46},[[S(88,-10,0,-90,-10,-5,0,0,0,0,{rf:-90,lf:80}),'Knee and hand on the bench. Flat back.'],[S(88,-10,0,-90,-10,-5,-60,10,0,0,{rf:-90,lf:80}),'Row the elbow past the ribs.']]);
+// seated / machines
+A('legext',SEAT,[[S(-6,0,90,2,90,2,20,40,20,40),'Sit tall. Pad on the lower shins.'],[S(-6,0,90,86,90,86,20,40,20,40,{lf:170,rf:170}),'Straighten the knees. Squeeze 1 second.']]);
+A('seatpress',SEAT,[[S(-4,0,90,2,90,2,18,165,18,165),'Back on the pad. Weights at the shoulders.'],[S(-4,0,90,2,90,2,178,180,178,180),'Press straight up. Don\'t shrug.']]);
+A('latpd',SEAT,[[S(-8,0,90,2,90,2,168,172,168,172),'Thighs locked under the pad. Arms long.'],[S(-12,0,90,2,90,2,25,172,25,172),'Pull the bar to the top of the chest. Elbows down.']]);
+A('seatrow',{pt:'pelvis',x:0,y:-24},[[S(10,0,88,70,88,70,88,88,88,88),'Sit tall. Knees soft. Arms long.'],[S(0,0,88,70,88,70,-40,82,-40,82),'Elbows back. Chest proud. Pause.']]);
+A('machpress',SEAT,[[S(-4,0,90,2,90,2,-28,88,-28,88),'Handles at chest height.'],[S(-4,0,90,2,90,2,86,88,86,88),'Press out. Don\'t lock hard.']]);
+A('legpress',{pt:'pelvis',x:-30,y:-40},[[S(-50,0,165,80,165,80,40,60,40,60),'Back flat on the pad. Knees toward the chest.'],[S(-50,0,128,122,128,122,40,60,40,60),'Press through the whole foot. Soft knees at the top.']]);
+A('seatcalf',{pt:'toeL',x:30,y:-2},[[S(0,0,90,0,90,0,30,60,30,60,{lf:92,rf:92}),'Balls of the feet on the edge.'],[S(0,0,90,0,90,0,30,60,30,60,{lf:48,rf:48}),'Rise high. Pause at the top.']]);
+A('dip',{pt:'handL',x:6,y:-128},[[S(8,0,10,-60,10,-60,0,0,0,0,{lf:30,rf:30}),'Locked out on the bars. Shoulders down.'],[S(22,0,20,-70,20,-70,-78,4,-78,4,{lf:20,rf:20}),'Lower until the upper arms are level. Push back up.']]);
+A('hangleg',{pt:'handL',x:8,y:-196},[[S(0,0,0,0,0,0,180,180,180,180),'Dead hang. Squeeze the bar.'],[S(-8,0,95,85,95,85,180,180,180,180,{lf:175,rf:175}),'Raise the legs. No swinging.']]);
+A('hangknee',{pt:'handL',x:8,y:-196},[[S(0,0,0,0,0,0,180,180,180,180),'Dead hang.'],[S(-8,0,110,-5,110,-5,180,180,180,180),'Knees to the chest. Lower slow.']]);
+A('cabcrunch',{pt:'kneeL',x:0,y:-4},[[S(12,0,0,-90,0,-90,-160,-50,-160,-50,{lf:-90,rf:-90}),'Kneel. Rope beside the head.'],[S(72,-10,0,-90,0,-90,-110,-30,-110,-30,{lf:-90,rf:-90}),'Crunch the ribs toward the hips.']]);
+A('rollout',{pt:'kneeL',x:-30,y:-4},[[S(55,0,25,-90,25,-90,22,22,22,22,{lf:-90,rf:-90}),'Kneel. Wheel under the shoulders.'],[S(78,0,-45,-90,-45,-90,118,118,118,118,{lf:-90,rf:-90}),'Roll out long. Ribs down. Pull back with the abs.']]);
+A('kneepush',{pt:'kneeL',x:-20,y:-4},[[S(60,0,-30,-100,-30,-100,0,0,0,0,{lf:-170,rf:-170}),'Knees down. Straight line knees to head.'],[S(78,0,-45,-100,-45,-100,-100,0,-100,0,{lf:-170,rf:-170}),'Chest to the floor. Press away.']]);
+A('incpush',{pt:'handL',x:30,y:-40},[[S(48,0,-48,-48,-48,-48,0,0,0,0,{lf:-25,rf:-25}),'Hands on the bench. Body straight.'],[S(62,0,-62,-62,-62,-62,-92,4,-92,4,{lf:-15,rf:-15}),'Chest to the edge. Push back.']]);
+A('pike',{pt:'ankleL',x:-45,y:-6},[[S(130,0,-35,-35,-35,-35,40,40,40,40,{lf:80,rf:80}),'Hips high. Hands shoulder-width.'],[S(140,0,-40,-40,-40,-40,-10,60,-10,60,{lf:80,rf:80}),'Lower the head between the hands.']]);
+A('lsit',{pt:'handL',x:0,y:-34},[[S(-4,0,90,90,90,90,0,0,0,0,{lf:178,rf:178}),'Press down. Lift the hips.'],[S(-6,0,92,92,92,92,0,0,0,0,{lf:178,rf:178}),'Legs long and level. Breathe.']]);
+
+var EQ2=[['bb','Barbell & plates'],['machine','Gym machines']];EQ2.forEach(function(x){if(!EQUIP.some(function(y){return y[0]===x[0];}))EQUIP.push(x);});
+
+var X=function(id,name,cat,eq,mu,jt,dose,pat,pr,what,how,cue,feel,why){return {id:id,name:name,cat:cat,eq:eq,mu:mu,jt:jt,dose:dose,pat:pat,pr:pr,what:what,how:how,cue:cue,feel:feel,why:why,db:1};};
+var L=[
+// ---------- CHEST ----------
+X('bbbench','Barbell Bench Press','Strength',['bb','bench'],['chest','triceps','shoulder'],['Shoulders','Elbows'],'4 × 5–8','press',['benchpress','bb'],'The classic upper-body strength lift.','Lie with eyes under the bar, feet planted. Unrack, lower to the lower chest, press back up over the shoulders.','Bend the bar. Shoulder blades pinned. Elbows at 45°.','Chest and the back of the arms.','Builds pushing strength for blocking and stiff-arms.'),
+X('closebench','Close-Grip Bench Press','Strength',['bb','bench'],['triceps','chest'],['Elbows','Shoulders'],'3 × 6–8','press',['benchpress','bb'],'Bench press with hands shoulder-width.','Grip just inside shoulder width. Lower to the lower chest with elbows tucked, then press.','Elbows brush the ribs.','Triceps first, then chest.','Lockout strength for hand punches.'),
+X('incbbbench','Incline Barbell Press','Strength',['bb','bench'],['chest','shoulder','triceps'],['Shoulders','Elbows'],'4 × 6–8','incpress',['seat','backpad','bb'],'Bench press on a 30° incline.','Set the bench low. Lower the bar to the top of the chest and press back over the chin.','Short incline. Ribs down.','Upper chest and front shoulders.','Upper-chest strength for punching upward.'),
+X('incdbpress','Incline Dumbbell Press','Strength',['db','bench'],['chest','shoulder','triceps'],['Shoulders','Elbows'],'3 × 8–10','incpress',['seat','backpad','db'],'Dumbbell press on an incline bench.','Start with the weights at the shoulders, press up and slightly in, lower under control.','Wrists stacked over elbows.','Upper chest.','Each arm works on its own, so weak sides can\'t hide.'),
+X('declinepu','Decline Push-Up','Strength',['bw','bench'],['chest','shoulder','triceps','core'],['Shoulders','Elbows','Core'],'3 × 8–12','pushup',['benchcop'],'Push-up with feet raised.','Feet on a bench, hands on the floor. Keep a straight body as you lower and press.','Hips don\'t sag.','Upper chest and shoulders.','A harder push-up with no equipment besides a bench.'),
+X('incpushup','Incline Push-Up','Strength',['bw','bench'],['chest','triceps','core'],['Shoulders','Elbows'],'3 × 10–15','incpush',['box'],'Push-up with hands on a bench or box.','Hands on the edge, body straight. Lower your chest to the edge and press away.','Squeeze the glutes the whole time.','Chest and triceps.','The best starting point for building to full push-ups.'),
+X('kneepushup','Knee Push-Up','Strength',['bw'],['chest','triceps'],['Shoulders','Elbows'],'3 × 10–15','kneepush',null,'Push-up from the knees.','Knees on the floor, hands under the shoulders. Lower with a straight line from knees to head.','Hips stay in line.','Chest and triceps.','Lets younger athletes build clean reps first.'),
+X('widepushup','Wide Push-Up','Strength',['bw'],['chest','shoulder'],['Shoulders'],'3 × 10','pushup',null,'Push-up with a wide hand position.','Hands a bit wider than the shoulders. Lower slowly and press back up.','Elbows angle out, not flared flat.','More chest.','Variation to hit the chest from a new angle.'),
+X('diamondpu','Diamond Push-Up','Strength',['bw'],['triceps','chest'],['Elbows','Shoulders'],'3 × 6–10','pushup',null,'Push-up with hands close together.','Make a diamond with your thumbs and fingers under the chest. Lower with elbows tight.','Elbows track back.','Triceps.','Builds lockout strength with no equipment.'),
+X('pikepushup','Pike Push-Up','Strength',['bw'],['shoulder','triceps'],['Shoulders','Elbows'],'3 × 6–10','pike',null,'Shoulder-focused push-up with hips high.','From a V-shape, bend the elbows to lower your head between your hands, then press up.','Head goes forward of the hands.','Shoulders.','Builds toward overhead strength without weights.'),
+X('clapushup','Clap Push-Up','Power',['bw'],['chest','triceps','shoulder'],['Shoulders','Elbows'],'3 × 5','pushup',null,'Explosive push-up with a clap.','Lower fast, push hard enough to leave the floor, clap and land with soft elbows.','Fast up. Soft landing.','Chest and triceps working fast.','Upper-body power for punches and stiff-arms.'),
+X('dbfly','Dumbbell Fly','Strength',['db','bench'],['chest','shoulder'],['Shoulders'],'3 × 10–12','flyS',['benchpress','db'],'Chest isolation on a flat bench.','Weights over the chest with soft elbows. Open wide in an arc, then squeeze back together.','Light weight. Big stretch. Same elbow bend all the way.','Chest stretch at the bottom.','Chest size and shoulder control.'),
+X('incdbfly','Incline Dumbbell Fly','Strength',['db','bench'],['chest','shoulder'],['Shoulders'],'3 × 10–12','flyS',['benchpress','db'],'Fly on an incline bench.','Same as a flat fly with the bench raised a notch or two.','Arc, don\'t press.','Upper chest.','Upper-chest shape and control.'),
+X('cabcross','Cable Crossover','Strength',['cable'],['chest','shoulder'],['Shoulders'],'3 × 12','crossover',['cableside'],'Standing fly with two cables.','Step forward in a split stance. Bring the handles down and together in front of the hips.','Hug a big tree.','Inner chest.','Chest work that\'s easy on the shoulders.'),
+X('pecdeck','Pec Deck Machine','Strength',['machine'],['chest'],['Shoulders'],'3 × 12','crossover',null,'Seated machine fly.','Set the seat so the handles are at chest height. Squeeze them together, return slowly.','Shoulders down and back.','Chest.','Simple and safe chest isolation.'),
+X('chestpressm','Machine Chest Press','Strength',['machine'],['chest','triceps','shoulder'],['Shoulders','Elbows'],'3 × 10','machpress',['seat','backpad'],'Seated pressing machine.','Set handles at chest height. Press out, return under control.','Don\'t let the plates touch between reps.','Chest and triceps.','A safe way to push hard without a spotter.'),
+X('dbsqueeze','Dumbbell Squeeze Press','Strength',['db','bench'],['chest','triceps'],['Elbows'],'3 × 10','press',['benchpress','db'],'Press with the dumbbells pushed together.','Press the weights together hard and keep them touching as you lower and press.','Crush the bells together.','Inner chest and triceps.','Builds chest tension through the whole rep.'),
+X('benchdip','Bench Dip','Strength',['bw','bench'],['triceps','chest','shoulder'],['Elbows','Shoulders'],'3 × 10','dip',null,'Triceps dip with hands on a bench.','Hands on the bench behind you, legs out. Bend the elbows to lower, press back up.','Shoulders away from the ears.','Triceps.','Triceps strength with only a bench.'),
+X('pardip','Parallel Bar Dip','Strength',['bar'],['triceps','chest','shoulder'],['Elbows','Shoulders'],'3 × 6–10','dip',['dipbars'],'Bodyweight dip on two bars.','Lock out on the bars, lower until the upper arms are level, press back up.','Slight forward lean. Control the bottom.','Chest and triceps.','One of the best bodyweight pushing builders.'),
+X('assistdip','Assisted Dip Machine','Strength',['machine'],['triceps','chest'],['Elbows','Shoulders'],'3 × 8–10','dip',['dipbars'],'Dip with a counterweight.','Kneel on the pad, lock out, lower until the upper arms are level, press up.','Less assist each week.','Triceps and chest.','Builds up to full bodyweight dips.'),
+// ---------- BACK ----------
+X('bbrow','Barbell Bent-Over Row','Strength',['bb'],['back','biceps','lowback'],['Back','Shoulders'],'4 × 6–8','bentrow',['bb'],'Two-arm row while hinged.','Hinge to about 45° with a flat back. Row the bar to the belly button and lower.','Chest stays still. Only the arms move.','Lats and mid-back.','Upper-back strength protects the shoulders in contact.'),
+X('pendlay','Pendlay Row','Power',['bb'],['back','lowback'],['Back','Shoulders'],'4 × 5','bentrow',['bb'],'Explosive row from the floor each rep.','Torso flat, pull the bar fast from the floor to the chest, return it to the floor.','Explode up. Reset each rep.','Mid-back working fast.','Fast pulling power for blocking and tackling.'),
+X('dbrow2','Two-Arm Dumbbell Row','Strength',['db'],['back','biceps'],['Back','Shoulders'],'3 × 10','bentrow',['db'],'Bent-over row with two dumbbells.','Hinge, let the weights hang, row both elbows past the ribs.','Neck long. Squeeze at the top.','Lats.','Balanced back strength on both sides.'),
+X('benchrow','Bench-Supported Dumbbell Row','Strength',['db','bench'],['back','biceps'],['Back','Shoulders'],'3 × 10 each','dbrowbench',['db1','padrow'],'One-arm row with a knee and hand on a bench.','Flat back, weight hanging. Row the elbow toward the hip and lower slowly.','Don\'t twist open.','Lat on the working side.','Strong lats with the back supported.'),
+X('kbrow','Kettlebell Row','Strength',['kb'],['back','biceps'],['Back'],'3 × 10 each','row1',['db1'],'One-arm row with a kettlebell.','Stagger your stance, hinge, row the bell to the hip.','Pull with the elbow.','Lats.','A home-friendly row.'),
+X('tbarrow','T-Bar Row','Strength',['bb'],['back','biceps','lowback'],['Back'],'4 × 8','bentrow',['bb'],'Landmine row with a close grip.','Straddle the bar, hinge, row the handle to your chest.','Hips stay locked.','Mid-back.','Thick upper back for contact.'),
+X('latpulldown','Lat Pulldown','Strength',['machine','cable'],['back','biceps'],['Shoulders'],'3 × 10','latpd',['seat','latbar'],'Seated vertical pull.','Grip a bit wider than the shoulders. Pull the bar to the top of the chest, return slowly.','Elbows drive down to the back pockets.','Lats.','Builds toward pull-ups.'),
+X('closepd','Close-Grip Pulldown','Strength',['machine','cable'],['back','biceps'],['Shoulders'],'3 × 10','latpd',['seat','latbar'],'Pulldown with a narrow handle.','Use the V-handle. Pull to the chest with elbows close.','Lean back just a little.','Lower lats and biceps.','Variation for lat strength.'),
+X('revpd','Reverse-Grip Pulldown','Strength',['machine','cable'],['back','biceps'],['Shoulders','Elbows'],'3 × 10','latpd',['seat','latbar'],'Pulldown with palms facing you.','Shoulder-width underhand grip. Pull to the chest.','Chest up to the bar.','Lats and biceps.','Builds chin-up strength.'),
+X('straightpd','Straight-Arm Pulldown','Strength',['cable'],['back','core'],['Shoulders'],'3 × 12','straightpd',['cablehigh'],'Lat isolation with straight arms.','Facing the cable, push the bar down in an arc to your thighs with long arms.','Arms stay straight. Ribs down.','Lats.','Teaches the lats to work without the biceps.'),
+X('seatedrow','Seated Cable Row','Strength',['cable','machine'],['back','biceps'],['Back','Shoulders'],'3 × 10','seatrow',['cablelow'],'Seated horizontal pull.','Sit tall, knees soft. Pull the handle to the belly, squeeze, and reach forward again.','Torso still. Pause at the chest.','Mid-back.','Posture and shoulder health.'),
+X('machrow','Machine Row','Strength',['machine'],['back','biceps'],['Back'],'3 × 10','seatrow',['cablelow'],'Chest-supported row machine.','Chest on the pad, pull the handles back, squeeze the shoulder blades.','Elbows back, not up.','Mid-back.','Back work without low-back stress.'),
+X('widepullup','Wide-Grip Pull-Up','Strength',['bar'],['back','biceps'],['Shoulders','Elbows'],'4 × 5–8','pullup',['bar'],'Pull-up with a wide grip.','Grip wider than the shoulders. Pull your chest to the bar and lower fully.','Chest to the bar. No kipping.','Lats.','Top bodyweight back builder.'),
+X('neutralpu','Neutral-Grip Pull-Up','Strength',['bar'],['back','biceps','forearm'],['Shoulders','Elbows'],'4 × 5–8','pullup',['bar'],'Pull-up with palms facing each other.','Grip parallel handles. Pull up until the chin clears.','Shoulders packed down.','Lats, biceps, grip.','The friendliest pull-up for the shoulders.'),
+X('bandpullup','Band-Assisted Pull-Up','Strength',['bar','band'],['back','biceps'],['Shoulders','Elbows'],'3 × 6–8','pullup',['bar'],'Pull-up with a band under the knee or foot.','Loop a band on the bar, put one knee in, do full pull-ups.','Lighter band over time.','Lats.','The path to your first pull-up.'),
+X('negpullup','Negative Pull-Up','Strength',['bar','box'],['back','biceps'],['Shoulders','Elbows'],'3 × 4 (5-sec lower)','pullup',['bar'],'Slow lowering from the top of a pull-up.','Jump or step to the top position. Lower for 5 seconds to a dead hang.','Fight it the whole way.','Lats.','Builds strength fast for athletes who can\'t do one yet.'),
+X('assistpu','Assisted Pull-Up Machine','Strength',['machine'],['back','biceps'],['Shoulders'],'3 × 8','pullup',['bar'],'Pull-up with a counterweight.','Kneel on the pad, pull your chest up, lower fully.','Reduce the assist weekly.','Lats.','Safe progression to pull-ups.'),
+X('scappull','Scapular Pull-Up','Prehab',['bar'],['back','rotator'],['Shoulders'],'2 × 10','pullup',['bar'],'Shoulder-blade-only pull from a hang.','Hang with straight arms. Pull your shoulders down away from the ears, then relax.','Arms stay straight.','Lower traps.','Healthy shoulders and a stronger pull-up start.'),
+X('deadhang','Dead Hang','Prehab',['bar'],['forearm','back','shoulder'],['Shoulders'],'3 × 20–40 sec','hangleg',['bar'],'Hang from the bar.','Grip the bar and hang with feet off the ground. Breathe.','Relax the legs. Squeeze the bar.','Grip and stretch in the lats.','Grip strength and shoulder decompression.'),
+X('deadlift','Conventional Deadlift','Strength',['bb'],['glutes','ham','lowback','back','forearm'],['Hips','Back','Knees'],'4 × 3–5','bbdl',['bb'],'Lift the barbell from the floor to the hips.','Bar over the mid-foot, hip-width stance. Grip, flatten the back, push the floor away to stand tall.','Bar stays touching the legs. Lock out with the glutes.','Glutes, hamstrings, grip and back.','Total-body strength.'),
+X('sumodl','Sumo Deadlift','Strength',['bb'],['glutes','add','quads','lowback'],['Hips','Knees','Back'],'4 × 3–5','bbdl',['bb'],'Wide-stance deadlift.','Feet wide with toes out, hands inside the knees. Push the knees out and stand up.','Spread the floor.','Glutes and inner thigh.','Hip strength with a more upright torso.'),
+X('bbrdl','Barbell Romanian Deadlift','Strength',['bb'],['ham','glutes','lowback'],['Hips','Back'],'3 × 8','hinge',['bb'],'Hip hinge with a barbell from standing.','Soft knees. Push the hips back until you feel the hamstrings, then drive the hips forward.','Bar slides down the thighs.','Hamstrings.','Hamstring strength to protect against pulls.'),
+X('dbrdl','Dumbbell Romanian Deadlift','Strength',['db'],['ham','glutes'],['Hips','Back'],'3 × 10','hinge',['db'],'Romanian deadlift holding dumbbells.','Weights in front of the thighs. Hinge back, flat back, stand tall.','Hips back, not down.','Hamstrings.','Easy to learn hamstring builder.'),
+X('kbdl','Kettlebell Deadlift','Strength',['kb'],['glutes','ham'],['Hips','Back'],'3 × 10','hinge',['kb'],'Deadlift a kettlebell from between the feet.','Bell between the feet, hinge, grab, stand tall.','Flat back.','Glutes and hamstrings.','The first hinge for young athletes.'),
+X('stiffdl','Stiff-Leg Deadlift','Strength',['bb','db'],['ham','lowback','glutes'],['Hips','Back'],'3 × 8','hinge',['bb'],'Hinge with nearly straight knees.','Knees barely bent. Lower until the hamstrings are stretched, stand up.','Slow and controlled.','Hamstrings.','Hamstring length and strength together.'),
+X('rackpull','Rack Pull','Strength',['bb'],['back','glutes','forearm'],['Hips','Back'],'3 × 5','hinge',['bb'],'Partial deadlift from knee height.','Bar on the safeties at the knees. Stand up with it, squeeze, lower.','Shoulders back at the top.','Upper back and grip.','Lockout and grip strength.'),
+X('hyperext','Back Extension','Strength',['machine'],['lowback','glutes','ham'],['Back','Hips'],'3 × 12','backext',['hyper'],'Hinge on a 45° back-extension bench.','Hips on the pad, feet locked. Lower your chest, then lift to a straight line.','Squeeze the glutes at the top.','Low back and glutes.','Back health and hinge strength.'),
+X('revhyper','Reverse Hyper (bench)','Prehab',['bench'],['glutes','lowback','ham'],['Back','Hips'],'3 × 12','superman',null,'Face-down leg lift on a bench.','Hips at the edge of a bench. Lift both legs to body height and lower slowly.','Glutes do the lifting.','Glutes and low back.','Low-back care.'),
+X('bbgoodam','Barbell Good Morning','Strength',['bb'],['ham','lowback','glutes'],['Hips','Back'],'3 × 8','goodmorning',['bbback'],'Hip hinge with the bar on your back.','Bar on the upper back, soft knees. Push the hips back to about 45°, stand up.','Light weight. Long spine.','Hamstrings and low back.','Hinge strength for a powerful stance.'),
+// ---------- SHOULDERS ----------
+X('bbohp','Barbell Overhead Press','Strength',['bb'],['shoulder','triceps','core'],['Shoulders','Elbows','Core'],'4 × 5','ohp',['bb'],'Standing barbell press.','Bar at the shoulders, squeeze the glutes, press straight up and move your head through.','Bar path straight. Ribs down.','Shoulders and triceps.','Overhead strength and core stability.'),
+X('pushpress','Push Press','Power',['bb','db'],['shoulder','triceps','quads'],['Shoulders','Knees'],'4 × 4','thruster',['bb'],'Overhead press driven by the legs.','Dip at the knees, drive up, use the momentum to press the bar overhead.','Dip straight down. Drive hard.','Shoulders and legs together.','Power transfers from the legs to the arms.'),
+X('seatdbpress','Seated Dumbbell Press','Strength',['db','bench'],['shoulder','triceps'],['Shoulders','Elbows'],'3 × 8–10','seatpress',['seat','backpad','db'],'Shoulder press seated on a bench.','Back against the pad, weights at the shoulders, press up and bring them slightly together.','No arching.','Shoulders.','Shoulder strength with the back supported.'),
+X('arnold','Arnold Press','Strength',['db'],['shoulder','triceps'],['Shoulders'],'3 × 10','seatpress',['seat','backpad','db'],'Rotating dumbbell press.','Start palms facing you at the chin. Rotate out as you press overhead.','Smooth turn.','Front and side shoulders.','Full shoulder range.'),
+X('machpressoh','Machine Shoulder Press','Strength',['machine'],['shoulder','triceps'],['Shoulders'],'3 × 10','seatpress',['seat','backpad'],'Seated pressing machine.','Handles at shoulder height. Press up and return slowly.','Control the lowering.','Shoulders.','Safe overhead pressing.'),
+X('landmine','Landmine Press','Strength',['bb'],['shoulder','chest','core'],['Shoulders','Core'],'3 × 8 each','ohp',['db1'],'Angled press with one end of a bar anchored.','Hold the end of the bar at the shoulder. Press up and forward.','Reach long at the top.','Front shoulder and upper chest.','Shoulder-friendly pressing for athletes.'),
+X('dblatraise','Dumbbell Lateral Raise','Strength',['db'],['shoulder'],['Shoulders'],'3 × 12–15','latraise',['db'],'Side raises for the shoulders.','Raise to shoulder height leading with the elbows. Lower for 3 seconds.','Pour the water out slightly.','Side shoulders.','Shoulder width and health.'),
+X('cablelat','Cable Lateral Raise','Strength',['cable'],['shoulder'],['Shoulders'],'3 × 12 each','latraise',['cableside'],'One-arm lateral raise on a cable.','Stand beside the low pulley, raise out to the side to shoulder height.','Steady tension.','Side shoulder.','Constant tension version.'),
+X('dbfrontraise','Dumbbell Front Raise','Strength',['db'],['shoulder'],['Shoulders'],'3 × 12','frontraise',['db'],'Raise the arms in front.','Lift to eye level with soft elbows. Lower slowly.','No swinging.','Front shoulders.','Front-shoulder strength.'),
+X('platefr','Plate Front Raise','Strength',['bb'],['shoulder','core'],['Shoulders'],'3 × 12','frontraise',['mb'],'Front raise holding a weight plate.','Hold a plate like a steering wheel and raise it to eye level.','Ribs down.','Front shoulders.','Simple shoulder builder.'),
+X('cabfr','Cable Front Raise','Strength',['cable'],['shoulder'],['Shoulders'],'3 × 12','frontraise',['cablelow'],'Front raise on a low cable.','Face away from the pulley, raise to eye level.','Steady.','Front shoulders.','Steady-tension variation.'),
+X('reardelt','Bent-Over Rear Delt Fly','Prehab',['db'],['shoulder','back','rotator'],['Shoulders'],'3 × 15','pullapart',['db'],'Fly for the back of the shoulders.','Hinge forward, arms hanging. Raise the weights out to the side with soft elbows.','Lead with the pinkies.','Back of the shoulders.','Balances all the pressing athletes do.'),
+X('revpecdeck','Reverse Pec Deck','Prehab',['machine'],['shoulder','back'],['Shoulders'],'3 × 15','pullapart',null,'Machine fly for the rear shoulders.','Face the pad. Push the handles back and out, return slowly.','Squeeze, don\'t swing.','Back of the shoulders.','Posture and shoulder balance.'),
+X('cabrearfly','Cable Rear Delt Fly','Prehab',['cable'],['shoulder','back'],['Shoulders'],'3 × 15','pullapart',['cableface'],'Rear delt fly with crossed cables.','Hold opposite cables at shoulder height, pull them apart and back.','Arms long.','Rear shoulders.','Shoulder health.'),
+X('bbuprow','Upright Row','Strength',['bb','db'],['shoulder','back'],['Shoulders','Elbows'],'3 × 10','uprow',['bb'],'Pull the weight up the front of the body.','Hands shoulder-width. Lead with the elbows to chest height.','Stop at chest height.','Shoulders and traps.','Shoulder strength. Keep it moderate.'),
+X('cabuprow','Cable Upright Row','Strength',['cable'],['shoulder','back'],['Shoulders'],'3 × 12','uprow',['cablelow'],'Upright row on a low cable.','Pull the bar up to chest height with the elbows high.','Smooth.','Shoulders.','Constant tension variation.'),
+X('bandohp','Band Overhead Press','Strength',['band'],['shoulder','triceps'],['Shoulders'],'3 × 12','ohp',['bandfoot'],'Overhead press against a band.','Stand on the band, press the handles overhead.','Squeeze at the top.','Shoulders.','Travel-friendly shoulder work.'),
+X('cuban','Cuban Rotation','Prehab',['db','band'],['rotator','shoulder'],['Shoulders'],'2 × 10','extrot',['db'],'Rotator cuff rotation with elbows high.','Elbows at shoulder height, rotate the forearms up, then press.','Light and slow.','Back of the shoulder.','Throwing-arm care for QBs.'),
+// ---------- ARMS ----------
+X('bbcurl','Barbell Curl','Strength',['bb'],['biceps','forearm'],['Elbows'],'3 × 8–10','curl',['bb'],'Two-arm curl with a barbell.','Shoulder-width grip, elbows pinned. Curl and lower slowly.','No hip swing.','Biceps.','Arm strength for holding the ball and blocking.'),
+X('ezcurl','EZ-Bar Curl','Strength',['bb'],['biceps','forearm'],['Elbows'],'3 × 10','curl',['bb'],'Curl on the angled EZ bar.','Grip the angled spots, curl, lower slowly.','Wrists relaxed.','Biceps.','Easier on the wrists.'),
+X('preacher','Preacher Curl','Strength',['db','bb','bench'],['biceps'],['Elbows'],'3 × 10','curl',['db'],'Curl with arms on a pad.','Back of the arms on the pad. Curl up, lower to almost straight.','Don\'t lock out hard.','Biceps.','Strict biceps strength.'),
+X('inccurl','Incline Dumbbell Curl','Strength',['db','bench'],['biceps'],['Elbows','Shoulders'],'3 × 10','curl',['db'],'Curl leaning back on an incline bench.','Lie back with arms hanging, curl without moving the elbows.','Full stretch at the bottom.','Long head of the biceps.','Biceps in a stretched position.'),
+X('conccurl','Concentration Curl','Strength',['db'],['biceps'],['Elbows'],'3 × 10 each','curl',['db1'],'Seated one-arm curl.','Elbow against the inner thigh. Curl and squeeze.','Slow lowering.','Biceps peak.','Strict, focused arm work.'),
+X('cablecurl','Cable Curl','Strength',['cable'],['biceps','forearm'],['Elbows'],'3 × 12','cabcurl',['cablelow'],'Curl on the low cable.','Elbows at the sides. Curl up, lower slowly.','Constant tension.','Biceps.','Steady tension on the arms.'),
+X('revcurl','Reverse Curl','Strength',['bb','db'],['forearm','biceps'],['Elbows'],'3 × 12','curl',['bb'],'Curl with palms down.','Overhand grip. Curl to the shoulders with straight wrists.','Wrists stay flat.','Forearms.','Grip and forearm strength.'),
+X('zottman','Zottman Curl','Strength',['db'],['biceps','forearm'],['Elbows'],'3 × 10','curl',['db'],'Curl up palm-up, lower palm-down.','Curl up, rotate palms down at the top, lower slowly.','Slow on the way down.','Biceps and forearms.','Complete arm builder.'),
+X('bandcurl','Band Curl','Strength',['band'],['biceps'],['Elbows'],'3 × 15','curl',['bandfoot'],'Curl against a band.','Stand on the band and curl the handles up.','Squeeze at the top.','Biceps.','Arm work anywhere.'),
+X('skullcrusher','Skull Crusher','Strength',['bb','bench'],['triceps'],['Elbows'],'3 × 10','skull',['benchpress','bb'],'Lying triceps extension.','Arms up, angled slightly back. Bend only the elbows to lower, then straighten.','Elbows stay still.','Triceps.','Lockout strength.'),
+X('dbskull','Dumbbell Skull Crusher','Strength',['db','bench'],['triceps'],['Elbows'],'3 × 10','skull',['benchpress','db'],'Lying triceps extension with dumbbells.','Palms facing each other. Lower beside the head, extend up.','Slow down, strong up.','Triceps.','Each arm works on its own.'),
+X('dbkickback','Dumbbell Kickback','Strength',['db'],['triceps'],['Elbows'],'3 × 12','kickback',['db'],'Triceps extension while hinged.','Hinge, upper arms parallel to the floor, straighten the elbows back.','Upper arm stays still.','Triceps.','Triceps finisher.'),
+X('ropepd','Rope Pushdown','Strength',['cable'],['triceps'],['Elbows'],'3 × 12','pushdown',['cablehigh'],'Triceps pushdown with a rope.','Elbows at the sides, push down and split the rope at the bottom.','Spread the rope.','Triceps.','Strong, healthy elbows.'),
+X('ohcable','Overhead Cable Extension','Strength',['cable'],['triceps'],['Elbows','Shoulders'],'3 × 12','ohtri',['cablelow'],'Triceps extension overhead on a cable.','Face away from the pulley, elbows by your ears, extend up.','Elbows forward.','Long head of the triceps.','Triceps in a stretched position.'),
+X('jmpress','JM Press','Strength',['bb','bench'],['triceps','chest'],['Elbows'],'3 × 8','skull',['benchpress','bb'],'Hybrid of a close-grip press and a skull crusher.','Close grip, lower the bar toward the chin with elbows forward, press back.','Controlled.','Triceps.','Pressing lockout power.'),
+X('tatepress','Tate Press','Strength',['db','bench'],['triceps'],['Elbows'],'3 × 10','skull',['benchpress','db'],'Elbows-out dumbbell triceps press.','Dumbbells over the chest, lower them to touch the chest with elbows out, press up.','Light weight.','Triceps.','Elbow-friendly triceps work.'),
+X('wristcurl','Wrist Roller','Strength',['bb'],['forearm'],['Elbows'],'3 rounds','frontraise',['bb'],'Roll a weight up on a rope.','Arms out front, roll the handle to wind the weight up, then unroll slowly.','Arms stay up.','Forearms burning.','Grip for ball security.'),
+// ---------- LEGS ----------
+X('backsquat','Barbell Back Squat','Strength',['bb'],['quads','glutes','add','core'],['Knees','Hips','Back'],'4 × 5','bbsquat',['bbback'],'The king of leg strength.','Bar on the upper back, feet shoulder-width. Brace, sit down to depth, drive up.','Knees track the toes. Chest proud.','Quads, glutes, core.','Lower-body strength for everything on the field.'),
+X('frontsquat','Barbell Front Squat','Strength',['bb'],['quads','core','glutes'],['Knees','Hips','Core'],'4 × 5','frontsq',['bbfront'],'Squat with the bar on the front of the shoulders.','Bar on the shoulders, elbows high. Squat down staying tall, drive up.','Elbows up the whole time.','Quads and core.','Upright squat that\'s easier on the low back.'),
+X('ohsq','Overhead Squat','Mobility',['bb'],['quads','shoulder','core'],['Shoulders','Hips','Ankles'],'3 × 5 (light)','ohsquat',['bb'],'Squat with the bar locked overhead.','Wide grip, arms locked overhead. Sit down while the bar stays over the mid-foot.','Push up into the bar.','Shoulders, hips and core.','Mobility and stability test.'),
+X('boxsquat','Box Squat','Strength',['bb','box'],['glutes','ham','quads'],['Hips','Knees'],'4 × 3–5','bbsquat',['bbback','box'],'Squat to a box.','Sit back to the box, pause, drive up hard.','Sit back. Stay tight on the box.','Glutes and hamstrings.','Teaches hip drive and power out of the hole.'),
+X('pausesquat','Pause Squat','Strength',['bb'],['quads','glutes'],['Knees','Hips'],'3 × 3 (2-sec pause)','bbsquat',['bbback'],'Squat with a pause at the bottom.','Squat to depth, hold 2 seconds, drive up.','Stay tight in the hole.','Quads and glutes.','Strength out of the bottom.'),
+X('dbsquat','Dumbbell Squat','Strength',['db'],['quads','glutes'],['Knees','Hips'],'3 × 10','dbsquat',['db'],'Squat holding dumbbells at the sides.','Weights at the sides, sit down between the heels, stand up.','Tall chest.','Quads and glutes.','Easy loaded squat.'),
+X('kbfront','Double Kettlebell Front Squat','Strength',['kb'],['quads','core'],['Knees','Core'],'3 × 8','goblet',['kb'],'Squat with bells in the front rack.','Bells at the shoulders. Squat down tall, drive up.','Elbows in.','Quads and core.','Core-heavy squat.'),
+X('sumosq','Sumo Squat','Strength',['db','kb'],['add','glutes','quads'],['Hips','Knees'],'3 × 10','goblet',['kb'],'Wide-stance squat holding one weight.','Wide stance, toes out. Sit straight down with the weight hanging.','Knees out.','Inner thighs and glutes.','Groin strength.'),
+X('hacksq','Hack Squat Machine','Strength',['machine'],['quads','glutes'],['Knees','Hips'],'3 × 10','squat',['backpad'],'Machine squat on an angled sled.','Shoulders under the pads, feet mid-plate. Lower deep, press up.','Knees forward is fine.','Quads.','Quad strength with support.'),
+X('smithsq','Smith Machine Squat','Strength',['machine'],['quads','glutes'],['Knees','Hips'],'3 × 8','bbsquat',['bbback'],'Squat on a guided bar.','Feet slightly forward. Squat down, drive up.','Brace.','Quads and glutes.','Safe heavy squatting.'),
+X('legpressm','Leg Press','Strength',['machine'],['quads','glutes','add'],['Knees','Hips'],'3 × 10–12','legpress',['legsled','backpad','seat'],'Seated machine press for the legs.','Feet shoulder-width on the plate. Lower until knees bend about 90°, press up.','Low back stays on the pad.','Quads and glutes.','Leg strength without loading the spine.'),
+X('sllegpress','Single-Leg Leg Press','Strength',['machine'],['quads','glutes'],['Knees','Hips'],'3 × 8 each','legpress',['legsled','backpad','seat'],'Leg press one leg at a time.','One foot centered on the plate. Lower and press with control.','Knee over the toes.','Quads and glutes.','Fixes left-right strength gaps.'),
+X('legextm','Leg Extension','Strength',['machine'],['quads'],['Knees'],'3 × 12','legext',['seat'],'Seated knee extension machine.','Pad on the lower shins. Straighten the knees, squeeze, lower slowly.','Slow down.','Quads.','Quad strength around the knee.'),
+X('lyinglc','Lying Leg Curl','Strength',['machine'],['ham'],['Knees'],'3 × 10–12','legcurl',['pad'],'Face-down hamstring curl.','Pad above the heels. Curl toward the glutes, lower slowly.','Hips pressed down.','Hamstrings.','Hamstring health for sprinters.'),
+X('seatlc','Seated Leg Curl','Strength',['machine'],['ham'],['Knees'],'3 × 10–12','legext',['seat'],'Seated hamstring curl machine.','Pad behind the lower legs. Curl under the seat, return slowly.','Sit tall.','Hamstrings.','Hamstring strength in a stretched position.'),
+X('swissballcurl','Stability Ball Leg Curl','Prehab',['bw'],['ham','glutes','core'],['Knees','Hips'],'3 × 10','slbridge',null,'Hamstring curl with heels on a ball.','Bridge up with heels on a ball, roll it in, roll it out.','Hips stay up.','Hamstrings.','Hamstring care with no machine.'),
+X('ghr','Glute-Ham Raise','Strength',['machine'],['ham','glutes'],['Knees','Hips'],'3 × 5–8','nordic',null,'Hamstring raise on a GHD.','Knees just behind the pad. Lower forward, curl back up with the hamstrings.','Hips stay straight.','Hamstrings.','Elite hamstring injury prevention.'),
+X('walklunge','Walking Lunge','Strength',['bw','db'],['quads','glutes','add'],['Knees','Hips'],'3 × 10 each','split',null,'Lunge forward step after step.','Step long, drop the back knee, drive up into the next step.','Tall torso. Big steps.','Quads and glutes.','Single-leg strength and balance.'),
+X('bbluge','Barbell Lunge','Strength',['bb'],['quads','glutes'],['Knees','Hips'],'3 × 8 each','split',['bbback'],'Lunge with the bar on your back.','Bar on the upper back. Step and drop the back knee, push back.','Brace hard.','Quads and glutes.','Heavy single-leg strength.'),
+X('bulgarian','Bulgarian Split Squat','Strength',['bw','db','bench'],['quads','glutes','add'],['Knees','Hips'],'3 × 8 each','bulgarian',['rearbench'],'Split squat with the back foot raised.','Back foot on a bench. Drop straight down until the back knee nearly touches, drive up.','Front heel heavy.','Front-leg quads and glutes.','The best single-leg builder.'),
+X('curtsy','Curtsy Lunge','Strength',['bw','db'],['glutes','abd','quads'],['Knees','Hips'],'3 × 8 each','split',null,'Lunge stepping behind and across.','Step one foot back and across, lower, return.','Hips square.','Outer glutes.','Hip stability for cutting.'),
+X('stepupkb','Kettlebell Step-Up','Strength',['box','kb'],['quads','glutes'],['Knees','Hips'],'3 × 8 each','stepup',['box'],'Step-up holding a bell.','Bell at the chest. Step up, drive to full height, step down slowly.','Don\'t push off the bottom foot.','Quads and glutes.','Single-leg power.'),
+X('latstepup','Lateral Step-Up','Strength',['box'],['glutes','quads','abd'],['Knees','Hips'],'3 × 8 each','stepup',['box'],'Step up from the side.','Stand beside the box. Step up sideways, stand tall, lower slowly.','Knee over the toes.','Glutes and quads.','Lateral strength for cuts.'),
+X('pistol','Pistol Squat (box)','Strength',['bw','box'],['quads','glutes','core'],['Knees','Hips','Ankles'],'3 × 5 each','squat',['box'],'One-leg squat down to a box.','Stand on one leg, sit down to a box with the other leg out front, stand back up.','Slow down.','Quads.','Single-leg strength and balance.'),
+X('gobletlunge','Goblet Reverse Lunge','Strength',['db','kb'],['glutes','quads'],['Knees','Hips'],'3 × 8 each','split',['kb'],'Reverse lunge holding a weight at the chest.','Weight at the chest. Step back, lower, drive up.','Front heel.','Glutes and quads.','Knee-friendly loaded lunge.'),
+X('bbhipt','Barbell Hip Thrust','Strength',['bb','bench'],['glutes','ham'],['Hips'],'4 × 8','bbhipthrust',['thrustbench','bbhip'],'Bridge with the upper back on a bench.','Upper back on the bench, bar over the hips. Drive the hips up, squeeze, lower.','Ribs down. Chin tucked.','Glutes.','Glute power for sprinting.'),
+X('dbhipt','Dumbbell Hip Thrust','Strength',['db','bench'],['glutes','ham'],['Hips'],'3 × 12','bbhipthrust',['thrustbench'],'Hip thrust holding a dumbbell.','Upper back on the bench, weight on the hips. Drive up, squeeze.','Pause at the top.','Glutes.','Home-friendly glute builder.'),
+X('slhipt','Single-Leg Hip Thrust','Strength',['bw','bench'],['glutes','ham'],['Hips'],'3 × 10 each','bbhipthrust',['thrustbench'],'One-leg hip thrust.','Upper back on the bench, one foot down. Drive the hips up level.','Hips stay level.','Glute of the working leg.','Single-leg glute power.'),
+X('frogpump','Frog Pump','Strength',['bw'],['glutes'],['Hips'],'3 × 20','bridge',null,'Bridge with the soles together.','Soles of the feet together, knees out. Pump the hips up fast.','Squeeze hard at the top.','Glutes.','Glute activation.'),
+X('cabkick','Cable Glute Kickback','Strength',['cable'],['glutes'],['Hips'],'3 × 12 each','donkey',['cablelow'],'Kick the leg back against a cable.','Ankle strap on. Hinge slightly and kick the heel back.','Don\'t arch.','Glutes.','Glute strength for top speed.'),
+X('abductm','Hip Abduction Machine','Prehab',['machine'],['abd','glutes'],['Hips'],'3 × 15','clam',['seat'],'Seated outer-hip machine.','Push the pads out, pause, return slowly.','Lean slightly forward.','Outer hips.','Knee and hip stability.'),
+X('adductm','Hip Adduction Machine','Prehab',['machine'],['add'],['Hips'],'3 × 15','clam',['seat'],'Seated inner-thigh machine.','Squeeze the pads together, pause, return slowly.','Slow.','Inner thighs.','Groin injury prevention.'),
+X('standcalf','Standing Calf Raise (machine)','Strength',['machine'],['calves'],['Ankles'],'3 × 12–15','calf',null,'Calf raise on a machine.','Balls of the feet on the edge. Lower fully, rise high, pause.','Full range.','Calves.','Spring for sprinting and jumping.'),
+X('seatcalfm','Seated Calf Raise','Strength',['machine','db'],['calves'],['Ankles'],'3 × 15','seatcalf',['seat'],'Calf raise while seated.','Weight on the knees. Lower the heels, rise high.','Pause at the top.','Lower calves.','Achilles and ankle strength.'),
+X('slcalf','Single-Leg Calf Raise','Prehab',['bw','db'],['calves'],['Ankles'],'3 × 12 each','calf',null,'Calf raise on one leg.','Stand on one foot on a step. Lower slowly, rise high.','Knee straight.','Calf.','Fixes weak-side ankles.'),
+X('donkeycalf','Bent-Knee Calf Raise','Strength',['bw'],['calves'],['Ankles'],'3 × 15','calf',null,'Calf raise with soft knees.','Slight knee bend. Rise high, lower slowly.','Smooth.','Lower calves.','Ankle stiffness for quick feet.'),
+X('sledpull','Backward Sled Drag','Conditioning',['sled'],['quads','calves'],['Knees','Ankles'],'4 × 20 yd','backpedal',['sled'],'Walk backward dragging a sled.','Hold the straps, lean back, take short quick steps backward.','Stay low.','Quads burning.','Knee-friendly quad builder.'),
+// ---------- CORE ----------
+X('crunch','Crunch','Core',['bw'],['core'],['Core'],'3 × 15','crunch',null,'Basic ab curl.','Knees bent, low back down. Curl the ribs toward the hips, lower slowly.','Exhale on the way up.','Abs.','Core strength basics.'),
+X('situp','Sit-Up','Core',['bw'],['core','hipflex'],['Core','Hips'],'3 × 15','situp',null,'Full sit-up.','Lie back with knees bent. Sit all the way up, lower with control.','Smooth, no yanking.','Abs and hip flexors.','Classic core endurance.'),
+X('declinesit','Decline Sit-Up','Core',['bench'],['core','hipflex'],['Core'],'3 × 12','situp',['benchcop'],'Sit-up on a decline bench.','Feet locked, sit up, lower slowly.','Control the lowering.','Abs.','Harder sit-up.'),
+X('bikecrunch','Bicycle Crunch','Core',['bw'],['core'],['Core'],'3 × 20','bicycle',null,'Twisting crunch with pedaling legs.','Elbow to the opposite knee as the other leg straightens.','Slow and controlled.','Abs and obliques.','Rotational core for throwing and cutting.'),
+X('revcrunch','Reverse Crunch','Core',['bw'],['core'],['Core'],'3 × 15','revcrunch',null,'Curl the hips up off the floor.','Knees over the hips. Curl the hips up, lower slowly.','No swinging.','Lower abs.','Pelvic control.'),
+X('lyingleg','Lying Leg Raise','Core',['bw'],['core','hipflex'],['Core','Hips'],'3 × 12','legraise',null,'Raise straight legs while lying.','Low back down. Raise the legs to vertical, lower slowly.','Back stays down.','Lower abs.','Core control for sprinting.'),
+X('hangingleg','Hanging Leg Raise','Core',['bar'],['core','hipflex','forearm'],['Core','Hips'],'3 × 8–10','hangleg',['bar'],'Raise straight legs from a hang.','Hang from the bar. Raise the legs to hip height or higher, lower slowly.','No swinging.','Abs and grip.','Elite core strength.'),
+X('hangingknee','Hanging Knee Raise','Core',['bar'],['core','hipflex'],['Core','Hips'],'3 × 10–12','hangknee',['bar'],'Raise the knees from a hang.','Hang, pull the knees to the chest, lower slowly.','Curl the hips.','Lower abs.','Builds to leg raises.'),
+X('cablecrunch','Kneeling Cable Crunch','Core',['cable'],['core'],['Core'],'3 × 12','cabcrunch',['cablehigh'],'Weighted crunch on a cable.','Kneel, rope beside the head. Crunch the ribs toward the hips.','Hips stay still.','Abs.','Loaded ab strength.'),
+X('abwheel','Ab Wheel Rollout','Core',['bw'],['core','back','shoulder'],['Core','Shoulders'],'3 × 6–10','rollout',['wheel'],'Roll out and back on an ab wheel.','Kneel, roll forward until long, pull back with the abs.','Ribs down. No sagging.','Deep abs.','Anti-extension strength for contact.'),
+X('barbellroll','Barbell Rollout','Core',['bb'],['core','back'],['Core','Shoulders'],'3 × 6–8','rollout',['wheel'],'Rollout with a loaded barbell.','Kneel behind the bar, roll it forward, pull back.','Short range first.','Abs.','Rollout without a wheel.'),
+X('cablechop','Cable Woodchop','Core',['cable'],['core','shoulder'],['Core','Hips'],'3 × 10 each','cabwood',['cablehigh'],'High-to-low chop.','Pull the handle from high on one side down across the body.','Hips turn, arms follow.','Obliques.','Rotational power for throwing.'),
+X('cablelift','Cable Lift (low to high)','Core',['cable'],['core','shoulder'],['Core','Hips'],'3 × 10 each','mbrot',['cablelow'],'Low-to-high chop.','Pull from low on one side up across the body.','Drive with the legs.','Obliques.','Rotational power.'),
+X('plankjack','Plank Jacks','Conditioning',['bw'],['core','abd','shoulder'],['Core'],'3 × 30 sec','plank',null,'Jumping jacks in a plank.','From a plank, jump the feet out and in.','Hips stay level.','Core and shoulders.','Core endurance.'),
+X('sideplankdip','Side Plank Hip Dip','Core',['bw'],['core','abd'],['Core','Hips'],'3 × 10 each','sideplank',null,'Side plank with hip dips.','From a side plank, lower the hip toward the floor, lift back up.','Long body.','Obliques.','Lateral core strength.'),
+X('lsit','L-Sit','Core',['bw','bench'],['core','hipflex','triceps'],['Core','Hips'],'4 × 10–20 sec','lsit',['dipbars'],'Hold the legs out while supported on the hands.','Hands on the floor or bench, press down, lift the hips, hold the legs out straight.','Press the shoulders down.','Abs and hip flexors.','Gymnastic core strength.'),
+X('hollowrock','Hollow Rock','Core',['bw'],['core'],['Core'],'3 × 20','hollow',null,'Rock back and forth in a hollow hold.','Get into a hollow hold and rock gently.','Stay banana-shaped.','Abs.','Body tension for contact.'),
+X('heeltap','Alternating Heel Taps','Core',['bw'],['core'],['Core'],'3 × 20','crunch',null,'Side-to-side crunch reaching for the heels.','Shoulders up, reach to tap one heel, then the other.','Shoulders stay up.','Obliques.','Easy core endurance.'),
+X('toetouch','Toe Touch Crunch','Core',['bw'],['core'],['Core'],'3 × 15','vup',null,'Reach for the toes with legs up.','Legs vertical, reach to touch the toes.','Lift the shoulders off the floor.','Upper abs.','Core strength.'),
+X('windshield','Windshield Wipers','Core',['bw'],['core'],['Core','Hips'],'3 × 8 each','russian',null,'Lying leg drops side to side.','Legs up, lower them side to side while the shoulders stay down.','Small range first.','Obliques.','Rotational control.'),
+X('stirpot','Stir the Pot','Core',['bw'],['core','shoulder'],['Core','Shoulders'],'3 × 8 each way','plank',null,'Plank on a stability ball with small circles.','Forearms on a ball. Make small circles with the elbows.','Hips don\'t move.','Deep core.','Anti-rotation strength.'),
+X('mbsitthrow','Med Ball Sit-Up Throw','Power',['mb'],['core','chest'],['Core'],'3 × 8','situp',['mb'],'Sit-up with a chest pass.','Lie back holding the ball, sit up and throw it to a partner or wall.','Fast up.','Abs and chest.','Core power.'),
+X('landminerot','Landmine Rotation','Core',['bb'],['core','shoulder'],['Core','Hips'],'3 × 8 each','mbrot',['db1'],'Rotate a landmine bar side to side.','Hold the end of the bar with straight arms, rotate it from hip to hip.','Pivot the feet.','Obliques.','Rotational strength.'),
+// ---------- POWER / OLYMPIC ----------
+X('powerclean','Power Clean','Power',['bb'],['glutes','ham','quads','back','shoulder'],['Hips','Knees','Ankles'],'5 × 3','clean',['bb'],'Explosive pull from the floor to the shoulders.','Set like a deadlift. Push the floor, extend the hips, shrug, and catch the bar on the shoulders.','Fast elbows. Hips, then arms.','Whole body.','Develops explosive hip extension.'),
+X('hangclean','Hang Clean','Power',['bb'],['glutes','ham','back','shoulder'],['Hips','Knees'],'5 × 3','clean',['bb'],'Clean starting from above the knees.','Bar at mid-thigh. Dip, explode, catch on the shoulders.','Jump and shrug.','Hips and upper back.','Easier to learn than a full clean.'),
+X('dbclean','Dumbbell Clean','Power',['db'],['glutes','ham','shoulder'],['Hips','Knees'],'4 × 5','clean',['db'],'Clean with two dumbbells.','Weights at the sides. Dip, jump, catch at the shoulders.','Snap the hips.','Hips and shoulders.','Power without a barbell.'),
+X('powersnatch','Power Snatch','Power',['bb'],['glutes','ham','shoulder','back'],['Hips','Shoulders','Knees'],'5 × 2','snatch',['bb'],'One motion from the floor to overhead.','Wide grip. Extend the hips and pull under to catch overhead with locked arms.','Bar close.','Whole body.','Total-body power.'),
+X('dbsnatch','Dumbbell Snatch','Power',['db'],['glutes','shoulder','core'],['Hips','Shoulders'],'4 × 4 each','snatch',['db1'],'One-arm snatch with a dumbbell.','Weight between the feet. Explode up and punch it overhead in one motion.','Hips drive it.','Hips and shoulder.','Unilateral power.'),
+X('kbsnatch','Kettlebell Snatch','Power',['kb'],['glutes','shoulder','core'],['Hips','Shoulders'],'4 × 6 each','snatch',['db1'],'Swing the bell to overhead in one motion.','Hike the bell, snap the hips, guide it overhead.','Punch through at the top.','Hips and shoulder.','Conditioning and power.'),
+X('hangpull','Clean Pull','Power',['bb'],['glutes','ham','back'],['Hips','Knees'],'4 × 3','clean',['bb'],'Explosive pull without the catch.','Pull from the floor or hang with a full extension and shrug.','Tall and fast.','Hips and traps.','Builds the second pull.'),
+X('bbthruster','Barbell Thruster','Power',['bb'],['quads','glutes','shoulder'],['Knees','Shoulders'],'4 × 6','thruster',['bb'],'Front squat into a press.','Front rack, squat, drive up and press overhead in one motion.','Use the legs.','Legs and shoulders.','Total-body conditioning power.'),
+X('dbthruster','Dumbbell Thruster','Power',['db'],['quads','glutes','shoulder'],['Knees','Shoulders'],'4 × 8','thruster',['db'],'Thruster with dumbbells.','Weights at the shoulders, squat, drive up and press.','Smooth.','Legs and shoulders.','Conditioning power.'),
+X('splitjerk','Split Jerk','Power',['bb'],['shoulder','quads','triceps'],['Shoulders','Knees'],'5 × 2','thruster',['bb'],'Drive the bar overhead, split the feet.','Dip, drive, punch under while splitting the feet.','Lock the arms fast.','Shoulders and legs.','Explosive overhead power.'),
+X('jumpshrug','Jump Shrug','Power',['bb','trap'],['glutes','calves','back'],['Hips','Ankles'],'4 × 5','clean',['bb'],'Jump with the bar and shrug.','Bar at the hips, dip and jump while shrugging.','Fast, not heavy.','Hips and traps.','Teaches triple extension.'),
+X('trapjump','Trap Bar Jump','Power',['trap'],['glutes','quads','calves'],['Hips','Knees'],'4 × 4','jumpsq',['trap'],'Loaded jump with a trap bar.','Light trap bar. Dip and jump, land soft.','Light and fast.','Legs.','Vertical power.'),
+X('depthjump','Depth Jump','Power',['box'],['quads','calves','glutes'],['Knees','Ankles'],'4 × 4','boxjump',['box'],'Step off a box and jump on landing.','Step off a low box, land and jump up instantly.','Short ground contact.','Legs springing.','Reactive power.'),
+X('lateralbound','Lateral Box Jump','Power',['box'],['glutes','abd','quads'],['Knees','Hips'],'3 × 5 each','boxjump',['box'],'Jump sideways onto a box.','Stand beside the box, jump up sideways, land soft.','Stick it.','Glutes and hips.','Lateral power.'),
+X('mbscoop','Med Ball Scoop Toss','Power',['mb'],['glutes','ham','shoulder'],['Hips'],'4 × 5','kbswing',['mb'],'Underhand backward or forward toss.','Hinge, swing the ball between the legs, throw it up and forward.','Hips throw it.','Hips.','Hip power.'),
+X('mbohthrow','Med Ball Overhead Throw','Power',['mb'],['core','shoulder','back'],['Shoulders','Core'],'4 × 5','mbslam',['mb'],'Throw the ball forward from overhead.','Ball overhead, step and throw it hard into a wall.','Whip the core.','Abs and lats.','Throwing power for QBs.'),
+// ---------- CONDITIONING ----------
+X('kbswing2','Two-Hand Kettlebell Swing','Conditioning',['kb'],['glutes','ham','core'],['Hips'],'5 × 15','kbswing',['kb'],'Hip-driven swing for conditioning.','Hike the bell, snap the hips, let it float, repeat.','It\'s a hinge, not a squat.','Glutes and hamstrings.','Power endurance.'),
+X('sledsprint','Heavy Sled Sprint','Speed',['sled'],['glutes','quads','calves'],['Hips','Ankles'],'6 × 15 yd','sled',['sled'],'Short sprints pushing a heavy sled.','Low body angle, drive the ground back hard.','Shin angles low.','Glutes and quads.','Acceleration strength.'),
+X('rowerint','Rowing Machine Intervals','Conditioning',['machine'],['back','quads','core'],['Hips','Knees'],'6 × 250 m','seatrow',['cablelow'],'Hard rowing intervals.','Legs, then body, then arms. Rest a minute between rounds.','Drive with the legs.','Whole body.','Low-impact conditioning.'),
+X('bikeint','Bike Sprint Intervals','Conditioning',['machine'],['quads','glutes'],['Knees'],'8 × 15 sec','legext',['seat'],'Short all-out bike sprints.','Sprint 15 seconds, easy 45 seconds.','Max effort.','Legs burning.','Conditioning without the pounding.'),
+X('battleropes','Battle Ropes','Conditioning',['bw'],['shoulder','core','forearm'],['Shoulders','Core'],'6 × 20 sec','armswing',null,'Make waves with heavy ropes.','Athletic stance. Alternate the arms fast to make waves.','Stay low.','Shoulders and grip.','Upper-body conditioning.'),
+X('manmaker','Dumbbell Man Maker','Conditioning',['db'],['chest','back','quads','shoulder'],['Shoulders','Knees','Core'],'3 × 6','burpee',['db'],'Burpee, row and thruster combo.','Push-up on the dumbbells, row each side, jump in, clean and press.','Smooth reps.','Whole body.','Total-body conditioning.'),
+X('farmerwalk','Heavy Farmer Walk','Strength',['db','trap','kb'],['forearm','core','back'],['Core'],'4 × 30 yd','walk',['db'],'Walk carrying heavy weights.','Pick up heavy weights and walk tall with short steps.','Shoulders back.','Grip and core.','Grip and posture.'),
+X('overheadcarry','Overhead Carry','Core',['db','kb'],['shoulder','core'],['Shoulders','Core'],'3 × 20 yd','walk',['db'],'Walk holding weights overhead.','Lock the weights overhead and walk slowly.','Ribs down.','Shoulders and core.','Shoulder stability.'),
+X('stepmill','Stair Climber Intervals','Conditioning',['machine'],['glutes','quads','calves'],['Knees','Ankles'],'5 × 2 min','stepup',null,'Climb on the stair machine.','Steady pace, tall posture, don\'t lean on the rails.','Whole foot on each step.','Glutes and quads.','Leg endurance.'),
+// ---------- STRETCH / MOBILITY ----------
+X('worldgreatest','World\'s Greatest Stretch','Mobility',['bw'],['hipflex','ham','back'],['Hips','Back'],'2 × 5 each','wgs',null,'Lunge, elbow drop and rotation.','Lunge, elbow to the instep, rotate and reach to the sky.','Breathe at each spot.','Hips and upper back.','Full-body warm-up.'),
+X('lizard','Lizard Stretch','Stretch',['bw'],['hipflex','add','glutes'],['Hips'],'2 × 30 sec each','wgs',null,'Deep lunge with both hands inside the front foot.','Lunge deep, both hands inside the front foot, sink the hips.','Long back leg.','Front of the back hip, inside of the front hip.','Hip mobility.'),
+X('frogst','Frog Stretch','Stretch',['bw'],['add'],['Hips'],'2 × 30 sec','childpose',null,'Knees wide on all fours.','Knees wide, shins parallel, sink the hips back.','Breathe and relax.','Inner thighs.','Groin mobility.'),
+X('figure4','Figure-4 Stretch','Stretch',['bw'],['glutes','abd'],['Hips'],'2 × 30 sec each','bridge',null,'Lying ankle-over-knee glute stretch.','Lie back, ankle over the opposite knee, pull the leg toward you.','Relax the shoulders.','Outer glute.','Hip and low-back relief.'),
+X('kneehug','Knee-to-Chest Stretch','Stretch',['bw'],['glutes','lowback'],['Hips','Back'],'2 × 30 sec','revcrunch',null,'Hug the knees to the chest.','Lie back and hug both knees in.','Breathe slowly.','Low back and glutes.','Low-back relief.'),
+X('seatedtwist','Seated Spinal Twist','Stretch',['bw'],['back','glutes','core'],['Back'],'2 × 30 sec each','hamstretch',null,'Seated rotation stretch.','Sit tall, cross one leg over, rotate toward it.','Grow tall first.','Mid-back and outer hip.','Spine mobility.'),
+X('latstretch','Overhead Lat Stretch','Stretch',['bw'],['back','shoulder'],['Shoulders','Back'],'2 × 30 sec each','childpose',null,'Kneeling reach to stretch the lats.','Kneel and reach the arms forward on the floor or a bench, sink the chest.','Breathe into the sides.','Lats.','Overhead mobility for QBs and receivers.'),
+X('neckstretch','Neck Side Stretch','Stretch',['bw'],['neck'],['Neck'],'2 × 20 sec each','neck',null,'Gentle side neck stretch.','Tilt the ear toward the shoulder and breathe.','Gentle.','Side of the neck.','Neck care for contact.'),
+X('wriststretch','Wrist Flexor Stretch','Stretch',['bw'],['forearm'],['Elbows'],'2 × 20 sec each','frontraise',null,'Stretch the wrist and forearm.','Arm out front, gently pull the fingers back.','Gentle.','Forearm.','Grip recovery.'),
+X('sleeperst','Sleeper Stretch','Stretch',['bw'],['rotator','shoulder'],['Shoulders'],'2 × 30 sec each','sideplank',null,'Side-lying shoulder rotation stretch.','Lie on your side, elbow at 90°, gently press the hand down.','Gentle pressure.','Back of the shoulder.','Throwing-shoulder care.'),
+X('ankcircle','Ankle Circles','Mobility',['bw'],['calves','tib'],['Ankles'],'2 × 10 each way','balance',null,'Circle the ankle in both directions.','Lift one foot and draw big circles.','Big and slow.','Around the ankle.','Ankle mobility before practice.'),
+X('legswing','Leg Swings','Mobility',['bw'],['hipflex','ham','glutes'],['Hips'],'2 × 10 each','kick',null,'Swing the leg forward and back.','Hold a wall, swing one leg forward and back.','Tall torso.','Hamstrings and hip flexors.','Dynamic hip warm-up.'),
+X('armcircle','Arm Circles','Mobility',['bw'],['shoulder','rotator'],['Shoulders'],'2 × 15 each way','latraise',null,'Circles with straight arms.','Arms out to the sides, circle small to big.','Shoulders down.','Shoulders.','Shoulder warm-up.'),
+X('hip9090','90/90 Hip Switch','Mobility',['bw'],['glutes','hipflex','add'],['Hips'],'2 × 8 each','butterfly',null,'Seated hip rotation drill.','Sit with both knees at 90°, rotate the knees to the other side.','Sit tall.','Hips.','Hip rotation for cutting.'),
+X('foamquad','Foam Roll: Quads','Mobility',['bw'],['quads','hipflex'],['Knees','Hips'],'60 sec each','plank',null,'Roll the front of the thighs.','Face down on the roller, roll from hip to knee.','Slow rolls. Breathe.','Quads.','Recovery.'),
+X('foamtspine','Foam Roll: Upper Back','Mobility',['bw'],['back'],['Back'],'60 sec','bridge',null,'Roll the upper back.','Roller under the shoulder blades, hands behind the head, roll slowly.','Ribs down.','Upper back.','Posture and recovery.')
+];
+L.forEach(function(e){if(!EX_(e.id))EXS.push(e);});
+})();
+
+// ---- props for the gym exercises ----
+function b3PropX(k,mk,u){
+  var T=B3.T,G=B3.geo,M=B3.mat,V=function(x,y,z){return new T.Vector3(x,y,z);};
+  var plate=function(){return mk(new T.CylinderGeometry(1,1,1,20),M.prop);};
+  var bar=function(cf,len){var b=mk(G.cyl,M.steel),p1=plate(),p2=plate();u(function(J){var c=cf(J),r=.2;b3Cyl(b,V(c.x,c.y,c.z-len),V(c.x,c.y,c.z+len),.014);[p1,p2].forEach(function(p,i){var z=c.z+(i?1:-1)*(len-.12);b3Cyl(p,V(c.x,c.y,z-.03),V(c.x,c.y,z+.03),r);});});};
+  var tr=function(){return B3.ptrunk;};
+  if(k==='bb')bar(function(J){return J.handL.clone().lerp(J.handR,.5);},.78);
+  if(k==='bbback')bar(function(J){var t=tr();return J.neck.clone().addScaledVector(t.a,-.075).addScaledVector(t.d,-.02);},.78);
+  if(k==='bbfront')bar(function(J){var t=tr();return J.neck.clone().addScaledVector(t.a,.095).addScaledVector(t.d,-.035);},.78);
+  if(k==='bbhip')bar(function(J){var t=tr();return J.pelvis.clone().addScaledVector(t.a,.13);},.78);
+  if(k==='seat'){var s=mk(G.box,M.prop),lg=mk(G.box,M.steel);u(function(J){var y=Math.max(.12,J.pelvis.y-.1);s.scale.set(.42,.07,.36);s.position.set(J.pelvis.x-.04,y-.035,0);lg.scale.set(.06,Math.max(.02,y-.07),.2);lg.position.set(J.pelvis.x-.04,(y-.07)/2,0);});}
+  if(k==='backpad'){var bp=mk(G.box,M.prop);u(function(J){var t=tr();bp.quaternion.copy(t.q);bp.scale.set(.07,.62,.3);bp.position.copy(J.pelvis.clone().lerp(J.neck,.5)).addScaledVector(t.a,-.15);});}
+  if(k==='pad'){var pd=mk(G.box,M.prop),l2=mk(G.box,M.steel);u(function(J){var x0=Math.min(J.neck.x,J.kneeL.x),x1=Math.max(J.neck.x,J.kneeL.x),y=Math.min(J.pelvis.y,J.neck.y)-.11;pd.scale.set(x1-x0+.1,.07,.34);pd.position.set((x0+x1)/2,y-.035,0);l2.scale.set(.06,Math.max(.02,y-.07),.2);l2.position.set((x0+x1)/2,(y-.07)/2,0);});}
+  if(k==='padrow'){var pr=mk(G.box,M.prop);u(function(J){var y=J.kneeR.y-.04;pr.scale.set(.9,.07,.3);pr.position.set(J.kneeR.x+.3,y-.035,.12);});}
+  if(k==='thrustbench'){var tb=mk(G.box,M.prop);u(function(J){var y=J.neck.y-.07;tb.scale.set(.4,Math.max(.05,y),.9);tb.position.set(J.neck.x-.14,y/2,0);});}
+  if(k==='rearbench'){var rb=mk(G.box,M.prop);u(function(J){var y=J.ankleR.y-.04;rb.scale.set(.42,Math.max(.05,y),.36);rb.position.set(J.ankleR.x-.12,y/2,J.ankleR.z);});}
+  if(k==='hyper'){var hp=mk(G.box,M.prop),fp=mk(G.box,M.steel);u(function(J){hp.position.copy(J.pelvis).add(V(.06,-.1,0));hp.rotation.set(0,0,-.78);hp.scale.set(.3,.08,.34);fp.position.copy(J.ankleL).add(V(-.06,-.06,0));fp.scale.set(.25,.04,.4);fp.rotation.set(0,0,-.78);});}
+  if(k==='dipbars'){var d1=mk(G.cyl,M.steel),d2=mk(G.cyl,M.steel),u1=mk(G.cyl,M.steel),u2=mk(G.cyl,M.steel);u(function(J){var y=(J.handL.y+J.handR.y)/2-.03,x=J.handL.x;[[d1,u1,J.handL.z],[d2,u2,J.handR.z]].forEach(function(q){b3Cyl(q[0],V(x-.35,y,q[2]),V(x+.35,y,q[2]),.016);b3Cyl(q[1],V(x+.3,0,q[2]),V(x+.3,y,q[2]),.02);});});}
+  if(k==='wheel'){var wh=mk(new T.TorusGeometry(.08,.025,10,24),M.prop),ax=mk(G.cyl,M.steel);u(function(J){var c=J.handL.clone().lerp(J.handR,.5);wh.position.set(c.x,.1,c.z);b3Cyl(ax,V(c.x,.1,c.z-.14),V(c.x,.1,c.z+.14),.012);});}
+  if(k==='latbar'){var lb=mk(G.cyl,M.steel),lc=mk(G.cyl,M.steel);u(function(J){var c=J.handL.clone().lerp(J.handR,.5);b3Cyl(lb,V(c.x,c.y,c.z-.45),V(c.x,c.y,c.z+.45),.012);b3Cyl(lc,c,V(c.x+.05,2.4,c.z),.004);});}
+  if(k==='legsled'){var ls=mk(G.box,M.prop),rl=mk(G.cyl,M.steel);u(function(J){var c=J.ankleL.clone().lerp(J.ankleR,.5),d=V(.72,.7,0).normalize();ls.position.copy(c).addScaledVector(d,.05);ls.rotation.set(0,0,Math.atan2(d.y,d.x));ls.scale.set(.05,.55,.6);b3Cyl(rl,c.clone().addScaledVector(d,-.6),c.clone().addScaledVector(d,.5),.012);});}
+  if(k==='cablelow'){var m=mk(G.cyl,M.steel);mk(G.box,M.prop,[.12,2.1,.2],[1.05,1.05,0]);u(function(J){b3Cyl(m,J.handL.clone().lerp(J.handR,.5),V(1,.18,0),.004);});}
+}
+
 // Smart session builder: warm-up → main → core → cool-down
 function autoSession(focus,mins,eqMode){
   var eqOk=function(e){return eqMode==='gym'||e.eq.indexOf('bw')>=0||e.eq.every(function(k){return ['mini','band','cones'].indexOf(k)>=0;});};
@@ -3119,11 +3444,11 @@ function appTrain(c,d){
   if(seg==='acad')return head+academy(c,d);
   if(seg==='cal')return head+appCalendar(c,d);
   if(seg==='eq')return head+'<div class="card"><p class="muted">Check what you can use. Your plan swaps any exercise you can\'t do, and '+HEAD+' sees this list.</p><div class="eqgrid" style="margin-top:12px">'+EQUIP.map(function(x){var on=x[0]==='bw'||eq.indexOf(x[0])>=0;return '<label class="rmi"><input type="checkbox" data-eq="'+x[0]+'"'+(on?' checked':'')+(x[0]==='bw'?' disabled':'')+'><span><b>'+x[1]+'</b></span></label>';}).join('')+'</div></div>';
-  if(seg==='lib'){var f=state.libCat||'All',j=state.libJoint||'All',mine=!!state.libMine;
+  if(seg==='lib'){var f=state.libCat||'All',j=state.libJoint||'All',bp=state.libBody||'All',mine=!!state.libMine,bpg=BODYP[bp];
     var cats=['All','Speed','Agility','Power','Strength','Core','Prehab','Mobility','Stretch','Conditioning','Position'];
-    var list=EXS.filter(function(e){return (f==='All'||e.cat===f)&&(j==='All'||e.jt.indexOf(j)>=0)&&(!mine||canDo(e,eq));});
-    var avx=avatar();return head+'<button type="button" class="card partnercard" data-act="demo" data-id="partner">'+figStatic(PARTNER_EX,state.figSex||'m',88)+'<span><span class="eyebrow">Your 3D training partner</span><b>'+esc(avx.name||'Meet your partner')+'</b><small>'+esc(BUILDS[avx.build].n)+' build · tap to spin, flex and customize</small></span></button><div class="card"><div class="chips">'+cats.map(function(k){return '<button type="button" class="tagbtn" data-act="libcat" data-c="'+k+'" aria-pressed="'+(f===k)+'">'+k+'</button>';}).join('')+'</div><div class="chips" style="margin-top:8px"><span class="eyebrow" style="align-self:center">Joint</span>'+['All'].concat(JOINTS).map(function(k){return '<button type="button" class="tagbtn" data-act="libjoint" data-c="'+k+'" aria-pressed="'+(j===k)+'">'+k+'</button>';}).join('')+'</div><label class="rmi" style="margin-top:10px"><input type="checkbox" data-act="libmine"'+(mine?' checked':'')+'><span><b>Only what I can do with my equipment</b></span></label></div>'+
-      '<div class="stack" style="gap:8px">'+(list.map(function(e){return exRow(e,null,'<small class="mus">'+e.mu.map(function(m){return esc((MUSC[m]||m).split(' (')[0]);}).join(' · ')+'</small>');}).join('')||'<div class="empty">No exercises match. Try another filter.</div>')+'</div>';}
+    var list=EXS.filter(function(e){return e.id!=='partner'&&(f==='All'||e.cat===f)&&(j==='All'||e.jt.indexOf(j)>=0)&&(!bpg||e.mu.some(function(m){return bpg.indexOf(m)>=0;}))&&(!mine||canDo(e,eq));});
+    var avx=avatar();return head+'<button type="button" class="card partnercard" data-act="demo" data-id="partner">'+figStatic(PARTNER_EX,state.figSex||'m',88)+'<span><span class="eyebrow">Your 3D training partner</span><b>'+esc(avx.name||'Meet your partner')+'</b><small>'+esc(BUILDS[avx.build].n)+' build · tap to spin, flex and customize</small></span></button><div class="card"><div class="chips">'+cats.map(function(k){return '<button type="button" class="tagbtn" data-act="libcat" data-c="'+k+'" aria-pressed="'+(f===k)+'">'+k+'</button>';}).join('')+'</div><div class="chips" style="margin-top:8px"><span class="eyebrow" style="align-self:center">Joint</span>'+['All'].concat(JOINTS).map(function(k){return '<button type="button" class="tagbtn" data-act="libjoint" data-c="'+k+'" aria-pressed="'+(j===k)+'">'+k+'</button>';}).join('')+'</div><div class="chips" style="margin-top:8px"><span class="eyebrow" style="align-self:center">Body</span>'+Object.keys(BODYP).map(function(k){return '<button type="button" class="tagbtn" data-act="libbody" data-c="'+k+'" aria-pressed="'+(bp===k)+'">'+k+'</button>';}).join('')+'</div><div class="field" style="margin-top:10px"><label for="mlSearch">Search '+EXS.length+' exercises</label><input id="mlSearch" type="search" placeholder="Bench, lunge, curl, hamstring…" autocomplete="off"></div><label class="rmi" style="margin-top:10px"><input type="checkbox" data-act="libmine"'+(mine?' checked':'')+'><span><b>Only what I can do with my equipment</b></span></label></div>'+
+      '<p class="muted" id="mlCount" style="margin:4px 4px 0">'+list.length+' exercises · tap Watch for the 3D demo</p><div class="stack" style="gap:8px" id="mlList">'+(list.map(function(e){return '<div class="mlx" data-q="'+esc((e.name+' '+e.cat+' '+e.mu.map(function(m){return MUSC[m]||m;}).join(' ')+' '+e.eq.join(' ')).toLowerCase())+'">'+exRow(e,null,'<small class="mus">'+e.mu.map(function(m){return esc((MUSC[m]||m).split(' (')[0]);}).join(' · ')+'</small>')+'</div>';}).join('')||'<div class="empty">No exercises match. Try another filter.</div>')+'</div>';}
   var pl=planFor(c);
   return head+'<div class="card"><p class="note">'+esc(pl.note)+'</p><p class="note" style="margin-top:4px">'+pl.weeks+' weeks · '+esc(pl.level||'')+'</p></div>'+
     pl.days.map(function(day,i){return '<div class="card"><div class="card-h"><div><div class="eyebrow">'+esc(day.dow)+'</div><h3 style="margin-top:4px">'+esc(day.title)+'</h3></div><button type="button" class="btn" data-act="wostart" data-d="'+i+'">Start</button></div><div class="stack" style="gap:6px">'+day.ex.map(function(id){var o=EX_(id);if(!o)return '';return exRow(swapFor(o,eq),o);}).join('')+'</div></div>';}).join('');
@@ -3707,7 +4032,7 @@ var ALIAS={'athlete-app':'app','parent-app':'family','trainer-app':'coach','head
 function role(){var h=location.hash.replace('#','');if(ALIAS[h])h=ALIAS[h];return ROLES.indexOf(h)>=0?h:(store.canHead?'head':'coach');}
 function renderMark(){$('#brandMark').innerHTML=state.logo?'<img src="'+state.logo+'" alt="HR² logo">':'<span class="mark">HR<sup>2</sup></span>';}
 function render(){
-  syncHead();var r=role();document.body.classList.toggle('locked',!!ALIAS[location.hash.replace('#','')]);
+  setTimeout(function(){applyMlSearch();},0);syncHead();var r=role();document.body.classList.toggle('locked',!!ALIAS[location.hash.replace('#','')]);
   document.querySelectorAll('.roles a').forEach(function(el){if(el.getAttribute('data-role')===r)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
   renderMark();
   athCache=null;
@@ -3779,6 +4104,7 @@ document.addEventListener('click',function(e){
   else if(act==='calmonth'){state.calMonth=el.getAttribute('data-k');state.calDay=null;save();render();}
   else if(act==='calday'){state.calDay=el.getAttribute('data-k');save();render();}
   else if(act==='libjoint'){state.libJoint=el.getAttribute('data-c');save();render();}
+  else if(act==='libbody'){state.libBody=el.getAttribute('data-c');save();render();}
   else if(act==='libmine'){state.libMine=el.checked;save();render();}
   else if(act==='phprim'||act==='phdel'){var pc4=cliById(state.appWho)||CLIENTS[0],pid=el.getAttribute('data-id'),ph=(appDoc(pc4.id).photos||[]).slice();if(act==='phdel')ph=ph.filter(function(x){return x.id!==pid;});else ph=ph.map(function(x){return Object.assign({},x,{primary:x.id===pid});});if(ph.length&&!ph.some(function(x){return x.primary;}))ph[0]=Object.assign({},ph[0],{primary:true});appSet(pc4.id,{photos:ph});toast(act==='phdel'?'Photo removed':'Main photo updated');}
   else if(act==='filmdel'){var fc5=cliById(state.appWho)||CLIENTS[0],fp=Object.assign({},appDoc(fc5.id).profile||{});fp.films=filmsOf(appDoc(fc5.id)).filter(function(x){return x.id!==el.getAttribute('data-id');});if(el.getAttribute('data-id')==='f0')fp.film='';appSet(fc5.id,{profile:fp});toast('Film removed');}
@@ -4019,6 +4345,6 @@ window.addEventListener('hashchange',function(){seenMsg=null;onLiveChange();rend
 render();
 initLive();
 // Read-only hooks for automated checks of the motion lab and directories.
-window.__hr2=Object.freeze({b3Frame3:b3Frame3,B3:B3,autoSession:autoSession,avatar:avatar,PARTNER_EX:PARTNER_EX,PD:PD,mailFor:mailFor,TPL:TPL,GETAHEAD:GETAHEAD,EXS:EXS,PAT:PAT,poseAt:poseAt,placed:placed,figureSVG:figureSVG,appDoc:appDoc,SCHOOLS:SCHOOLS,coachEmail:coachEmail,cliById:cliById});
+window.__hr2=Object.freeze({demo:demo,b3Frame3:b3Frame3,B3:B3,autoSession:autoSession,avatar:avatar,PARTNER_EX:PARTNER_EX,PD:PD,mailFor:mailFor,TPL:TPL,GETAHEAD:GETAHEAD,EXS:EXS,PAT:PAT,poseAt:poseAt,placed:placed,figureSVG:figureSVG,appDoc:appDoc,SCHOOLS:SCHOOLS,coachEmail:coachEmail,cliById:cliById});
 })();
 </script>
