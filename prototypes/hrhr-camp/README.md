@@ -256,3 +256,20 @@ The top menu is now **Portals · Camp · Performance App · HQ**. Old links (`#c
 - Honesty rules: no national norms or percentiles are claimed. Scores are labeled as training data, not a medical, clinical or selection test. Football IQ is listed first because research finds sport-specific decision tasks separate skill levels better than general cognitive tests (Kalén et al. 2021 meta-analysis; Scharfen & Memmert 2019).
 - Demo history for the new games uses its own RNG, so earlier demo charts do not shift.
 - Test: `scratchpad/mindx.cjs` plays all 40 games at 390px and checks filters, recruiter card, email text, the share toggle and the Data log. `mind.cjs` now expects 16 cards.
+
+## Round 21: Home 2.0, sub-tabs, first-time guides, 7-a-day limit
+
+- **New Home tab** (bottom bar now says Home) for athletes and parents:
+  - **Hero**: a digital field background (perspective grid, network lines, scan light). It shows name, number, level, dream school, and three rings: Climb, Mind, and Today `n/7`. Below that sit streak, workouts this week, profile %, and a Scripture / Legends toggle using the existing KJV verses and sourced athlete quotes. "Mark read" checks off the Fuel mission.
+  - **3 daily challenges**: one body, one position-based mind game, and one bonus. Body challenges use big tap buttons (−, +1, +5, quick picks near your best), a 60-second timer, a stopwatch, or "I did it". No typing.
+  - **Feedback after every activity** (body challenges, workouts and mind games). It gives a score ring, a personal-best or "beat your best" message, a coaching cue, a chart of the last tries, today's count, and Retry.
+  - **Tabs instead of scrolling**: To-do, Coming up (next 7 days plus later school dates) and Stats. Stats has a 14-day line chart (Mind or Climb), a 7-day bar chart of first tries vs retries, and today's attempts with Retry buttons. Parents get a 4th tab, **Parent tips**, with check-ins, life-context chips, conversation guides, things to know and the playbook.
+- **Sub-tabs** so each screen shows one thing:
+  - Mind: Play / Scores / Tools / Science.
+  - Progress: Climb / Body / Mind / Level.
+  - Recruit: Profile / Film / Schools / Roadmap / Share.
+- **First-time guides**: a spotlight tour on Home (athlete and parent), Train, Mind, Progress, Recruit, Fuel and HQ. Each runs once per device and replays from the "?" button. Esc or Skip closes it.
+- **Daily limit**: free accounts get 7 activities a day, counting workouts, challenges, mind games and retries. Change `FREE_MAX` to adjust. Pro accounts are unlimited. HQ turns Pro on per athlete (HQ → App athletes). Athletes and parents can tap "Ask Coach about Pro", which lands in HQ Parent voice.
+- **HQ hero**: active today, average Climb, open requests, activities today, Pro accounts and the next event.
+- Prototype limits: Pro is a flag only, with no payment. The limit is enforced on the device, so the launch version must enforce it on the server. Guides remember "seen" per device.
+- Tests: `scratchpad/home2.cjs` (new). The older suites were updated for sub-tabs and the feedback sheet. Sub-tab state now lives in `state.pt`, so picking a chart category no longer resets the tab.
