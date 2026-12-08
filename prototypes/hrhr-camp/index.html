@@ -897,6 +897,79 @@ button.drchip{cursor:pointer;font-family:var(--f-body)}
 .tourbtns{display:flex;gap:8px;justify-content:flex-end}.tourbtns .btn{min-height:42px}
 @media (prefers-reduced-motion:reduce){.tourspot{transition:none}}
 .proBtn{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:4px 10px;font-size:.74rem;font-weight:800;min-height:32px}.proBtn.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+
+/* Round 22: forest green for important section titles + Team community + feedback */
+:root{--forest:#4CB86A;--forest-line:#2E8B46;--forest-bg:rgba(46,139,70,.16)}
+:root[data-theme="light"]{--forest:#1E6B35;--forest-line:#2E8B46;--forest-bg:rgba(46,139,70,.10)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--forest:#1E6B35;--forest-line:#2E8B46;--forest-bg:rgba(46,139,70,.10)}}
+#app .card h3,#app .card-h h3{color:var(--forest);display:flex;align-items:center;gap:8px}
+#app .card h3::before{content:"";flex:none;width:4px;height:1em;border-radius:2px;background:var(--forest-line)}
+#app .card .eyebrow,#app .anhero .eyebrow{color:var(--forest)}
+#app .card-h>.muted{color:var(--forest);font-weight:700}
+#app .dxhero .eyebrow,#app .rcard h3,#app .rcard .eyebrow{color:inherit}
+#app .rcard h3::before{display:none}
+#app .rc-grid h3{color:var(--accent-ink)}
+.mgstep .mchk{border-color:var(--forest-line);color:var(--forest)}
+.mgstep.on .mchk{background:var(--forest-line);border-color:var(--forest-line);color:#fff}
+.pgtabs [aria-selected=true]{box-shadow:inset 0 -3px 0 var(--forest-line)}
+.abar{grid-template-columns:repeat(7,1fr)!important}
+.abar button{min-width:0;position:relative}
+.abar .abdot{position:absolute;top:2px;right:calc(50% - 16px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--gF);color:#fff;font-size:.6rem;line-height:16px;font-weight:800}
+/* Team */
+.teamhead h2{font-size:1.25rem}
+.cmhead{display:flex;align-items:center;gap:10px}
+.cmav{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;font:800 .78rem 'Saira Condensed',sans-serif;background:var(--forest-bg);color:var(--forest);border:2px solid var(--forest-line);object-fit:cover}
+.cmav.coach{background:#D4C618;color:#111;border-color:#D4C618}.cmav.fam{font-size:1.05rem}
+.cmwho{flex:1;min-width:0}.cmwho b{display:block;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cmwho small{color:var(--muted);font-size:.72rem}
+.cmkind{flex:none;font-size:.7rem;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+.cmpost.k-win .cmkind,.cmpost.k-testimonial .cmkind{background:rgba(212,198,24,.16);border-color:rgba(212,198,24,.5)}
+.cmpost.k-growth .cmkind,.cmpost.k-evolution .cmkind{background:var(--forest-bg);border-color:var(--forest-line);color:var(--forest)}
+.cmpost.k-setback .cmkind{background:rgba(51,140,237,.14);border-color:rgba(51,140,237,.5)}
+.cmpost.pin{border-color:#D4C618;box-shadow:0 0 0 1px rgba(212,198,24,.35)}
+.cmpinned{margin-top:8px;font-size:.72rem;font-weight:800;color:var(--accent-ink)}
+.cmtext{margin:10px 0 0;font-size:.95rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmphoto{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:14px;margin-top:10px;border:1px solid var(--line)}
+.cmsoc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cmacts{display:flex;gap:6px;margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+.cmbtn{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);font-weight:800;font-size:.82rem;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.cmbtn b{font-family:'Saira Condensed',sans-serif;font-size:1rem}
+.cmbtn.on{background:var(--forest-bg);border-color:var(--forest-line);color:var(--forest)}
+.cmbtn.rep{flex:none;width:44px;color:var(--muted)}
+.cmcms{margin-top:10px;display:grid;gap:8px}
+.cmc{display:flex;gap:8px;align-items:flex-start}.cmc .cmav{width:30px;height:30px;font-size:.62rem}.cmc>div{background:var(--surface-2);border-radius:12px;padding:7px 10px;min-width:0;flex:1}.cmc b{font-size:.8rem}.cmc small{color:var(--muted);font-size:.68rem}.cmc p{margin:2px 0 0;font-size:.86rem;overflow-wrap:anywhere}
+.cmreply{display:flex;gap:6px;margin-top:10px}.cmreply input{flex:1;min-width:0;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);padding:0 12px;font:inherit}
+.cmnew{flex:1;text-align:left;min-height:46px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);padding:0 16px;font:inherit;font-size:.9rem}
+.cmquick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cmbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 2px}
+.cmheld{padding:8px 12px;border-radius:12px;background:rgba(212,198,24,.1);border:1px dashed rgba(212,198,24,.5)}
+.cmmodrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.cmphotorow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.cmprev{width:72px;height:72px;object-fit:cover;border-radius:10px}
+.cmkinds .tagbtn[aria-pressed=true],.fbform .tagbtn[aria-pressed=true]{background:var(--forest-line);border-color:var(--forest-line);color:#fff}
+.cmhint{margin-top:10px}
+.cmstats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.cmstats span{display:grid;font-size:.72rem;color:var(--muted);padding:8px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}.cmstats b{font:900 1.35rem 'Saira Condensed',sans-serif;color:var(--forest)}
+@media (min-width:700px){.cmstats{grid-template-columns:repeat(4,1fr)}}
+.dmrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg)}
+.dmrow>span{flex:1;min-width:0}.dmrow b{display:block;font-size:.9rem}.dmrow small{display:block;color:var(--muted);font-size:.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dmrow.un b{color:var(--forest)}.dmdot{width:10px;height:10px;border-radius:50%;background:var(--forest-line);flex:none}
+.dmlist{display:flex;flex-direction:column;gap:6px;margin:12px 0;max-height:52vh;overflow-y:auto;padding:2px}
+.dmb{align-self:flex-start;max-width:82%;background:var(--surface-2);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:8px 12px}.dmb p{margin:0;font-size:.9rem;overflow-wrap:anywhere}.dmb small{color:var(--muted);font-size:.66rem}
+.dmb.me{align-self:flex-end;background:var(--forest-line);border-color:var(--forest-line);color:#fff;border-radius:16px 16px 4px 16px}.dmb.me small{color:rgba(255,255,255,.8)}
+.famrow{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;border:1px solid var(--line);flex-wrap:wrap}.famrow>span:nth-child(2){flex:1;min-width:120px}.famrow b{display:block;font-size:.88rem}.famrow small{color:var(--muted);font-size:.72rem}
+/* Feedback tones: icon + label always shown, color is extra */
+.tn-praise{--tn:#D4C618}.tn-good{--tn:var(--forest-line)}.tn-growth{--tn:#338ced}.tn-concern{--tn:#E8862A}.tn-bad{--tn:#E0485A}
+.fbstep{margin-top:14px}.fbstep>b{display:block;font-size:.85rem;margin-bottom:6px}
+.fbmine{border-left:4px solid var(--tn,var(--line));padding:8px 10px;margin-top:8px;border-radius:0 12px 12px 0;background:var(--surface-2)}.fbmine p{margin:6px 0 0;font-size:.88rem}
+.fbmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.fbmeta small{color:var(--muted);font-size:.72rem}
+.fbreplyshow{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--forest-bg);font-size:.86rem}
+.fbitem{border-left:5px solid var(--tn)}.fbitem.done{opacity:.72}.fbitem .chip.tn{border-color:var(--tn);background:color-mix(in srgb,var(--tn) 16%,transparent);color:var(--fg)}
+.fbtext{margin:10px 0 6px;font-size:.95rem;line-height:1.45;overflow-wrap:anywhere}
+.chip.bad{color:var(--gF);border-color:currentColor}
+.fbbars{display:grid;gap:6px;margin-top:12px}
+.fbbar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 8px;gap:4px 8px;align-items:center;text-align:left;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);font-size:.82rem;font-weight:700}
+.fbbar i{grid-column:1/-1;grid-row:2;display:block;height:8px;border-radius:4px;background:var(--tn);min-width:4px}
+.fbbar b{grid-row:1;grid-column:2;font-size:1.05rem}.fbbar[aria-pressed=true]{border-color:var(--tn);box-shadow:inset 4px 0 0 var(--tn)}
+.fbfilters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.fbfilters select{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);padding:0 10px;font:inherit;max-width:100%}
+.fbchk{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--muted)}
 </style>
 
 <header class="top">
@@ -3788,9 +3861,9 @@ applyTheme();
 /* ---------- HQ: the head instructor's home and business sections ---------- */
 function renderHeadHub(){
   var sec=state.hsec||'hq';
-  var secs=[['hq','HQ'],['camp','Camps'],['ath','App athletes'],['voice','Parent voice'+(function(){var n=allReqs().filter(function(r){return r.st!=='done';}).length;return n?' ('+n+')':'';})()],['data','Analytics'],['log','Data log'],['pt','Personal'],['group','Groups'],['recruit','Recruiting'],['plans','Plans'],['events','Calendar'],['live','Live Growth'],['mail','Recruit Mail'],['pod','Podcast'],['links','Links & name']];
+  var secs=[['hq','HQ'],['camp','Camps'],['ath','App athletes'],['voice','Parent voice'+(function(){var n=allReqs().filter(function(r){return r.st!=='done';}).length;return n?' ('+n+')':'';})()],['comm','Community'+(function(){var n=cmPosts(true).filter(function(p){return p.st==='held'||p.st==='review';}).length;return n?' ('+n+')':'';})()],['fb','Feedback'+(function(){var n=fbAll().filter(function(f){return fbStatus(f)==='new';}).length;return n?' ('+n+')':'';})()],['data','Analytics'],['log','Data log'],['pt','Personal'],['group','Groups'],['recruit','Recruiting'],['plans','Plans'],['events','Calendar'],['live','Live Growth'],['mail','Recruit Mail'],['pod','Podcast'],['links','Links & name']];
   var nav='<nav class="hnav" aria-label="HQ sections">'+secs.map(function(s){return '<button type="button" data-act="hsec" data-s="'+s[0]+'" aria-pressed="'+(sec===s[0])+'">'+s[1]+'</button>';}).join('')+'</nav>';
-  var body=sec==='mail'?renderMailHQ():sec==='links'?'<div class="grid2"><div class="stack">'+renderPortalsCard()+'</div></div>':sec==='live'?renderGrowthHQ():sec==='events'?renderEventsHQ():sec==='pod'?renderPodHQ():sec==='data'?renderAnalyticsHQ():sec==='log'?renderLogHQ():sec==='camp'?campsOverview()+renderHead():sec==='ath'?renderAppAthHQ():sec==='voice'?renderVoiceHQ():sec==='pt'?renderPT():sec==='group'?renderGroups():sec==='recruit'?renderRecruit():sec==='plans'?renderPlans():renderHQ();
+  var body=sec==='mail'?renderMailHQ():sec==='links'?'<div class="grid2"><div class="stack">'+renderPortalsCard()+'</div></div>':sec==='live'?renderGrowthHQ():sec==='events'?renderEventsHQ():sec==='pod'?renderPodHQ():sec==='data'?renderAnalyticsHQ():sec==='log'?renderLogHQ():sec==='camp'?campsOverview()+renderHead():sec==='ath'?renderAppAthHQ():sec==='voice'?renderVoiceHQ():sec==='comm'?renderCommHQ():sec==='fb'?renderFbHQ():sec==='pt'?renderPT():sec==='group'?renderGroups():sec==='recruit'?renderRecruit():sec==='plans'?renderPlans():renderHQ();
   return '<div class="stack">'+nav+body+'</div>';
 }
 function inboxComposer(){
@@ -3886,7 +3959,7 @@ function renderClient(){
    '<div class="sheet-f"><button type="button" class="btn" data-act="close">Close</button></div>';
   rebuild($('#sheetP'),html);
 }
-var ICO={mind:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V3z"/><path d="M15 3a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-1V3z"/></svg>',today:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',train:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>',progress:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/></svg>',recruit:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l10 5-10 5L2 9z"/><path d="M6 11.5V16c3 2.2 9 2.2 12 0v-4.5"/></svg>',fuel:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3-1-3 0-5 0-7z"/></svg>'};
+var ICO={team:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.6"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><path d="M15.5 14.6c2.9.2 5.5 2.2 5.5 5.4"/></svg>',mind:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V3z"/><path d="M15 3a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-1V3z"/></svg>',today:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',train:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>',progress:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/></svg>',recruit:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l10 5-10 5L2 9z"/><path d="M6 11.5V16c3 2.2 9 2.2 12 0v-4.5"/></svg>',fuel:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3-1-3 0-5 0-7z"/></svg>'};
 /* ---------- HR² athlete & parent app ---------- */
 var DOWS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 function todayPlanDay(pl){var t=new Date().getDay();for(var k=0;k<7;k++){var dw=DOWS[(t+k)%7];for(var i=0;i<pl.days.length;i++){if(pl.days[i].dow===dw)return {i:i,today:k===0,dow:dw};}}return {i:0,today:false,dow:pl.days[0].dow};}
@@ -4678,6 +4751,7 @@ var TOURS={
  prog:[['.pgtabs','Progress sections','Climb is the mountain to your goal. Body has strength, speed and power graphs. Mind has Mind Gym graphs. Level shows XP and badges.']],
  rec:[['.pgtabs','One step at a time','Profile, Film & stats, Schools, Roadmap and Sharing each have their own tab.'],['[data-act=recview]','See what coaches see','Preview your profile exactly as a college coach sees it, then copy it for an email.']],
  fuel:[['.app .seg','Fuel','Scripture, words from legends, HR² words and the podcast. Tap ♡ to save one.']],
+ team:[['.teamhead .pgtabs','Team tabs','Feed is the HR² team wall. Messages reaches Coach, and parents can message other parents. Parents also get Families and Feedback.'],['.cmnewc','Share your journey','Post a win, growth moment, setback or photo. Encouraging posts rise to the top of the feed.'],['.cmacts','Lift someone up','Tap Encourage or leave a comment. Setbacks that get encouragement climb the feed too.']],
  hq:[['.dxhero','Your HQ','Live numbers for all your athletes: active today, activities, average climb, open requests and Pro accounts.'],['.hnav','Sections','Camps, App athletes (turn Pro on there), Parent voice, Analytics, Data log and more.'],['.tiles','Shortcuts','Each tile opens a section.']]};
 var TR=null;
 function toursSeen(){try{return JSON.parse(localStorage.getItem('hr2-tours-v1'))||{};}catch(e){return {};}}
@@ -4695,7 +4769,7 @@ function tourShow(){var o=document.getElementById('tourOv');if(!o){o=document.cr
     sp.style.cssText='left:'+Math.max(4,r.left-pad)+'px;top:'+top+'px;width:'+Math.min(window.innerWidth-8,r.width+pad*2)+'px;height:'+h+'px';
     var bh=bx.offsetHeight,below=top+h+12,above=top-bh-12;bx.style.top=(below+bh<window.innerHeight-8?below:above>=8?above:Math.max(8,window.innerHeight-bh-96))+'px';var nb=bx.querySelector('[data-tour=next]');if(nb)nb.focus();});}
 function tourKeyFor(){var r=role();if(r==='head')return (state.hsec||'hq')==='hq'?'hq':null;if(r==='family')return (state.famTab||'home')==='home'&&famAccount()?'homeP':null;
-  if(r!=='app')return null;var s=state.asec||'today';if(s==='today')return state.amode==='parent'?'homeP':'home';return ({train:'train',mind:'mind',progress:'prog',recruit:'rec',fuel:'fuel'})[s]||null;}
+  if(r!=='app')return null;var s=state.asec||'today';if(s==='today')return state.amode==='parent'?'homeP':'home';return ({train:'train',mind:'mind',progress:'prog',recruit:'rec',fuel:'fuel',team:'team'})[s]||null;}
 function tourAuto(){var wd=false;try{wd=!!navigator.webdriver;}catch(e){}if(wd||TR||!$('#sheet').hidden)return;var k=tourKeyFor();if(!k||toursSeen()[k])return;if(role()==='app'&&!document.querySelector('.abar'))return;tourStart(k);}
 /* HQ hero */
 function hqHero(){var h=new Date().getHours(),greet=h<12?'Good morning':h<17?'Good afternoon':'Good evening',td=dkey(Date.now());
@@ -4704,6 +4778,190 @@ function hqHero(){var h=new Date().getHours(),greet=h<12?'Good morning':h<17?'Go
   return '<section class="card hqhero dxhero dxhq">'+DXBG+'<div class="dxtop"><span class="dxav dxnum" aria-hidden="true">HR²</span><div class="dxid"><div class="dxkick">HR² HQ · '+new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+'</div><h1>'+greet+', '+esc(HEAD)+'.</h1><div class="dxchips"><span>'+CLIENTS.length+' athletes</span><span>'+campsAll().length+' camps</span>'+(ev?'<span>📅 '+esc(ev.title)+' · '+new Date(ev.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})+'</span>':'')+'</div></div><button type="button" class="dxhelp" data-act="tour" data-k="hq" aria-label="Show me around">?</button></div>'+
     '<div class="dxrings">'+dxRing(actA,CLIENTS.length,'Active today',actA+'/'+CLIENTS.length,'#7be08a')+dxRing(ac,100,'Avg climb',String(ac),'#D4C618')+dxRing(rq?1:0,1,'Requests',String(rq),rq?'#ff8a5c':'#5aa9ff')+'</div>'+
     '<div class="dxstats"><span><b>'+act+'</b>activities today</span><span><b>'+pro+'</b>Pro accounts</span><span><b>'+allReqs().length+'</b>family messages</span></div></section>';}
+
+/* ---------- Round 22: Team community, family friends, messages and parent feedback ----------
+   Everything lives in the shared app/ collection so every family sees it live:
+   app/post-*  posts       app/cm-*  comments     app/ch-<post>--<uid>  encouragements
+   app/pm-*    coach moderation (hide / approve / pin) kept apart from the author's doc
+   app/rp-*    reports     app/fr-<a>__<b>  family friends     app/dm-*  direct messages
+   app/fb-*    parent feedback to the coach (topic, need, tone)
+   GAP: in this prototype anyone holding the page link can read the shared store, so direct
+   messages are not private. The launch version needs real accounts and server-side access rules. */
+var CM_KINDS=[['win','Win','🏆'],['growth','Growth','📈'],['evolution','Evolution','🔁'],['setback','Setback','💪'],['testimonial','Testimonial','⭐'],['photo','Photo','📸'],['concern','Concern','💬']];
+function cmKind(k){return CM_KINDS.filter(function(x){return x[0]===k;})[0]||CM_KINDS[0];}
+var TONE_POS=['proud','love','great','amazing','thank','grateful','appreciate','awesome','excited','happy','helped','helps','blessed','stronger','faster','better','best','confidence','confident','encourag','inspir','impact','incredible','fantastic','fun','enjoy','glad','worth','recommend','win','won','champion','respect','support','amazing','huge'];
+var TONE_NEG=['frustrat','confus','hard to','can\'t','cannot','doesn\'t','does not','broken','bug','slow','crash','annoy','disappoint','upset','worried','worry','concern','problem','issue','wrong','hate','unclear','too much','overwhelm','expensive','late','missed','never','unfair','angry','lost','stuck','glitch','not working','no one'];
+var TONE_GROW=['first time','finally','overcame','came back','bounced back','learned','used to','breakthrough','milestone','improved','personal best','new pr',' pr ','grew','growing','matured','made progress','so much progress','now he','now she','now they','leveled up','level up','unlocked','turned around','owned it'];
+function toneOf(t){var s=' '+String(t||'').toLowerCase()+' ',n=function(L){return L.filter(function(w){return s.indexOf(w)>=0;}).length;};return {pos:n(TONE_POS),neg:n(TONE_NEG),grow:n(TONE_GROW)};}
+var TONES=[['praise','Praise','⭐'],['good','Good comment','👍'],['growth','Moment of growth','🌱'],['concern','Frustration / concern','⚠️'],['bad','Bad comment','👎']];
+function toneMeta(k){return TONES.filter(function(x){return x[0]===k;})[0]||TONES[1];}
+function autoTone(t){var o=toneOf(t),raw=String(t||'').toLowerCase();
+  if(/frustrat|worried|worry|concern|upset|overwhelm|angry|stuck/.test(raw)&&o.neg>=o.pos)return 'concern';
+  if(o.grow>=1&&o.pos>=o.neg)return 'growth';
+  if(o.neg>o.pos)return o.neg>=2?'concern':'bad';
+  if(o.pos>=2&&o.neg===0)return 'praise';
+  return 'good';}
+var FB_CATS=[['app','The app'],['ideas','Ideas to grow the app'],['training','Training & workouts'],['coaching','Coaching & communication'],['schedule','Schedule & events'],['recruiting','Recruiting help'],['billing','Billing & account']];
+var FB_NEEDS=[['share','Just sharing'],['answer','Need an answer'],['call','Please call me'],['urgent','Urgent']];
+function fbCatName(k){return (FB_CATS.filter(function(x){return x[0]===k;})[0]||FB_CATS[0])[1];}
+function fbNeedName(k){return (FB_NEEDS.filter(function(x){return x[0]===k;})[0]||FB_NEEDS[0])[1];}
+
+// Sample content so a new community is not empty. Fictional demo families only; marked "Sample".
+var H_=3600000;
+var CM_SEED=[
+ {id:'s1',seed:1,uid:'coach',name:'Coach',role:'coach',kind:'testimonial',text:'Proud of this group. Six athletes hit a new personal best in the 20-yard shuttle this week. Keep stacking days.',ago:5},
+ {id:'s2',seed:1,uid:'p:c6',kid:'c6',name:'Family of Isaiah M.',role:'parent',kind:'growth',text:'Isaiah used to dread running. This morning he woke us up to go do his workout. Thank you HR² for the confidence you are building.',ago:9},
+ {id:'s3',seed:1,uid:'a:c1',kid:'c1',name:'Marcus J.',role:'athlete',kind:'win',text:'Finally got my 3-step drop under 1.6. Took me all summer. Next goal is the 5-step.',ago:14},
+ {id:'s4',seed:1,uid:'a:c4',kid:'c4',name:'Caleb R.',role:'athlete',kind:'setback',text:'Rolled my ankle at practice. Out a week. I will be doing every mind game and the mobility work until I am back.',ago:20},
+ {id:'s5',seed:1,uid:'p:c2',kid:'c2',name:'Family of Destiny W.',role:'parent',kind:'concern',text:'Is anyone else finding the Saturday start time hard with tournaments?',ago:26},
+ {id:'s6',seed:1,uid:'p:c7',kid:'c7',name:'Family of Aaliyah K.',role:'parent',kind:'evolution',text:'Month 3 update: Aaliyah went from nervous at tryouts to leading the warm-up. The Composure games helped more than we expected.',ago:40}
+];
+var CM_SEED_CM=[
+ {id:'sc1',post:'s4',uid:'p:c1',name:'Family of Marcus J.',role:'parent',text:'Heal up Caleb! You will come back stronger. Proud of how you are handling it.',ago:18},
+ {id:'sc2',post:'s4',uid:'coach',name:'Coach',role:'coach',text:'This is the right mindset. Rehab is a rep too.',ago:17},
+ {id:'sc3',post:'s2',uid:'p:c4',name:'Family of Caleb R.',role:'parent',text:'Love this. Go Isaiah!',ago:8},
+ {id:'sc4',post:'s5',uid:'p:c6',name:'Family of Isaiah M.',role:'parent',text:'Same for us some weeks. Sending it to Coach in Feedback helps.',ago:24}
+];
+var FB_SEED=[
+ {id:'f1',seed:1,kid:'c6',cat:'app',need:'share',tone:'praise',text:'The new Home screen is so much easier. Isaiah does his 3 challenges before school now.',ago:6},
+ {id:'f2',seed:1,kid:'c2',cat:'schedule',need:'answer',tone:'concern',text:'Saturday 8am conflicts with tournament weekends. Could there be a Sunday option?',ago:22},
+ {id:'f3',seed:1,kid:'c1',cat:'ideas',need:'share',tone:'good',text:'It would be great to see a monthly progress PDF we can send to grandparents.',ago:30},
+ {id:'f4',seed:1,kid:'c4',cat:'coaching',need:'call',tone:'growth',text:'Caleb handled his injury with a great attitude, which is new for him. Can we talk about a return plan?',ago:19},
+ {id:'f5',seed:1,kid:'c7',cat:'app',need:'answer',tone:'bad',text:'The recruiting page has too much to fill in. We were not sure what was required.',ago:50}
+];
+function seedAt(x){return Date.now()-x.ago*H_;}
+function cmDocs(pre){return Object.keys(store.docs).filter(function(k){return k.indexOf('app/'+pre)===0&&store.docs[k];}).map(function(k){return store.docs[k];});}
+function cmMod(id){return sget('app/pm-'+id)||{};}
+function cmReports(id){return cmDocs('rp-').filter(function(r){return r.target===id;});}
+function cmPosts(all){var seeds=CM_SEED.map(function(x){var o=Object.assign({},x,{at:seedAt(x)});if(o.uid==='coach')o.name=HEAD;return o;});
+  return seeds.concat(cmDocs('post-').filter(function(p){return p.id&&p.text!=null;})).map(function(p){var m=cmMod(p.id),st=m.st||p.st||'live';if(st==='live'&&!m.st&&cmReports(p.id).length>=2)st='review';return Object.assign({},p,{st:st,pin:!!m.pin});}).filter(function(p){return all||p.st==='live';});}
+function cmComments(pid){var seeds=CM_SEED_CM.filter(function(x){return x.post===pid;}).map(function(x){var o=Object.assign({},x,{at:seedAt(x)});if(o.uid==='coach')o.name=HEAD;return o;});
+  var L=seeds.concat(cmDocs('cm-').filter(function(c){return c.post===pid&&c.text;})).filter(function(c){return (cmMod(c.id).st||'live')==='live';});
+  return L.sort(function(a,b){var ta=toneOf(a.text),tb=toneOf(b.text),sa=ta.pos+ta.grow-ta.neg,sb=tb.pos+tb.grow-tb.neg;return sb-sa||a.at-b.at;});}
+function cmCheers(pid){return cmDocs('ch-'+pid+'--').filter(function(x){return x.on;});}
+var CM_BASE={testimonial:6,win:5,growth:5,evolution:4,photo:2,setback:2,concern:-4};
+// Positive, impactful posts rise. Concerns sink. Setbacks climb when people rally around them.
+function cmScore(p){var t=toneOf(p.text),ch=cmCheers(p.id).length,cm=cmComments(p.id),pc=cm.filter(function(c){var o=toneOf(c.text);return o.pos+o.grow>o.neg;}).length,hrs=(Date.now()-p.at)/H_;
+  return (CM_BASE[p.kind]||0)+t.pos*1.2+t.grow*1.5-t.neg*1.5+ch*1.5+pc+(p.role==='coach'?2:0)-hrs/18-cmReports(p.id).length*3;}
+function cmCur(){if(role()==='head')return {uid:'coach',name:HEAD,role:'coach'};var c=hmWho(),par=role()==='family'||state.amode==='parent';return par?{uid:'p:'+c.id,kid:c.id,name:'Family of '+c.name,role:'parent'}:{uid:'a:'+c.id,kid:c.id,name:c.name,role:'athlete'};}
+function cmWhoName(uid){if(uid==='coach')return HEAD;var c=cliById(uid.slice(2));return c?(uid[0]==='p'?'Family of '+c.name:c.name):'HR² member';}
+function cmAvatar(uid){if(uid==='coach')return '<span class="cmav coach" aria-hidden="true">HR²</span>';var c=cliById(String(uid).slice(2));if(!c)return '<span class="cmav" aria-hidden="true">?</span>';var ph=primaryPhoto(appDoc(c.id));return ph?'<img class="cmav" src="'+ph.src+'" alt="">':'<span class="cmav'+(uid[0]==='p'?' fam':'')+'" aria-hidden="true">'+(uid[0]==='p'?'👪':'#'+c.num)+'</span>';}
+var CM_BLOCK=/\b(damn|shit|fuck|bitch|ass(hole)?|stupid|idiot|loser|retard)\b/i;
+function cmSafe(t){if(CM_BLOCK.test(t))return 'Please keep it encouraging. That word is not allowed here.';
+  if(/\b\d{3}[\s.\-)]*\d{3}[\s.\-]*\d{4}\b/.test(t)||/[\w.+-]+@[\w-]+\.[\w.]+/.test(t)||/\b\d{2,5}\s+\w+\s+(st|street|ave|avenue|rd|road|dr|drive|ln|lane|blvd|ct|court)\b/i.test(t))return 'For safety, do not share phone numbers, emails or addresses in public posts. Use Messages instead.';return '';}
+// Friends (family to family) and direct messages
+function frKey(a,b){return 'app/fr-'+[a,b].sort().join('__').replace(/:/g,'-');}
+function frGet(a,b){return sget(frKey(a,b));}
+function frState(me,other){var f=frGet(me,other);if(!f)return 'none';if(f.st==='friends')return 'friends';return f.from===me?'sent':'incoming';}
+function dmTh(a,b){return [a,b].sort().join('|');}
+function dmAll(){return cmDocs('dm-').filter(function(m){return m.th&&m.text;}).sort(function(a,b){return a.at-b.at;});}
+function dmRead(){try{return JSON.parse(localStorage.getItem('hr2-dm-read'))||{};}catch(e){return {};}}
+function dmMark(me,th){var r=dmRead();r[me+'@'+th]=Date.now();try{localStorage.setItem('hr2-dm-read',JSON.stringify(r));}catch(e){}}
+function dmUnread(me){var r=dmRead();return dmAll().filter(function(m){return m.to===me&&m.at>(r[me+'@'+m.th]||0);}).length;}
+function dmCanTalk(me,other){if(me===other)return false;if(me==='coach'||other==='coach')return true;return me[0]==='p'&&other[0]==='p';}
+
+function cmPostCard(p,me,opts){opts=opts||{};var k=cmKind(p.kind),ch=cmCheers(p.id),mine=ch.some(function(x){return x.uid===me.uid;}),cm=cmComments(p.id),open=state.cmOpen===p.id,roleChip=p.role==='coach'?'Coach':p.role==='parent'?'Parent':'Athlete';
+  var other=p.uid!==me.uid&&me.role==='parent'&&p.role==='parent',fs=other?frState(me.uid,p.uid):'';
+  var social=other?'<span class="cmsoc">'+(fs==='friends'?'<span class="chip ok">Family friend ✓</span>':fs==='sent'?'<span class="chip">Request sent</span>':'<button type="button" class="tagbtn" data-act="cmfr" data-u="'+esc(p.uid)+'">'+(fs==='incoming'?'Accept friend':'+ Family friend')+'</button>')+'<button type="button" class="tagbtn" data-act="cmdm" data-u="'+esc(p.uid)+'">Message</button></span>':'';
+  var mod=opts.mod?'<div class="cmmodrow">'+(p.st!=='live'?'<span class="chip warn">'+(p.st==='held'?'Waiting for your OK':p.st==='review'?'Reported · hidden':'Hidden')+'</span><button type="button" class="btn btn-acc" data-act="cmmod" data-id="'+p.id+'" data-v="live">Approve</button>':'<button type="button" class="btn" data-act="cmmod" data-id="'+p.id+'" data-v="pin">'+(p.pin?'Unpin':'Pin to top')+'</button><button type="button" class="btn" data-act="cmmod" data-id="'+p.id+'" data-v="hidden">Hide</button>')+'</div>':'';
+  var shown=open?cm:cm.slice(0,2);
+  return '<article class="card cmpost'+(p.pin?' pin':'')+' k-'+p.kind+'" data-post="'+p.id+'"><div class="cmhead">'+cmAvatar(p.uid)+'<div class="cmwho"><b>'+esc(p.name)+'</b><small>'+roleChip+' · '+ago(p.at)+(p.seed?' · Sample':'')+'</small></div><span class="cmkind">'+k[2]+' '+k[1]+'</span></div>'+
+    (p.pin?'<div class="cmpinned">📌 Pinned by '+esc(HEAD)+'</div>':'')+
+    '<p class="cmtext">'+esc(p.text)+'</p>'+(p.photo?'<img class="cmphoto" src="'+p.photo+'" alt="Photo shared by '+esc(p.name)+'">':'')+social+
+    '<div class="cmacts"><button type="button" class="cmbtn'+(mine?' on':'')+'" data-act="cmcheer" data-id="'+p.id+'" aria-pressed="'+mine+'">💪 Encourage<b>'+(ch.length||'')+'</b></button><button type="button" class="cmbtn" data-act="cmopen" data-id="'+p.id+'" aria-expanded="'+open+'">💬 Comment<b>'+(cm.length||'')+'</b></button>'+(p.uid!==me.uid&&!p.seed?'<button type="button" class="cmbtn rep" data-act="cmrep" data-id="'+p.id+'" aria-label="Report this post">⚑</button>':'')+'</div>'+
+    (shown.length?'<div class="cmcms">'+shown.map(function(c){return '<div class="cmc">'+cmAvatar(c.uid)+'<div><b>'+esc(c.name)+'</b> <small>'+ago(c.at)+'</small><p>'+esc(c.text)+'</p></div></div>';}).join('')+(!open&&cm.length>2?'<button type="button" class="linkbtn" data-act="cmopen" data-id="'+p.id+'">View all '+cm.length+' comments</button>':'')+'</div>':'')+
+    (open?'<div class="cmreply"><input id="cmc_'+p.id+'" maxlength="300" placeholder="Write something encouraging…" aria-label="Write a comment"><button type="button" class="btn btn-acc" data-act="cmcsend" data-id="'+p.id+'">Send</button></div>':'')+mod+'</article>';}
+
+function cmFeed(me,opts){opts=opts||{};var sort=state.cmSort||'top',L=cmPosts(false);
+  var mineHeld=cmPosts(true).filter(function(p){return p.uid===me.uid&&p.st==='held';});
+  L.sort(function(a,b){if(a.pin!==b.pin)return a.pin?-1:1;return sort==='new'?b.at-a.at:cmScore(b)-cmScore(a);});
+  var seg='<div class="seg cmsort" role="group" aria-label="Sort feed"><button type="button" data-act="cmsort" data-v="top" aria-pressed="'+(sort==='top')+'">Top</button><button type="button" data-act="cmsort" data-v="new" aria-pressed="'+(sort==='new')+'">Newest</button></div>';
+  return '<div class="card cmnewc"><div class="cmhead">'+cmAvatar(me.uid)+'<button type="button" class="cmnew" data-act="cmnew">Share a win, growth or setback…</button></div><div class="cmquick">'+['win','growth','setback'].map(function(k){var m=cmKind(k);return '<button type="button" class="tagbtn" data-act="cmnew" data-k="'+k+'">'+m[2]+' '+m[1]+'</button>';}).join('')+'<button type="button" class="tagbtn" data-act="cmnew" data-k="photo">📸 Photo</button></div></div>'+
+    mineHeld.map(function(p){return '<div class="note cmheld">⏳ Your post “'+esc(p.text.slice(0,50))+'” is waiting for '+esc(HEAD)+' to approve it.</div>';}).join('')+
+    '<div class="cmbar"><span class="muted">'+L.length+' posts</span>'+seg+'</div>'+
+    (L.map(function(p){return cmPostCard(p,me,opts);}).join('')||'<div class="empty">No posts yet. Be the first to share a win.</div>')+
+    '<details class="card fam cmrules"><summary><span><b>Community guidelines</b><small>How we keep this a safe place to grow</small></span></summary><ul class="list" style="margin-top:10px"><li><span>Encourage first. Wins, growth and setbacks are all welcome.</span></li><li><span>Concerns about the program go privately to '+esc(HEAD)+' through Feedback.</span></li><li><span>No phone numbers, emails, addresses or school schedules in public posts.</span></li><li><span>Athlete photo posts are approved by '+esc(HEAD)+' before they show.</span></li><li><span>Athletes can message '+esc(HEAD)+' only. Parents can message other parents.</span></li><li><span>Tap ⚑ to report anything that does not belong. Two reports hide a post until '+esc(HEAD)+' reviews it.</span></li></ul></details>';}
+var CMD={kind:'win',photo:null};
+function cmComposer(k){CMD={kind:k||'win',photo:null};cmComposerDraw();}
+function cmComposerDraw(){var me=cmCur(),t=$('#tm_text')?$('#tm_text').value:'';
+  hmSheet('Share with the HR² team','What do you want to share?','<div class="chips cmkinds" role="group" aria-label="Type of post">'+CM_KINDS.map(function(k){return '<button type="button" class="tagbtn" data-act="cmk" data-k="'+k[0]+'" aria-pressed="'+(CMD.kind===k[0])+'">'+k[2]+' '+k[1]+'</button>';}).join('')+'</div>'+
+    (CMD.kind==='concern'?'<p class="note cmhint">Concerns about the program are best sent privately to '+esc(HEAD)+' in <button type="button" class="linkbtn" data-act="cmtofb">Feedback</button>. Public concerns show lower in the feed.</p>':'')+
+    '<div class="field" style="margin-top:12px"><label for="tm_text">Your post</label><textarea id="tm_text" rows="4" maxlength="600" placeholder="'+(CMD.kind==='setback'?'What happened, and what is your comeback plan?':CMD.kind==='growth'||CMD.kind==='evolution'?'What changed? Before and after…':'Tell the team…')+'">'+esc(t)+'</textarea></div>'+
+    '<div class="cmphotorow"><label class="btn" for="cmPhoto">📸 '+(CMD.photo?'Change photo':'Add a photo')+'</label><input type="file" id="cmPhoto" accept="image/*" hidden>'+(CMD.photo?'<img src="'+CMD.photo+'" alt="Photo preview" class="cmprev"><button type="button" class="btn" data-act="cmnophoto">Remove</button>':'')+'</div>'+
+    (me.role==='athlete'&&CMD.photo?'<p class="note">'+esc(HEAD)+' approves athlete photo posts before they show.</p>':'')+
+    '<button type="button" class="btn btn-acc" style="width:100%;margin-top:14px" data-act="cmpost">Post to the team</button>');}
+function cmPublish(){var me=cmCur(),t=($('#tm_text')||{}).value||'';t=t.trim();if(t.length<3){toast('Write a few words first.');return;}var bad=cmSafe(t);if(bad){toast(bad);return;}
+  var id=mid('p'),st=me.role==='athlete'&&CMD.photo?'held':'live';sset('app/post-'+id,{id:id,uid:me.uid,kid:me.kid||null,name:me.name,role:me.role,kind:CMD.kind,text:t.slice(0,600),photo:CMD.photo||null,at:Date.now(),st:st});
+  closeSheet();state.cmSort='new';save();render();toast(st==='held'?'Sent to '+HEAD+' for approval.':'Posted. The team can encourage you now.');}
+
+function dmPanel(me){var all=dmAll(),r=dmRead(),wth=state.dmWith;
+  if(wth&&dmCanTalk(me.uid,wth)){var th=dmTh(me.uid,wth),L=all.filter(function(m){return m.th===th;});dmMark(me.uid,th);
+    return '<div class="card dmthread"><div class="cmhead"><button type="button" class="btn" data-act="dmback" aria-label="Back to messages">←</button>'+cmAvatar(wth)+'<div class="cmwho"><b>'+esc(cmWhoName(wth))+'</b><small>'+(wth==='coach'?'Coach':wth[0]==='p'?'Parent':'Athlete')+'</small></div></div>'+
+      '<div class="dmlist">'+(L.map(function(m){return '<div class="dmb'+(m.from===me.uid?' me':'')+'"><p>'+esc(m.text)+'</p><small>'+ago(m.at)+'</small></div>';}).join('')||'<p class="muted" style="text-align:center">Say hello. You do not need to be friends to message.</p>')+'</div>'+
+      '<div class="cmreply"><input id="dm_text" maxlength="500" placeholder="Message '+esc(cmWhoName(wth))+'…" aria-label="Message"><button type="button" class="btn btn-acc" data-act="dmsend">Send</button></div></div>';}
+  var ths={};all.forEach(function(m){if(m.from!==me.uid&&m.to!==me.uid)return;var o=m.from===me.uid?m.to:m.from;ths[o]=m;});
+  if(me.uid!=='coach'&&!ths.coach)ths.coach=null;
+  var keys=Object.keys(ths).sort(function(a,b){return ((ths[b]||{}).at||0)-((ths[a]||{}).at||0);});
+  var rows=keys.map(function(o){var m=ths[o],un=m&&m.to===me.uid&&m.at>(r[me.uid+'@'+dmTh(me.uid,o)]||0);return '<button type="button" class="dmrow'+(un?' un':'')+'" data-act="cmdm" data-u="'+esc(o)+'">'+cmAvatar(o)+'<span><b>'+esc(cmWhoName(o))+'</b><small>'+(m?esc((m.from===me.uid?'You: ':'')+m.text.slice(0,60)):'Ask a question or share an update')+'</small></span>'+(un?'<i class="dmdot" aria-label="Unread"></i>':m?'<small class="muted">'+ago(m.at)+'</small>':'')+'</button>';}).join('');
+  return '<div class="card"><div class="card-h"><h3>Messages</h3><span class="muted">'+(me.role==='athlete'?'You can message '+esc(HEAD):'No friend request needed')+'</span></div><div class="stack" style="gap:6px">'+(rows||'<p class="muted">No messages yet.</p>')+'</div>'+
+    (me.role==='parent'?'<p class="note" style="margin-top:10px">To message another family, tap Message on their post or find them in Families.</p>':'')+(me.role==='athlete'?'<p class="note" style="margin-top:10px">For safety, athletes message '+esc(HEAD)+' only. Cheer on teammates in the Feed.</p>':'')+'</div>';}
+function dmSend(){var me=cmCur(),to=state.dmWith,el=$('#dm_text'),t=el?el.value.trim():'';if(!t||!to||!dmCanTalk(me.uid,to))return;var id=mid('m');sset('app/dm-'+id,{id:id,th:dmTh(me.uid,to),from:me.uid,to:to,fromName:me.name,text:t.slice(0,500),at:Date.now()});dmMark(me.uid,dmTh(me.uid,to));render();var e2=$('#dm_text');if(e2)e2.focus();}
+function famPanel(me){var others=CLIENTS.filter(function(c){return 'p:'+c.id!==me.uid;});
+  var inc=others.filter(function(c){return frState(me.uid,'p:'+c.id)==='incoming';});
+  var row=function(c){var u='p:'+c.id,fs=frState(me.uid,u);return '<div class="famrow">'+cmAvatar(u)+'<span><b>Family of '+esc(c.name)+'</b><small>'+c.pos+' · Class of '+c.cls+'</small></span><span class="chips">'+(fs==='friends'?'<span class="chip ok">Friends ✓</span>':fs==='sent'?'<span class="chip">Sent</span>':'<button type="button" class="tagbtn" data-act="cmfr" data-u="'+u+'">'+(fs==='incoming'?'Accept':'+ Friend')+'</button>')+'<button type="button" class="tagbtn" data-act="cmdm" data-u="'+u+'">Message</button></span></div>';};
+  var fr=others.filter(function(c){return frState(me.uid,'p:'+c.id)==='friends';});
+  return (inc.length?'<div class="card cmfrq"><h3>Friend requests</h3><div class="stack" style="gap:6px;margin-top:10px">'+inc.map(row).join('')+'</div></div>':'')+
+    '<div class="card"><div class="card-h"><h3>HR² families</h3><span class="muted">'+fr.length+' family friend'+(fr.length===1?'':'s')+'</span></div><p class="note">Connect with other parents for rides, cheering sections and support. Only parents appear here.</p><div class="stack" style="gap:6px;margin-top:10px">'+others.map(row).join('')+'</div></div>';}
+
+// Parent feedback to the coach
+function fbMine(kid){return cmDocs('fb-').filter(function(f){return f.kid===kid&&f.text;}).sort(function(a,b){return b.at-a.at;});}
+function fbParent(c){var D=state.fbd||{},mine=fbMine(c.id);
+  var chips=function(list,key,cur){return '<div class="chips" role="group">'+list.map(function(x){return '<button type="button" class="tagbtn'+(key==='tone'?' tn-'+x[0]:'')+'" data-act="fbset" data-k="'+key+'" data-v="'+x[0]+'" aria-pressed="'+(cur===x[0])+'">'+(x[2]?x[2]+' ':'')+x[1]+'</button>';}).join('')+'</div>';};
+  return '<div class="card fbform"><div class="eyebrow">Straight to '+esc(HEAD)+'</div><h2 style="margin-top:6px;font-size:1.2rem">Share feedback, questions or ideas</h2><p class="note" style="margin-top:4px">Only '+esc(HEAD)+' sees this. Help us grow the app and the program.</p>'+
+    '<div class="fbstep"><b>1. What is it about?</b>'+chips(FB_CATS,'cat',D.cat||'app')+'</div>'+
+    '<div class="fbstep"><b>2. How does it feel?</b>'+chips([['auto','Let the app decide','✨']].concat(TONES),'tone',D.tone||'auto')+'</div>'+
+    '<div class="fbstep"><b>3. What do you need?</b>'+chips(FB_NEEDS,'need',D.need||'share')+'</div>'+
+    '<div class="field" style="margin-top:12px"><label for="fb_text">Your message</label><textarea id="fb_text" rows="4" maxlength="1000" placeholder="What is working, what is not, or what should we build next?">'+esc(D.text||'')+'</textarea></div>'+
+    '<button type="button" class="btn btn-acc" style="width:100%;margin-top:12px" data-act="fbsend">Send to '+esc(HEAD)+'</button></div>'+
+    '<div class="card"><div class="card-h"><h3>Your notes</h3><span class="muted">'+mine.length+'</span></div>'+(mine.map(function(f){var tm=toneMeta(f.tone);return '<div class="fbmine tn-'+f.tone+'"><div class="fbmeta"><span class="chip">'+tm[2]+' '+tm[1]+'</span><span class="chip">'+esc(fbCatName(f.cat))+'</span><small>'+ago(f.at)+' · '+(f.st==='done'?'Answered':f.st==='seen'?'Seen by coach':'Sent')+'</small></div><p>'+esc(f.text)+'</p>'+(f.reply?'<div class="fbreplyshow"><b>'+esc(HEAD)+':</b> '+esc(f.reply)+'</div>':'')+'</div>';}).join('')||'<p class="muted">Nothing sent yet.</p>')+'</div>';}
+function fbSend(){var c=hmWho(),D=state.fbd||{},t=($('#fb_text')||{}).value||'';t=t.trim();if(t.length<3){toast('Write a few words first.');return;}
+  var tone=D.tone&&D.tone!=='auto'?D.tone:autoTone(t),id=mid('f');
+  sset('app/fb-'+id,{id:id,kid:c.id,from:role()==='family'||state.amode==='parent'?'parent':'athlete',cat:D.cat||'app',need:D.need||'share',tone:tone,auto:!(D.tone&&D.tone!=='auto'),text:t.slice(0,1000),at:Date.now(),st:'new'});
+  state.fbd={};save();render();toast('Sent to '+HEAD+'. Thank you!');}
+
+function appTeam(c,d,mode){var me=cmCur(),par=me.role==='parent',un=dmUnread(me.uid);
+  var list=[['feed','Feed'],['msg','Messages'+(un?' ('+un+')':'')]].concat(par?[['fam','Families'],['fb','Feedback']]:[]),cur=pgCur('team','feed');if(!list.some(function(x){return x[0]===cur;}))cur='feed';
+  var body=cur==='msg'?dmPanel(me):cur==='fam'?famPanel(me):cur==='fb'?fbParent(c):cmFeed(me);
+  return '<div class="stack"><div class="card teamhead"><div class="card-h" style="margin-bottom:6px"><div><div class="eyebrow">HR² Team</div><h2 style="margin-top:4px">Grow together</h2></div><button type="button" class="pghelp" data-act="tour" data-k="team" aria-label="Show me around">?</button></div>'+pgTabs('team',list,cur)+'</div>'+body+'</div>';}
+
+// HQ: Feedback and Community
+function fbAll(){var seeds=state.fbHideSeed?[]:FB_SEED.map(function(x){return Object.assign({},x,{at:seedAt(x),st:(sget('app/fbst-'+x.id)||{}).st||'new',reply:(sget('app/fbst-'+x.id)||{}).reply||''});});
+  return seeds.concat(cmDocs('fb-').filter(function(f){return f.text;}));}
+function fbStatus(f){return f.seed?((sget('app/fbst-'+f.id)||{}).st||'new'):f.st||'new';}
+function renderFbHQ(){var all=fbAll(),F=state.fbf||{},tone=F.tone||'all',cat=F.cat||'all',st=F.st||'open';
+  var L=all.filter(function(f){return (tone==='all'||f.tone===tone)&&(cat==='all'||f.cat===cat)&&(st==='all'||(st==='open'?fbStatus(f)!=='done':fbStatus(f)==='done'));});
+  var pri={urgent:0,call:1,answer:2,share:3};L.sort(function(a,b){var da=fbStatus(a)==='done',db=fbStatus(b)==='done';if(da!==db)return da?1:-1;return (pri[a.need]-pri[b.need])||b.at-a.at;});
+  var cnt=function(k){return all.filter(function(f){return f.tone===k;}).length;},max=Math.max(1,Math.max.apply(null,TONES.map(function(t){return cnt(t[0]);})));
+  var open=all.filter(function(f){return fbStatus(f)!=='done'&&f.need!=='share';}).length;
+  var bars='<div class="fbbars" role="list">'+TONES.map(function(t){var n=cnt(t[0]);return '<button type="button" role="listitem" class="fbbar tn-'+t[0]+'" data-act="fbfil" data-k="tone" data-v="'+(tone===t[0]?'all':t[0])+'" aria-pressed="'+(tone===t[0])+'"><span>'+t[2]+' '+t[1]+'</span><i style="width:'+Math.round(n/max*100)+'%"></i><b class="num">'+n+'</b></button>';}).join('')+'</div>';
+  var catSel='<select id="fbCat" aria-label="Topic"><option value="all">All topics</option>'+FB_CATS.map(function(x){return '<option value="'+x[0]+'"'+(cat===x[0]?' selected':'')+'>'+x[1]+' ('+all.filter(function(f){return f.cat===x[0];}).length+')</option>';}).join('')+'</select>';
+  var stSeg='<div class="seg" role="group" aria-label="Status">'+[['open','Open'],['done','Done'],['all','All']].map(function(x){return '<button type="button" data-act="fbfil" data-k="st" data-v="'+x[0]+'" aria-pressed="'+(st===x[0])+'">'+x[1]+'</button>';}).join('')+'</div>';
+  var items=L.map(function(f){var tm=toneMeta(f.tone),c=cliById(f.kid),s=fbStatus(f),rep=f.seed?(sget('app/fbst-'+f.id)||{}).reply:f.reply;
+    return '<div class="card fbitem tn-'+f.tone+(s==='done'?' done':'')+'"><div class="fbmeta"><span class="chip tn">'+tm[2]+' '+tm[1]+(f.auto?' · auto':'')+'</span><span class="chip">'+esc(fbCatName(f.cat))+'</span><span class="chip'+(f.need==='urgent'?' bad':f.need==='call'||f.need==='answer'?' warn':'')+'">'+esc(fbNeedName(f.need))+'</span></div>'+
+      '<p class="fbtext">'+esc(f.text)+'</p><small class="muted">'+(f.from==='athlete'?'':'Family of ')+esc(c?c.name:'an athlete')+' · '+ago(f.at)+(f.seed?' · Sample':'')+' · '+(s==='done'?'Done':s==='seen'?'Seen':'New')+'</small>'+
+      (rep?'<div class="fbreplyshow"><b>You replied:</b> '+esc(rep)+'</div>':'')+
+      '<div class="cmreply" style="margin-top:10px"><input id="fbr_'+f.id+'" maxlength="500" placeholder="Reply to this family…" aria-label="Reply"><button type="button" class="btn btn-acc" data-act="fbreply" data-id="'+f.id+'">Reply</button></div>'+
+      '<div class="chips" style="margin-top:8px">'+(s==='new'?'<button type="button" class="tagbtn" data-act="fbst" data-id="'+f.id+'" data-v="seen">Mark seen</button>':'')+'<button type="button" class="tagbtn" data-act="fbst" data-id="'+f.id+'" data-v="'+(s==='done'?'seen':'done')+'">'+(s==='done'?'Reopen':'Done')+'</button></div></div>';}).join('');
+  return '<div class="card anhero"><div class="eyebrow mono">HR² HQ · Family feedback</div><h2 class="sc" style="font-size:clamp(1.5rem,5vw,2.1rem);margin-top:4px">What families are telling you</h2><p class="muted" style="margin-top:6px">'+all.length+' notes · '+open+' need a reply. Tap a tone to filter.</p>'+bars+'</div>'+
+    '<div class="card fbfilters">'+catSel+stSeg+'<label class="fbchk"><input type="checkbox" id="fbHideSeed"'+(state.fbHideSeed?' checked':'')+'> Hide samples</label></div>'+(items||'<div class="empty">Nothing here with these filters.</div>');}
+function fbSetStatus(id,patch){var f=sget('app/fb-'+id);if(f){sset('app/fb-'+id,Object.assign({},f,patch));return;}var s=sget('app/fbst-'+id)||{};sset('app/fbst-'+id,Object.assign({},s,patch));}
+function renderCommHQ(){var me={uid:'coach',name:HEAD,role:'coach'},all=cmPosts(true),wk=Date.now()-7*86400000,q=all.filter(function(p){return p.st==='held'||p.st==='review';});
+  var cheers=cmDocs('ch-').filter(function(x){return x.on&&x.at>wk;}).length,un=dmUnread('coach'),tab=pgCur('hqcomm','queue');
+  var list=[['queue','Review'+(q.length?' ('+q.length+')':'')],['feed','Feed'],['msg','Messages'+(un?' ('+un+')':'')]];
+  var body=tab==='msg'?dmPanel(me):tab==='feed'?cmFeed(me,{mod:true}):(q.length?q.map(function(p){return cmPostCard(p,me,{mod:true});}).join(''):'<div class="empty">Nothing to review. Athlete photo posts and reported posts land here.</div>')+
+    (function(){var hid=all.filter(function(p){return p.st==='hidden';});return hid.length?'<details class="card fam"><summary><span><b>Hidden posts ('+hid.length+')</b><small>Tap Approve to restore</small></span></summary>'+hid.map(function(p){return cmPostCard(p,me,{mod:true});}).join('')+'</details>':'';})();
+  return '<div class="card anhero"><div class="eyebrow mono">HR² HQ · Community</div><h2 class="sc" style="font-size:clamp(1.5rem,5vw,2.1rem);margin-top:4px">Your team feed</h2><div class="cmstats"><span><b class="num">'+all.filter(function(p){return p.at>wk&&p.st==='live';}).length+'</b>posts this week</span><span><b class="num">'+cheers+'</b>encouragements</span><span><b class="num">'+q.length+'</b>to review</span><span><b class="num">'+cmDocs('fr-').filter(function(f){return f.st==='friends';}).length+'</b>family friendships</span></div></div>'+
+    '<div class="card">'+pgTabs('hqcomm',list,tab)+'</div>'+body;}
 
 function gRead(){var lv=MG.lv,N=16,i=0,ok=0,rts=[],bites=0,win=Math.max(520,1250-lv*70),pNo=Math.min(.4,.18+lv*.022),A=mgA();
   A.innerHTML=mgHud('Rep 1 of '+N,0)+'<div class="mgstage" id="mgSt"><div class="mgcue" id="mgCue"></div></div><div class="mglr"><button type="button" id="mgL">◀ LEFT</button><button type="button" id="mgR">RIGHT ▶</button></div>';
@@ -4818,9 +5076,10 @@ function renderApp0(lock){
   var c=cliById(state.appWho)||CLIENTS[0], d=appDoc(c.id), sec=state.asec||'today', mode=state.amode||'athlete';
   var who='<select id="appWho" data-pick="appWho" aria-label="Demo: choose athlete">'+CLIENTS.map(function(x){return '<option value="'+x.id+'"'+(x.id===c.id?' selected':'')+'>#'+x.num+' '+esc(x.name)+' · '+x.pos+' · '+x.cls+'</option>';}).join('')+'</select>';
   var modeSeg='<div class="seg" role="group" aria-label="Who is using the app"><button type="button" data-act="amode" data-m="athlete" aria-pressed="'+(mode==='athlete')+'">Athlete</button><button type="button" data-act="amode" data-m="parent" aria-pressed="'+(mode==='parent')+'">Parent</button></div>';
-  var body=sec==='workout'?appWorkout(c,d):sec==='train'?appTrain(c,d):sec==='progress'?appProgressT(c,d):sec==='recruit'?appRecruitT(c,d):sec==='fuel'?appFuel(c,d):sec==='mind'?appMindT(c,d):appHome(c,d,mode);
-  var tabs=[['today','Home'],['train','Train'],['mind','Mind'],['progress','Progress'],['recruit','Recruit'],['fuel','Fuel']];
-  var bar='<nav class="abar" aria-label="App">'+tabs.map(function(t){var on=sec===t[0]||(sec==='workout'&&t[0]==='today');return '<button type="button" data-act="asec" data-s="'+t[0]+'" aria-current="'+(on?'page':'false')+'">'+ICO[t[0]]+''+t[1]+'</button>';}).join('')+'</nav>';
+  var body=sec==='workout'?appWorkout(c,d):sec==='train'?appTrain(c,d):sec==='progress'?appProgressT(c,d):sec==='recruit'?appRecruitT(c,d):sec==='fuel'?appFuel(c,d):sec==='mind'?appMindT(c,d):sec==='team'?appTeam(c,d,mode):appHome(c,d,mode);
+  var tabs=[['today','Home'],['train','Train'],['mind','Mind'],['progress','Progress'],['recruit','Recruit'],['team','Team'],['fuel','Fuel']];
+  var zUn=dmUnread(cmCur().uid);
+  var bar='<nav class="abar" aria-label="App">'+tabs.map(function(t){var on=sec===t[0]||(sec==='workout'&&t[0]==='today');return '<button type="button" data-act="asec" data-s="'+t[0]+'" aria-current="'+(on?'page':'false')+'">'+ICO[t[0]]+(t[0]==='team'&&zUn?'<i class="abdot" aria-label="'+zUn+' unread">'+zUn+'</i>':'')+t[1]+'</button>';}).join('')+'</nav>';
   return '<div class="app">'+(lock?'':'<div class="app-top"><span class="eyebrow">Demo: switch athlete</span>'+who+modeSeg+'<button type="button" class="proBtn'+(isPro(d)?' on':'')+'" data-act="setpro" data-id="'+c.id+'" aria-pressed="'+isPro(d)+'">'+(isPro(d)?'Pro ✓':'Free · '+FREE_MAX+'/day')+'</button></div>')+
     (mode==='parent'?'<p class="flagban" style="margin-bottom:12px"><b>Parent view.</b> Anything you enter is marked "entered by parent" so coaches know who added it.</p>':'')+body+bar+'</div>';
 }
@@ -5241,13 +5500,15 @@ function renderFamily(){
   var head='<div class="card hqhero"><div class="card-h" style="margin-bottom:0"><div><div class="eyebrow">HR² Family</div><h1 style="font-size:clamp(1.4rem,5vw,2rem);margin-top:6px">Welcome, '+esc(first(acc.name))+'</h1></div><span class="chips"><span class="chip gold">'+kids.length+' of '+acc.plan+' athletes</span><button type="button" class="btn" data-act="famout">Sign out</button></span></div></div>';
   var switcher='<div class="kidrow">'+kids.map(function(c){var d=appDoc(c.id),nu=famNudges(c,d),hi=nu.some(function(x){return x.lvl==='high';}),ph=primaryPhoto(d);return '<button type="button" class="kidcard'+(sel&&sel.id===c.id?' on':'')+'" data-act="famkid" data-id="'+c.id+'">'+(ph?'<img src="'+ph.src+'" alt="">':cliTile(c))+'<span><b>'+esc(c.name)+'</b><small>'+c.pos+' · Class of '+c.cls+'</small><small>'+streakOf(d)+'-day streak · '+wkNum(d,planFor(c))+' workouts</small></span>'+(hi?'<span class="alertdot" aria-label="Needs attention"></span>':'')+'</button>';}).join('')+(kids.length<acc.plan?'<button type="button" class="kidcard add" data-act="famtab" data-t="account">+ Add athlete</button>':'')+'</div>';
   if(!sel)return '<div class="stack">'+head+switcher+'<div class="empty">Add your first athlete with the code from '+HEAD+'.</div>'+famAccountTab(acc)+'</div>';
-  var tabs='<div class="subtabs" role="tablist">'+[['home','Today'],['progress','Progress'],['calendar','Calendar'],['games','Game log'],['college','What colleges see'],['account','Account']].map(function(t){return '<button type="button" role="tab" data-act="famtab" data-t="'+t[0]+'" aria-selected="'+(tab===t[0])+'">'+t[1]+'</button>';}).join('')+'</div>';
+  var tabs='<div class="subtabs" role="tablist">'+[['home','Today'],['progress','Progress'],['calendar','Calendar'],['games','Game log'],['college','What colleges see'],['team','Community'],['feedback','Feedback'],['account','Account']].map(function(t){return '<button type="button" role="tab" data-act="famtab" data-t="'+t[0]+'" aria-selected="'+(tab===t[0])+'">'+t[1]+'</button>';}).join('')+'</div>';
   var d=appDoc(sel.id), body;
   if(tab==='progress')body=appProgressT(sel,d);
   else if(tab==='calendar')body=appCalendar(sel,d);
   else if(tab==='games')body=gameLogCard(sel,d,true);
   else if(tab==='college')body='<div class="card"><p class="muted">This is exactly what college coaches see when '+esc(first(sel.name))+' shares a profile. Sharing settings are in the athlete app under Recruit.</p></div><div class="card">'+recCard(sel)+'</div>';
   else if(tab==='account')body=famAccountTab(acc);
+  else if(tab==='team')body=appTeam(sel,d,'parent');
+  else if(tab==='feedback')body=fbParent(sel);
   else body=appHome(sel,d,'parent');
   return '<div class="stack">'+head+switcher+tabs+body+'</div>';
 }
@@ -5675,6 +5936,26 @@ document.addEventListener('click',function(e){
     if(act==='pbsave'){sset('plans/'+cur.id,cur);state.pbDraft=null;state.planSel=cur.id;clean('pb_');save();render();toast('Saved "'+cur.name+'"');return;}
     state.pbDraft=cur;state.planSel=cur.id;clean('pb_');render();}
   else if(act==='mind'){openMind(el.getAttribute('data-g'));}
+  else if(act==='cmnew'){cmComposer(el.getAttribute('data-k')||'win');}
+  else if(act==='cmk'){CMD.kind=el.getAttribute('data-k');cmComposerDraw();}
+  else if(act==='cmnophoto'){CMD.photo=null;cmComposerDraw();}
+  else if(act==='cmpost'){cmPublish();}
+  else if(act==='cmtofb'){closeSheet();if(role()==='family'){state.famTab='feedback';}else{state.asec='team';state.pt=Object.assign({},state.pt||{},{team:'fb'});}save();render();window.scrollTo(0,0);}
+  else if(act==='cmsort'){state.cmSort=el.getAttribute('data-v');save();render();}
+  else if(act==='cmcheer'){var zMe=cmCur(),zPid=el.getAttribute('data-id'),zK='app/ch-'+zPid+'--'+zMe.uid.replace(':','-'),zC=sget(zK),zOn=!(zC&&zC.on);sset(zK,{post:zPid,uid:zMe.uid,on:zOn,at:Date.now()});render();if(zOn)toast('Encouragement sent 💪');}
+  else if(act==='cmopen'){var zO=el.getAttribute('data-id');state.cmOpen=state.cmOpen===zO?null:zO;render();var zI=$('#cmc_'+zO);if(zI)zI.focus();}
+  else if(act==='cmcsend'){var zS=el.getAttribute('data-id'),zIn=$('#cmc_'+zS),zT=zIn?zIn.value.trim():'';if(!zT)return;var zBad=cmSafe(zT);if(zBad){toast(zBad);return;}var zMe2=cmCur(),zId=mid('c');sset('app/cm-'+zId,{id:zId,post:zS,uid:zMe2.uid,name:zMe2.name,role:zMe2.role,text:zT.slice(0,300),at:Date.now()});render();toast('Comment posted.');}
+  else if(act==='cmrep'){var zR=el.getAttribute('data-id'),zMe3=cmCur(),zRk='app/rp-'+zR+'--'+zMe3.uid.replace(':','-');if(sget(zRk)){toast('You already reported this.');return;}sset(zRk,{target:zR,by:zMe3.uid,at:Date.now()});render();toast('Thanks. '+HEAD+' will review it.');}
+  else if(act==='cmfr'){var zMe4=cmCur(),zU=el.getAttribute('data-u');if(zMe4.role!=='parent'||zU[0]!=='p')return;var zFk=frKey(zMe4.uid,zU),zF=sget(zFk);if(zF&&zF.from!==zMe4.uid&&zF.st==='pending'){sset(zFk,Object.assign({},zF,{st:'friends',at2:Date.now()}));toast('You are now family friends.');}else if(!zF){sset(zFk,{a:zMe4.uid,b:zU,from:zMe4.uid,st:'pending',at:Date.now()});toast('Friend request sent.');}render();}
+  else if(act==='cmdm'){var zMe5=cmCur(),zDu=el.getAttribute('data-u');if(!dmCanTalk(zMe5.uid,zDu)){toast('Athletes can message '+HEAD+' only.');return;}state.dmWith=zDu;var zKey=role()==='head'?'hqcomm':'team';state.pt=Object.assign({},state.pt||{});state.pt[zKey]='msg';if(role()==='family')state.famTab='team';else if(role()!=='head')state.asec='team';save();render();window.scrollTo(0,0);}
+  else if(act==='dmback'){state.dmWith=null;save();render();}
+  else if(act==='dmsend'){dmSend();}
+  else if(act==='cmmod'){var zMid=el.getAttribute('data-id'),zMv=el.getAttribute('data-v'),zMm=Object.assign({},cmMod(zMid));if(zMv==='pin')zMm.pin=!zMm.pin;else zMm.st=zMv;sset('app/pm-'+zMid,zMm);render();toast(zMv==='live'?'Approved':zMv==='hidden'?'Hidden from the feed':zMm.pin?'Pinned to the top':'Unpinned');}
+  else if(act==='fbset'){var zFk2=el.getAttribute('data-k');state.fbd=Object.assign({},state.fbd||{});var zFt=$('#fb_text');if(zFt)state.fbd.text=zFt.value;state.fbd[zFk2]=el.getAttribute('data-v');save();render();}
+  else if(act==='fbsend'){fbSend();}
+  else if(act==='fbfil'){state.fbf=Object.assign({},state.fbf||{});state.fbf[el.getAttribute('data-k')]=el.getAttribute('data-v');save();render();}
+  else if(act==='fbst'){fbSetStatus(el.getAttribute('data-id'),{st:el.getAttribute('data-v')});render();}
+  else if(act==='fbreply'){var zFr=el.getAttribute('data-id'),zFi=$('#fbr_'+zFr),zFrt=zFi?zFi.value.trim():'';if(!zFrt)return;fbSetStatus(zFr,{reply:zFrt.slice(0,500),st:'done'});render();toast('Reply sent. The family sees it in their Feedback tab.');}
   else if(act==='hp'){state.hp=el.getAttribute('data-v');save();render();}
   else if(act==='hmins'){state.hmIns=el.getAttribute('data-v');save();render();}
   else if(act==='hmst'){state.hmSt=el.getAttribute('data-v');save();render();}
@@ -5865,7 +6146,10 @@ document.addEventListener('submit',function(e){
   addAthlete({first:g('nf_first'),last:g('nf_last'),div:g('nf_div'),band:g('nf_band'),num:g('nf_num'),pos:g('nf_pos'),pod:g('nf_pod'),site:g('nf_site'),guardian:g('nf_g'),contact:g('nf_c')});
   clean('nf_');save();render();toast('Added #'+g('nf_num')+' '+g('nf_first')+' to the roster');
 });
-document.addEventListener('change',function(e){if(e.target&&e.target.matches&&e.target.matches('[data-lg]')){lgSet(e.target.getAttribute('data-lg'),e.target.value);return;}if(e.target&&e.target.matches&&e.target.matches('[data-pggoal]')){var cg=cliById(state.appWho)||CLIENTS[0],pf2=Object.assign({},appDoc(cg.id).profile||{});pf2.goal=e.target.value;appSet(cg.id,{profile:pf2});render();toast('Goal set: '+goalOf(appDoc(cg.id)).l);return;}if(e.target&&e.target.matches&&e.target.matches('[data-an]')){anSet(e.target.getAttribute('data-an'),e.target.value);return;}
+document.addEventListener('change',function(e){
+  var zt=e.target;if(zt&&zt.id==='cmPhoto'&&zt.files&&zt.files[0]){var zf=zt.files[0];if(!/^image\//.test(zf.type)){toast('Choose an image file.');return;}resizeImage(zf,720,function(src){if(!src){toast('Could not read that image.');return;}if(src.length>420000){toast('That photo is too large. Try a smaller one.');return;}CMD.photo=src;cmComposerDraw();});return;}
+  if(zt&&zt.id==='fbCat'){state.fbf=Object.assign({},state.fbf||{},{cat:zt.value});save();render();return;}
+  if(zt&&zt.id==='fbHideSeed'){state.fbHideSeed=zt.checked;save();render();return;}if(e.target&&e.target.matches&&e.target.matches('[data-lg]')){lgSet(e.target.getAttribute('data-lg'),e.target.value);return;}if(e.target&&e.target.matches&&e.target.matches('[data-pggoal]')){var cg=cliById(state.appWho)||CLIENTS[0],pf2=Object.assign({},appDoc(cg.id).profile||{});pf2.goal=e.target.value;appSet(cg.id,{profile:pf2});render();toast('Goal set: '+goalOf(appDoc(cg.id)).l);return;}if(e.target&&e.target.matches&&e.target.matches('[data-an]')){anSet(e.target.getAttribute('data-an'),e.target.value);return;}
   var t=e.target, p=t.getAttribute&&t.getAttribute('data-pick');
   if(p==='pPick'){state.parentChild=t.value;save();render();}
   if(p==='aPick'){state.athleteChild=t.value;save();render();}
@@ -5902,6 +6186,6 @@ window.addEventListener('hashchange',function(){seenMsg=null;onLiveChange();rend
 render();
 initLive();
 // Read-only hooks for automated checks of the motion lab and directories.
-window.__hr2=Object.freeze({demo:demo,b3Frame3:b3Frame3,B3:B3,autoSession:autoSession,avatar:avatar,PARTNER_EX:PARTNER_EX,PD:PD,mailFor:mailFor,TPL:TPL,GETAHEAD:GETAHEAD,EXS:EXS,PAT:PAT,poseAt:poseAt,placed:placed,figureSVG:figureSVG,appDoc:appDoc,SCHOOLS:SCHOOLS,coachEmail:coachEmail,cliById:cliById,MGAMES:MGAMES,MGX:MGX,CLIENTS:CLIENTS,recCard:recCard,recText:recText,appSet:appSet,dataLog:dataLog,mindProf:mindProf,actsToday:actsToday,dayChal:dayChal,CBODY:CBODY,FREE_MAX:FREE_MAX,tourStart:tourStart});
+window.__hr2=Object.freeze({demo:demo,b3Frame3:b3Frame3,B3:B3,autoSession:autoSession,avatar:avatar,PARTNER_EX:PARTNER_EX,PD:PD,mailFor:mailFor,TPL:TPL,GETAHEAD:GETAHEAD,EXS:EXS,PAT:PAT,poseAt:poseAt,placed:placed,figureSVG:figureSVG,appDoc:appDoc,SCHOOLS:SCHOOLS,coachEmail:coachEmail,cliById:cliById,MGAMES:MGAMES,MGX:MGX,CLIENTS:CLIENTS,recCard:recCard,recText:recText,appSet:appSet,dataLog:dataLog,mindProf:mindProf,actsToday:actsToday,dayChal:dayChal,CBODY:CBODY,FREE_MAX:FREE_MAX,tourStart:tourStart,cmPosts:cmPosts,cmScore:cmScore,autoTone:autoTone,fbAll:fbAll,dmAll:dmAll,cmCur:cmCur});
 })();
 </script>

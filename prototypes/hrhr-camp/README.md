@@ -273,3 +273,18 @@ The top menu is now **Portals · Camp · Performance App · HQ**. Old links (`#c
 - **HQ hero**: active today, average Climb, open requests, activities today, Pro accounts and the next event.
 - Prototype limits: Pro is a flag only, with no payment. The limit is enforced on the device, so the launch version must enforce it on the server. Guides remember "seen" per device.
 - Tests: `scratchpad/home2.cjs` (new). The older suites were updated for sub-tabs and the feedback sheet. Sub-tab state now lives in `state.pt`, so picking a chart category no longer resets the tab.
+
+## Round 22: Forest-green titles, Team community, family friends, messages, parent feedback
+
+- **Forest green for important titles**: card section titles get forest green with a small green bar, and eyebrows (small labels above titles) and step circles are green too. Text uses `#4CB86A` in dark mode (7.5:1 on cards) and `#1E6B35` in light mode (6.5:1). The recruiter card keeps its own colors.
+- **Team tab** (7th tab in the app bar; Community tab in the family portal):
+  - **Feed**: posts are Win, Growth, Evolution, Setback, Testimonial, Photo or Concern. People can Encourage 💪, comment, or report ⚑. "Top" ranks positive and impactful posts first. The score adds post type, positive and growth words, encouragements and positive comments, and a coach bonus. It subtracts negative words, reports and age. Concerns sink. Setbacks rise when people rally around them. The coach can pin posts to the top. Comments are sorted positive-first.
+  - **Messages**: parents can message any parent or the coach without being friends. Athletes can message the coach only. There is an unread badge on the Team tab.
+  - **Families** (parents): add a family friend, accept requests, or message.
+  - **Feedback** (parents): 3 taps (topic, how it feels, what you need) plus a message. The tone is Praise, Good comment, Moment of growth, Frustration / concern or Bad comment, either picked by the parent or auto-detected from keywords. The parent sees status and the coach's reply under "Your notes".
+- **HQ → Feedback**: tone bars that work as filters, a topic filter, and Open / Done / All. Urgent, "call me" and "need an answer" notes sort first. The coach can reply inline, mark seen or mark done. 5 sample notes are labeled Sample and can be hidden.
+- **HQ → Community**: a review queue for athlete photo posts and reported posts, the full feed with Pin / Hide / Approve, and the coach's messages.
+- **Safety**: profanity and contact info (phone, email, street address) are blocked in public posts. Athlete photo posts wait for coach approval. Two reports hide a post until the coach reviews it. Community guidelines are shown in the feed. Only parents appear in Families.
+- Storage: `app/post-`, `cm-`, `ch-`, `pm-`, `rp-`, `fr-`, `dm-`, `fb-` and `fbst-` docs in the existing shared `app` collection. No capability change was needed.
+- Prototype limits (GAP): anyone with the page link can read the shared store, so messages are not truly private. Moderation docs are not owner-locked. Tone detection is a keyword list, not AI. The launch version needs real accounts, server-side access rules and a moderation backend.
+- Test: `scratchpad/team.cjs` covers the feed order, encourage, comments, contact block, held photo, messages, friends, unread badge, feedback with auto tone, HQ filters, reply, approve and pin, the guide, and forest green in both themes.
