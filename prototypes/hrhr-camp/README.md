@@ -169,3 +169,21 @@ A new **Mind** tab in the athlete app. It has 8 football-specific brain games an
 - 40 new 3D movement patterns and gym props: barbell with plates, back/front rack, flat and incline bench, seat, back pad, leg-press sled, dip bars, lat-pulldown bar, ab wheel, hyperextension bench, hip-thrust bench and rear-foot bench.
 - Motion Lab has search, a **Body** filter (Chest, Back, Shoulders, Arms, Legs, Glutes, Core), and a live count.
 - About sources: exercise *names* are standard, common movements. Every description, cue, "what you'll feel" and "why it matters" line was written fresh by HR². Nothing was copied from JEFIT or any other app's database, because that text is copyrighted.
+
+## Round 15: Friendly, expressive face
+
+- The head is one smooth sculpted shape (cranium, cheekbones, tapered jaw, soft chin). Nothing pokes out: the old 3D eyes, nose and lips are gone.
+- The face is **drawn** onto the head on a live canvas texture:
+  - Almond eyes with white sclera, gold irises, pupils, catchlights, lids, creases and lashes.
+  - Thick brows, a shaded nose with nostrils, and lips with corners, a lower lip and teeth.
+- **Expressions follow the workout:**
+  - calm (slight smile) at rest
+  - focus during reps
+  - effort (furrowed brows, gritted teeth) at peak effort
+  - happy (big smile) when flexing
+  - breathe (soft, half-closed eyes) on stretches
+- The face blinks every few seconds and the eyes drift naturally.
+- Other changes:
+  - New **Face** camera button for a close-up.
+  - The head is slightly larger and the neck thicker, so the proportions read as athletic.
+  - Soft muscle definition is painted on the torso (chest, abs, obliques, spine, shoulder blades) as shading only.

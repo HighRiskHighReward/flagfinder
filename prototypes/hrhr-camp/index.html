@@ -1912,7 +1912,7 @@ function renderDemo(){
   var eqn=function(k){return (EQUIP.filter(function(x){return x[0]===k;})[0]||[k,k])[1];};
   var html='<div class="sheet-h"><div style="min-width:0"><div class="eyebrow">'+ex.cat+' · HR² Motion Lab</div><h2 id="sheetTitle" style="font-size:1.15rem">'+esc(ex.name)+'</h2></div><button type="button" class="btn" id="sheetClose" data-act="close" aria-label="Close">✕</button></div>'+
    '<div class="sheet-sec"><div class="stage stage3"><div id="b3wrap" class="b3wrap" hidden></div><svg id="demoSvg" viewBox="-120 -232 240 242" role="img" aria-label="Animated demonstration of '+esc(ex.name)+'"><g id="demoFig"></g></svg>'+
-   (state.fig2d||B3.st==='fail'?'':'<div class="b3hud" role="group" aria-label="Camera">'+[['q','3/4'],['side','Side'],['front','Front'],['back','Back'],['top','Top'],['auto','Spin']].map(function(v){return '<button type="button" data-act="b3view" data-v="'+v[0]+'"'+(v[0]==='auto'?' aria-pressed="'+B3.auto+'"':'')+'>'+v[1]+'</button>';}).join('')+'</div>')+
+   (state.fig2d||B3.st==='fail'?'':'<div class="b3hud" role="group" aria-label="Camera">'+[['q','3/4'],['side','Side'],['front','Front'],['back','Back'],['top','Top'],['face','Face'],['auto','Spin']].map(function(v){return '<button type="button" data-act="b3view" data-v="'+v[0]+'"'+(v[0]==='auto'?' aria-pressed="'+B3.auto+'"':'')+'>'+v[1]+'</button>';}).join('')+'</div>')+
    '<p class="cueline" id="demoCue" aria-live="polite"></p><p class="b3tip" id="b3tip">'+(state.fig2d?'Classic view.':B3.st==='fail'?'3D needs WebGL on this device. Showing the classic figure.':'Loading your 3D partner…')+'</p><p class="note" id="b3note" style="text-align:center;padding:0 10px 10px"><span class="goldtxt">●</span> Working <span class="tealtxt" style="margin-left:10px">●</span> Stretching</p></div>'+
    '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-acc" data-act="demoplay">'+(demo.play?'Pause':'Play')+'</button><div class="seg" role="group" aria-label="Speed"><button type="button" data-act="demospeed" data-v=".5" aria-pressed="'+(demo.speed===.5)+'">Slow</button><button type="button" data-act="demospeed" data-v="1" aria-pressed="'+(demo.speed===1)+'">Normal</button></div><div class="seg" role="group" aria-label="Figure"><button type="button" data-act="figsex" data-v="m" aria-pressed="'+((state.figSex||'m')==='m')+'">Male</button><button type="button" data-act="figsex" data-v="f" aria-pressed="'+(state.figSex==='f')+'">Female</button></div><div class="seg" role="group" aria-label="View"><button type="button" data-act="avset" data-k="view" data-v="skin" aria-pressed="'+(avatar().view==='skin'&&!state.fig2d)+'">Athlete</button><button type="button" data-act="avset" data-k="view" data-v="muscle" aria-pressed="'+(avatar().view==='muscle'&&!state.fig2d)+'">Muscles</button><button type="button" data-act="fig2d" aria-pressed="'+(!!state.fig2d)+'">Classic</button></div></div>'+avatarPanel()+'</div>'+
    '<div class="sheet-sec"><h3>You should feel it here</h3><div class="chips">'+ex.mu.map(function(m){return '<button type="button" class="tagbtn sug" data-act="demohl" data-m="'+m+'" aria-pressed="'+(!!demo.hl&&demo.hl[0]===m)+'">'+esc(MUSC[m]||m)+'</button>';}).join('')+'<button type="button" class="tagbtn" data-act="demohl" data-m="">Show all</button></div><p>'+esc(ex.feel)+'</p></div>'+
@@ -1945,6 +1945,126 @@ function b3Load(cb){
   var s=document.createElement('script'),to=setTimeout(function(){done(false);},15000);s.src=THREE_URL;s.async=true;
   s.onload=function(){clearTimeout(to);go();};s.onerror=function(){clearTimeout(to);done(false);};document.head.appendChild(s);
 }
+/* ---- HR² Hero face: one smooth sculpted head + a hand-drawn, expressive face (no 3D eyes, nose or lips) ---- */
+var FACE_EXPR={
+  calm:{brow:0,lift:0,eye:.92,look:0,smile:.35,open:0,teeth:0},
+  focus:{brow:.3,lift:0,eye:.78,look:0,smile:.05,open:0,teeth:0},
+  effort:{brow:.62,lift:0,eye:.55,look:0,smile:-.05,open:.32,teeth:1},
+  happy:{brow:-.18,lift:.12,eye:.8,look:0,smile:1,open:.5,teeth:1},
+  breathe:{brow:-.08,lift:0,eye:.38,look:0,smile:.22,open:.14,teeth:0}
+};
+function b3HeadPt(x,y,z,k){ // unit-sphere point -> sculpted head (cranium, cheekbones, tapered jaw, soft chin)
+  var lo=Math.max(0,-y),t=lo*lo,front=Math.max(0,x);
+  var sx=.098*(x<0?1.05:1)*(1-.1*t),sy=(y<0?.118:.1),sz=.09*(1-.2*t)*(1+.04*Math.exp(-Math.pow((y+.05)/.25,2)));
+  var px=x*sx+.011*t*front*front,py=y*sy,pz=z*sz;
+  return [-.008+px*k,.012+py*k,pz*k];
+}
+function b3HeadGeo(k,phiS,phiL,thS,thL,ws,hs){
+  var T=B3.T,g=new T.SphereGeometry(1,ws||56,hs||40,phiS,phiL,thS,thL),p=g.attributes.position;
+  for(var i=0;i<p.count;i++){var q=b3HeadPt(p.getX(i),p.getY(i),p.getZ(i),k);p.setXYZ(i,q[0],q[1],q[2]);}
+  g.computeVertexNormals();return g;
+}
+var FACE_PHI=2.3,FACE_TH0=.62,FACE_TH=1.95;
+function b3HeroFaceInit(){
+  var T=B3.T,H=B3.hero;
+  H.head=b3Mesh(b3HeadGeo(1),B3.tm.skin,B3.head);H.head.castShadow=true;
+  var cv=document.createElement('canvas');cv.width=cv.height=512;H.faceCv=cv;H.faceTex=new T.CanvasTexture(cv);H.faceTex.encoding=T.sRGBEncoding;H.faceTex.anisotropy=4;
+  H.faceMat=new T.MeshStandardMaterial({map:H.faceTex,transparent:true,roughness:.5,metalness:0,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3,depthWrite:false});
+  H.face=b3Mesh(b3HeadGeo(1.0015,Math.PI-FACE_PHI/2,FACE_PHI,FACE_TH0,FACE_TH,48,44),H.faceMat,B3.head);H.face.castShadow=false;H.face.renderOrder=2;
+  H.faceKey='';H.blinkAt=Date.now()+2500;H.expr=Object.assign({},FACE_EXPR.calm);
+  // soft muscle-definition map for the torso (shading only, nothing pops out)
+  var dc=document.createElement('canvas');dc.width=dc.height=512;b3DrawDefinition(dc.getContext('2d'));H.defTex=new T.CanvasTexture(dc);H.defTex.encoding=T.sRGBEncoding;
+  H.torsoMat=B3.glowFn(new T.MeshStandardMaterial({color:B3.tm.skin.color.clone(),map:H.defTex,roughness:.42,metalness:0}),1);
+  H.torso.material=H.torsoMat;
+}
+// canvas coords for a head-surface point
+function faceXY(x,y,z){var r=Math.hypot(x,z),phi=Math.atan2(z,-x),th=Math.acos(Math.max(-1,Math.min(1,y)));var u=(phi-(Math.PI-FACE_PHI/2))/FACE_PHI,v=(th-FACE_TH0)/FACE_TH;return [u*512,v*512];}
+function b3DrawFace(cv,E,fem){
+  var g=cv.getContext('2d'),W=512;g.clearRect(0,0,W,W);
+  var cx=256,ey=238,ex=84,ink='#123019',ink2='rgba(18,48,25,.55)';
+  g.lineCap='round';g.lineJoin='round';
+  // soft cheek and under-eye shading for depth
+  [-1,1].forEach(function(s){var gr=g.createRadialGradient(cx+s*92,330,4,cx+s*92,330,70);gr.addColorStop(0,'rgba(10,40,18,.13)');gr.addColorStop(1,'rgba(10,40,18,0)');g.fillStyle=gr;g.fillRect(0,0,W,W);});
+  // eyes
+  [-1,1].forEach(function(s){
+    var x0=cx+s*ex,w=42,h=Math.max(1.5,21*E.eye),tilt=s*-3;
+    g.save();g.translate(x0,ey);
+    // eye socket shadow
+    var sg=g.createRadialGradient(0,-4,6,0,-4,52);sg.addColorStop(0,'rgba(8,30,14,.18)');sg.addColorStop(1,'rgba(8,30,14,0)');g.fillStyle=sg;g.beginPath();g.ellipse(0,-4,52,34,0,0,7);g.fill();
+    g.beginPath();g.moveTo(-w,tilt);g.bezierCurveTo(-w*.5,-h*1.25,w*.5,-h*1.25,w,-tilt);g.bezierCurveTo(w*.5,h*.9,-w*.5,h*.9,-w,tilt);g.closePath();
+    if(E.eye>.12){g.save();g.clip();g.fillStyle='#F6F7F1';g.fillRect(-w,-30,w*2,60);
+      var ix=E.look*12,ir=18.5,ig=g.createRadialGradient(ix,-1,2,ix,0,ir);ig.addColorStop(0,'#F2D45A');ig.addColorStop(.55,'#C99A1E');ig.addColorStop(1,'#5A3E08');g.fillStyle=ig;g.beginPath();g.arc(ix,0,ir,0,7);g.fill();
+      g.fillStyle='#0b0b0b';g.beginPath();g.arc(ix,0,8.5,0,7);g.fill();
+      g.fillStyle='rgba(255,255,255,.95)';g.beginPath();g.arc(ix-5,-5,3.6,0,7);g.fill();g.beginPath();g.arc(ix+4,4,1.6,0,7);g.fill();
+      g.fillStyle='rgba(20,50,25,.28)';g.fillRect(-w,-30,w*2,30-h*.55);g.restore();}
+    // upper lid + lashes
+    g.strokeStyle=ink;g.lineWidth=5.5;g.beginPath();g.moveTo(-w-2,tilt+1);g.bezierCurveTo(-w*.5,-h*1.3,w*.5,-h*1.3,w+2,-tilt);g.stroke();
+    g.lineWidth=3.5;g.beginPath();g.moveTo(s*(w+1),-tilt*s*s-1);g.lineTo(s*(w+9),-tilt-7);g.stroke();
+    if(fem){g.beginPath();g.moveTo(s*(w-6),-h*.95);g.lineTo(s*(w+2),-h*1.2-6);g.stroke();}
+    // crease + lower lid
+    g.strokeStyle=ink2;g.lineWidth=2.2;g.beginPath();g.moveTo(-w*.7,-h*1.3-7);g.quadraticCurveTo(0,-h*1.7-11,w*.75,-h*1.2-7);g.stroke();
+    g.lineWidth=2;g.beginPath();g.moveTo(-w*.65,h*.75);g.quadraticCurveTo(0,h*1.05+1,w*.7,h*.6);g.stroke();
+    g.restore();
+  });
+  // brows (inner end drops with focus/effort, lifts with joy)
+  [-1,1].forEach(function(s){var by=ey-50-E.lift*40,inn=cx+s*36,out=cx+s*126,di=E.brow*22,lw=fem?8:12;
+    g.strokeStyle=ink;g.lineWidth=lw;g.beginPath();g.moveTo(inn,by+di);g.quadraticCurveTo(cx+s*80,by-12+di*.4,out,by+6-di*.2);g.stroke();
+    g.lineWidth=lw*.55;g.beginPath();g.moveTo(out-s*8,by+4);g.lineTo(out+s*4,by+10);g.stroke();
+    if(E.brow>.45){g.strokeStyle=ink2;g.lineWidth=2.2;g.beginPath();g.moveTo(cx+s*12,by+4);g.lineTo(cx+s*18,by+22);g.stroke();}});
+  // nose: bridge shading, tip and nostrils (drawn, not modeled)
+  var ng=g.createLinearGradient(cx-24,0,cx+24,0);ng.addColorStop(0,'rgba(10,40,18,0)');ng.addColorStop(.3,'rgba(10,40,18,.12)');ng.addColorStop(.7,'rgba(10,40,18,0)');g.fillStyle=ng;g.fillRect(cx-24,250,48,80);
+  g.strokeStyle=ink2;g.lineWidth=2.6;g.beginPath();g.moveTo(cx-22,326);g.quadraticCurveTo(cx-12,340,cx,336);g.quadraticCurveTo(cx+12,340,cx+22,326);g.stroke();
+  g.fillStyle='rgba(12,36,18,.5)';[-1,1].forEach(function(s){g.beginPath();g.ellipse(cx+s*11,331,4.5,2.6,s*.3,0,7);g.fill();});
+  g.fillStyle='rgba(255,255,255,.14)';g.beginPath();g.ellipse(cx,312,5,9,0,0,7);g.fill();
+  // mouth
+  var my=398,mw=58+E.smile*12,sm=E.smile*16,op=E.open*30;
+  g.strokeStyle='rgba(18,48,25,.35)';g.lineWidth=2;g.beginPath();g.moveTo(cx-6,354);g.lineTo(cx-4,370);g.moveTo(cx+6,354);g.lineTo(cx+4,370);g.stroke(); // philtrum
+  if(op>2){
+    g.beginPath();g.moveTo(cx-mw,my-sm);g.quadraticCurveTo(cx,my-op*.35+sm*.2,cx+mw,my-sm);g.quadraticCurveTo(cx,my+op+sm*.9,cx-mw,my-sm);g.closePath();
+    g.fillStyle='#2a0f0f';g.fill();g.save();g.clip();
+    if(E.teeth){g.fillStyle='#F4F3EC';g.fillRect(cx-mw,my-op*.4-4,mw*2,E.smile>.5?op*.55+6:op*.95+6);if(E.smile<=.5){g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=1.5;g.beginPath();g.moveTo(cx-mw,my+op*.18);g.lineTo(cx+mw,my+op*.18);g.stroke();}}
+    g.fillStyle='#8a3b3b';g.beginPath();g.ellipse(cx,my+op*.8,mw*.5,op*.28,0,0,7);g.fill();g.restore();
+    g.strokeStyle=ink;g.lineWidth=4;g.beginPath();g.moveTo(cx-mw,my-sm);g.quadraticCurveTo(cx,my-op*.35+sm*.2,cx+mw,my-sm);g.quadraticCurveTo(cx,my+op+sm*.9,cx-mw,my-sm);g.stroke();
+  }else{
+    g.strokeStyle=ink;g.lineWidth=4.5;g.beginPath();g.moveTo(cx-mw,my-sm);g.quadraticCurveTo(cx,my+sm*1.1,cx+mw,my-sm);g.stroke();
+  }
+  [-1,1].forEach(function(s){g.strokeStyle=ink2;g.lineWidth=2.4;g.beginPath();g.moveTo(cx+s*(mw+1),my-sm-4);g.quadraticCurveTo(cx+s*(mw+7),my-sm,cx+s*(mw+3),my-sm+5);g.stroke();});
+  // lower lip + chin
+  g.strokeStyle='rgba(18,48,25,.4)';g.lineWidth=2.6;g.beginPath();g.moveTo(cx-22,my+op+16);g.quadraticCurveTo(cx,my+op+23,cx+22,my+op+16);g.stroke();
+  g.fillStyle='rgba(255,255,255,.08)';g.beginPath();g.ellipse(cx,my+op+10,20,5,0,0,7);g.fill();
+  g.strokeStyle='rgba(18,48,25,.22)';g.lineWidth=2;g.beginPath();g.moveTo(cx-16,462);g.quadraticCurveTo(cx,470,cx+16,462);g.stroke();
+}
+function b3DrawDefinition(g){
+  var W=512;g.fillStyle='#ffffff';g.fillRect(0,0,W,W);g.lineCap='round';
+  var Y=function(y){return (1-y/.54)*W;},soft=function(a,w,f){g.save();g.strokeStyle='rgba(30,60,35,'+a+')';g.lineWidth=w;try{g.filter='blur('+Math.round(w*.45)+'px)';}catch(e){}g.beginPath();f();g.stroke();g.restore();};
+  var c=256;
+  // chest: pec lower borders + sternum
+  [-1,1].forEach(function(s){soft(.38,9,function(){g.moveTo(c+s*6,Y(.305));g.bezierCurveTo(c+s*40,Y(.285),c+s*78,Y(.29),c+s*104,Y(.36));});});
+  soft(.25,6,function(){g.moveTo(c,Y(.45));g.lineTo(c,Y(.31));});
+  // abs: linea alba + 3 rows + obliques/V-lines
+  soft(.3,6,function(){g.moveTo(c,Y(.285));g.lineTo(c,Y(.075));});
+  [.245,.19,.135].forEach(function(y,i){[-1,1].forEach(function(s){soft(.22,5,function(){g.moveTo(c+s*6,Y(y));g.quadraticCurveTo(c+s*24,Y(y+.008),c+s*(40-i*2),Y(y-.004));});});});
+  [-1,1].forEach(function(s){soft(.26,7,function(){g.moveTo(c+s*62,Y(.25));g.quadraticCurveTo(c+s*58,Y(.15),c+s*30,Y(.04));});soft(.18,6,function(){g.moveTo(c+s*70,Y(.2));g.lineTo(c+s*80,Y(.12));});});
+  // serratus hints
+  [-1,1].forEach(function(s){[0,1,2].forEach(function(k){soft(.14,4,function(){g.moveTo(c+s*(86+k*3),Y(.33-k*.03));g.lineTo(c+s*(100+k*2),Y(.335-k*.03));});});});
+  // back: spine at the seam (x=0 / 512), shoulder blades, lat sweep
+  [0,W].forEach(function(x0){var s=x0?-1:1;soft(.28,7,function(){g.moveTo(x0+s*1,Y(.5));g.lineTo(x0+s*1,Y(.06));});
+    soft(.22,8,function(){g.moveTo(x0+s*30,Y(.46));g.quadraticCurveTo(x0+s*62,Y(.44),x0+s*58,Y(.34));});
+    soft(.18,8,function(){g.moveTo(x0+s*70,Y(.36));g.quadraticCurveTo(x0+s*64,Y(.24),x0+s*30,Y(.14));});});
+}
+// called every frame in Hero mode
+function b3HeroFaceFrame(av,ex,e,stretch,hl){
+  var H=B3.hero;if(!H||!H.face)return;var now=Date.now();
+  var want=stretch?'breathe':ex&&ex.id==='partner'?(e>.55?'happy':'calm'):e>.72?'effort':ex&&ex.cat!=='Partner'?'focus':'calm';
+  if(B3.sel)want='calm';
+  var tgt=FACE_EXPR[want],E=H.expr,ch=false;Object.keys(tgt).forEach(function(k){var d=tgt[k]-E[k];if(Math.abs(d)>.004){E[k]+=d*.18;ch=true;}else E[k]=tgt[k];});
+  E.look=.35*Math.sin(now/2300)*(want==='calm'?1:.3);
+  var bl=1;if(now>H.blinkAt){var p=(now-H.blinkAt)/140;if(p>=1){H.blinkAt=now+2200+Math.random()*2600;}else bl=Math.abs(1-2*p);}
+  var drawn=Object.assign({},E,{eye:E.eye*bl}),key=[av.sex,Math.round(drawn.eye*40),Math.round(E.brow*40),Math.round(E.smile*40),Math.round(E.open*40),Math.round(E.lift*40),Math.round(E.look*30)].join('|');
+  if(key!==H.faceKey){H.faceKey=key;b3DrawFace(H.faceCv,drawn,av.sex==='f');H.faceTex.needsUpdate=true;}
+  H.torsoMat.color.copy(B3.tm.skin.color);
+}
+
 /* ---- HR² Hero look: original green toon athlete (cel shading, ink outlines, glowing eyes, joggers) ---- */
 var GREENS=['#4F9A60','#3B7F4C','#6DB57A'],HERO_INK=0x07160a;
 function heroOn(av){return (av||avatar()).style!=='real';}
@@ -1955,6 +2075,7 @@ function b3HeroInit(){
   var glow=function(mat,rim){mat.onBeforeCompile=function(sh){Object.keys(U).forEach(function(k){sh.uniforms[k]=U[k];});
       sh.vertexShader='varying vec3 vWPos;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvWPos=(modelMatrix*vec4(transformed,1.0)).xyz;');
       sh.fragmentShader='varying vec3 vWPos;\nuniform vec3 hlA['+HLMAX+'];uniform vec3 hlB['+HLMAX+'];uniform float hlR['+HLMAX+'];uniform int hlN;uniform vec3 hlC;uniform float hlI;uniform vec3 rimC;uniform float rimI;\n'+sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nfloat hg=0.0;for(int i=0;i<'+HLMAX+';i++){if(i>=hlN)break;vec3 pa=vWPos-hlA[i];vec3 ba=hlB[i]-hlA[i];float hh=clamp(dot(pa,ba)/max(dot(ba,ba),1e-6),0.0,1.0);float dd=length(pa-ba*hh)/hlR[i];hg=max(hg,1.0-smoothstep(0.0,1.0,dd));}\ntotalEmissiveRadiance+=hlC*hg*hlI;\n'+(rim?'float rimF=pow(1.0-clamp(dot(normal,normalize(vViewPosition)),0.0,1.0),2.6);totalEmissiveRadiance+=rimC*rimF*rimI;':''));};mat.customProgramCacheKey=function(){return 'hrglow'+(rim?1:0);};return mat;};
+  B3.glowFn=glow;
   var toon=function(c,r){return new T.MeshStandardMaterial({color:L(c),roughness:r||.55,metalness:0});};
   B3.tm={skin:glow(toon(GREENS[0],.42),1),pants:glow(toon(0x151515,.85)),trim:toon(0xD4C618),shoe:toon(0x101010),sole:toon(0xD4C618),top:toon(0x141414),
     eye:new T.MeshBasicMaterial({color:0xffffff})};
@@ -1995,16 +2116,17 @@ function b3HeroInit(){
   hull(B3.limbs.neck,[1.1,1,1.1]);hull(B3.hero.waist,[1.04,1.04,1.04]);
   B3.head.children.slice(0,3).forEach(function(c){hull(c,[1.045,1.045,1.045]);});
   B3.musc.forEach(function(x){hull(x.m,0,1);});
+  b3HeroFaceInit();
   B3.heroOn=null;
 }
-var HLMAX=24,HERO_HIDE_HEAD=[3,4,5,6,7,8,9,10,11,12],HERO_CONTOUR=['shoulder','chest','back','biceps','triceps'],HERO_UNDER=['quads','ham','add','calves','tib','glutes','abd','hipflex'];
+var HLMAX=24,HERO_HIDE_HEAD=[0,1,2,3,4,5,7,8,10,11,12],HERO_CONTOUR=['shoulder','chest','back','biceps','triceps'],HERO_UNDER=['quads','ham','add','calves','tib','glutes','abd','hipflex'];
 function b3HeroApply(av){
   var on=!!av&&heroOn(av)&&av.view!=='muscle',T=B3.T;
   B3.swap.forEach(function(x){x.m.material=on?x.hero:x.real;});
   B3.tm.skin.color.set(GREENS[(av&&av.tone)|0]||GREENS[0]).convertSRGBToLinear();
   B3.hulls.forEach(function(h){h.visible=false;});
   B3.head.children.forEach(function(c,i){if(HERO_HIDE_HEAD.indexOf(i)>=0)c.visible=!on;});
-  B3.hero.eyes.concat(B3.hero.glow).forEach(function(m){m.visible=on;});
+  B3.hero.eyes.concat(B3.hero.glow).forEach(function(m){m.visible=false;});
   B3.scene.background=on?B3.heroBg:B3.realBg;B3.scene.fog.color.set(on?0x0a140c:0x0b0b0a).convertSRGBToLinear();
   if(B3.ground){if(!B3.groundReal){B3.groundReal=B3.ground.material;B3.groundHero=new T.MeshToonMaterial({color:new T.Color(0x0d1a11).convertSRGBToLinear(),gradientMap:B3.grad});}B3.ground.material=on?B3.groundHero:B3.groundReal;}
   B3.lights.forEach(function(x){x.l.intensity=x.i*(on?(x.l.isHemisphereLight?.8:x.l.castShadow?1.05:.75):1);});
@@ -2014,7 +2136,7 @@ function b3HeroApply(av){
 function b3HeroFrame(J,limbs,trunk,av,hl,e,stretch){
   var on=B3.heroOn,bw=BUILDS[av.build],fem=av.sex==='f',P=B3.hero.pants;
   var showHair=!on||!!((state.avatar||{}).hair&&(state.avatar||{}).hair!=='none');if(B3.hair)B3.hair.visible=showHair;
-  Object.keys(P).forEach(function(k){P[k].visible=on;});[B3.hero.torso,B3.hero.top,B3.hero.waist,B3.hero.belt].concat(B3.hero.str).forEach(function(m){m.visible=on;});
+  Object.keys(P).forEach(function(k){P[k].visible=on;});[B3.hero.head,B3.hero.face,B3.hero.torso,B3.hero.top,B3.hero.waist,B3.hero.belt].concat(B3.hero.str).forEach(function(m){m.visible=on;});
   if(!on){['L','R'].forEach(function(s){B3.limbs['thigh'+s].visible=true;B3.limbs['shin'+s].visible=true;});return;}
   B3.shorts.visible=false;['L','R'].forEach(function(s){B3.joints['short'+s].visible=false;});
   var act=[],sel=B3.sel,U=B3.hlU,T=B3.T;
@@ -2028,7 +2150,7 @@ function b3HeroFrame(J,limbs,trunk,av,hl,e,stretch){
   B3.tm.pants.emissive.set(stretch?0x2BC4BC:0xB8A400).convertSRGBToLinear();B3.tm.pants.emissiveIntensity=pe;
   ['L','R'].forEach(function(s){
     var th=limbs['thigh'+s],sh=limbs['shin'+s],fa=limbs['farm'+s],r=bw.hm*bw.limb,r2=bw.limb;
-    B3.joints['sho'+s].scale.multiplyScalar(.9);B3.joints['elbow'+s].scale.multiplyScalar(.9);B3.joints['knee'+s].scale.setScalar(.066*r);B3.joints['ankle'+s].scale.setScalar(.04*r2);
+    B3.joints['sho'+s].scale.multiplyScalar(.8);B3.joints['elbow'+s].scale.multiplyScalar(.9);B3.joints['knee'+s].scale.setScalar(.066*r);B3.joints['ankle'+s].scale.setScalar(.04*r2);
     P['thigh'+s].position.copy(th.A).addScaledVector(th.d,-.05);P['thigh'+s].quaternion.copy(th.q);P['thigh'+s].scale.set(r*(fem?1.04:1),th.len+.07,r*(fem?1.04:1));
     P['shin'+s].position.copy(sh.A).addScaledVector(sh.d,-.03);P['shin'+s].quaternion.copy(sh.q);P['shin'+s].scale.set(r2,sh.len*.93+.03,r2);
     P['cuff'+s].position.copy(sh.A).addScaledVector(sh.d,sh.len*.86);P['cuff'+s].quaternion.copy(sh.q);P['cuff'+s].scale.set(r2*1.05,sh.len*.1,r2*1.05);
@@ -2040,18 +2162,18 @@ function b3HeroFrame(J,limbs,trunk,av,hl,e,stretch){
   B3.hero.str.forEach(function(m,i){var z=(i?-1:1)*.022,A=J.pelvis.clone().addScaledVector(trunk.d,.08).addScaledVector(trunk.a,.1).addScaledVector(trunk.z,z),Bp=A.clone().addScaledVector(trunk.d,-.09).addScaledVector(trunk.a,.006).addScaledVector(trunk.z,z*.3);b3Cyl(m,A,Bp,.0035);});
 }
 // smooth one-piece torso (Hero look): superellipse rings along a sculpted profile [y, forward offset, half-depth, half-width]
-var TORSO_PROF=[[.0,0,.05,.08],[.05,0,.078,.112],[.1,.002,.09,.13],[.17,.004,.09,.124],[.24,.008,.1,.134],[.3,.012,.108,.146],[.36,.012,.11,.156],[.42,.004,.1,.172],[.465,-.008,.086,.182],[.5,-.012,.064,.165],[.528,-.012,.036,.11],[.54,-.012,.012,.04]];
+var TORSO_PROF=[[.0,0,.05,.08],[.05,0,.078,.112],[.1,.002,.09,.13],[.17,.004,.09,.124],[.24,.008,.1,.134],[.3,.012,.108,.146],[.36,.012,.11,.156],[.42,.004,.1,.172],[.465,-.008,.088,.188],[.5,-.012,.068,.172],[.528,-.012,.036,.11],[.54,-.012,.012,.04]];
 function b3TorsoGeo(ws,ss,ds,fem,y0,y1,grow){
-  var T=B3.T,P=TORSO_PROF,R=40,SEG=36,pos=[],idx=[],n=P.length;
+  var T=B3.T,P=TORSO_PROF,R=40,SEG=36,pos=[],uv=[],idx=[],n=P.length;
   function at(k,f){var i=Math.min(n-2,Math.max(0,Math.floor(f))),u=f-i,p0=P[Math.max(0,i-1)][k],p1=P[i][k],p2=P[i+1][k],p3=P[Math.min(n-1,i+2)][k];return .5*((2*p1)+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u*u+(-p0+3*p1-3*p2+p3)*u*u*u);}
   var fa=0,fb=n-1;if(y0!=null){for(var i=0;i<n-1;i++){if(P[i][0]<=y0)fa=i+(y0-P[i][0])/(P[i+1][0]-P[i][0]);if(P[i][0]<=y1)fb=i+(y1-P[i][0])/(P[i+1][0]-P[i][0]);}}
   for(var r=0;r<=R;r++){var f=fa+(fb-fa)*r/R,y=at(0,f),cx=at(1,f),rx=at(2,f)*ds,rz=at(3,f),up=Math.min(1,Math.max(0,(y-.12)/.22));rz*=ws+(ss-ws)*up;
     if(fem){var b=Math.exp(-Math.pow((y-.335)/.06,2));rx+=.018*b;cx+=.01*b;}
     rx+=grow||0;rz+=grow||0;
-    for(var j=0;j<=SEG;j++){var a=j/SEG*Math.PI*2,c=Math.cos(a),sn=Math.sin(a),e=2/2.6,x=Math.sign(c)*Math.pow(Math.abs(c),e),z=Math.sign(sn)*Math.pow(Math.abs(sn),e);
+    for(var j=0;j<=SEG;j++){uv.push(j/SEG,Math.max(0,Math.min(1,y/.54)));var a=j/SEG*Math.PI*2+Math.PI,c=Math.cos(a),sn=Math.sin(a),e=2/2.6,x=Math.sign(c)*Math.pow(Math.abs(c),e),z=Math.sign(sn)*Math.pow(Math.abs(sn),e);
       var back=x<0?.94:1;pos.push(cx+x*rx*back,y,z*rz);}}
   for(r=0;r<R;r++)for(j=0;j<SEG;j++){var A=r*(SEG+1)+j,B=A+SEG+1;idx.push(A,B,A+1,B,B+1,A+1);}
-  var g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+  var g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
   // weld the seam normals
   var nm=g.attributes.normal;for(r=0;r<=R;r++){var i0=r*(SEG+1),i1=i0+SEG;var nx=nm.getX(i0)+nm.getX(i1),ny=nm.getY(i0)+nm.getY(i1),nz=nm.getZ(i0)+nm.getZ(i1),l=Math.hypot(nx,ny,nz)||1;nm.setXYZ(i0,nx/l,ny/l,nz/l);nm.setXYZ(i1,nx/l,ny/l,nz/l);}
   return g;
@@ -2185,7 +2307,7 @@ function b3Frame3(ex,P,v,t){
   B3.shorts.visible=!anat;B3.shorts.position.copy(J.pelvis).addScaledVector(trunk.d,.025);B3.shorts.quaternion.copy(trunk.q);B3.shorts.scale.set(.106,.1,.152*(fem?1.1:1));
   // limbs + joints
   Object.keys(limbs).forEach(function(k){var F=limbs[k],m=B3.limbs[k],r=(k.indexOf('thigh')===0?bw.hm:1)*bw.limb;m.position.copy(F.A);m.quaternion.copy(F.q);m.scale.set(r,F.len,r);});
-  var nk=b3Frame(J.neck,J.head.clone().addScaledVector(head.d,-.075),v,true);B3.limbs.neck.position.copy(nk.A).addScaledVector(nk.d,-.03);B3.limbs.neck.quaternion.copy(nk.q);B3.limbs.neck.scale.set(Math.sqrt(bw.m),nk.len+.03,Math.sqrt(bw.m));
+  var nk=b3Frame(J.neck,J.head.clone().addScaledVector(head.d,-.075),v,true);B3.limbs.neck.position.copy(nk.A).addScaledVector(nk.d,-.03);B3.limbs.neck.quaternion.copy(nk.q);var nkw=Math.sqrt(bw.m)*(B3.heroOn?1.18:1);B3.limbs.neck.scale.set(nkw,nk.len+(B3.heroOn?.075:.03),nkw);
   ['L','R'].forEach(function(s){var jr=function(n,p,r){var m=B3.joints[n+s];m.position.copy(p);m.scale.setScalar(r*bw.limb);};
     jr('knee',J['knee'+s],.05);jr('ankle',J['ankle'+s],.031);jr('elbow',J['elbow'+s],.035);jr('wrist',J['hand'+s],.023);jr('sho',J['sho'+s],.05);
     var th=limbs['thigh'+s],sm=B3.joints['short'+s];sm.visible=!anat;sm.position.copy(th.A);sm.quaternion.copy(th.q);sm.scale.set(bw.hm*bw.limb*1.04,th.len*.34,bw.hm*bw.limb*1.04);
@@ -2208,12 +2330,12 @@ function b3Frame3(ex,P,v,t){
     else if(act){mat.emissive.set(col);mat.emissiveIntensity=stretch?.6+.25*Math.sin(Date.now()/500):(B3.heroOn?.2:.12)+(B3.heroOn?.42:.5)*e;}
     else{mat.emissive.set(0x000000);mat.emissiveIntensity=0;}
   });
-  b3HeroFrame(J,limbs,trunk,av,hl,e,stretch);if(B3.heroOn)b3HeroTorso(J,trunk,tw,tm,fem);else B3.base.forEach(function(b){b.m.visible=true;});
+  b3HeroFrame(J,limbs,trunk,av,hl,e,stretch);if(B3.heroOn){b3HeroTorso(J,trunk,tw,tm,fem);b3HeroFaceFrame(av,ex,e,stretch,hl);}else B3.base.forEach(function(b){b.m.visible=true;});
   // head
-  B3.head.position.copy(J.head);B3.head.quaternion.copy(head.q);
+  B3.head.position.copy(J.head);B3.head.quaternion.copy(head.q);B3.head.scale.setScalar(B3.heroOn?1.13:1);
   b3Props(ex,J,limbs,trunk);
   // camera
-  var c=J.pelvis.clone().lerp(J.neck,.2);c.y=Math.max(.4,Math.min(1,c.y*.9));B3.tgt.lerp(c,B3.lastFrame?.08:1);B3.lastFrame=1;
+  var c=J.pelvis.clone().lerp(J.neck,.2);c.y=Math.max(.4,Math.min(1,c.y*.9));if(B3.faceCam)c=J.head.clone().add(new T.Vector3(0,-.01,0));B3.tgt.lerp(c,B3.lastFrame?.08:1);B3.lastFrame=1;
   if(B3.auto&&!B3.drag)B3.yaw+=.006;
   var cp=Math.cos(B3.pitch);B3.cam.position.set(B3.tgt.x+B3.dist*cp*Math.sin(B3.yaw),B3.tgt.y+B3.dist*Math.sin(B3.pitch)+.1,B3.tgt.z+B3.dist*cp*Math.cos(B3.yaw));B3.cam.lookAt(B3.tgt);
   B3.ren.render(B3.scene,B3.cam);
@@ -2279,7 +2401,7 @@ function b3Attach(){
   b3Tip();
 }
 window.addEventListener('resize',function(){if(sheetKind==='demo'&&B3.st==='ready'&&!$('#sheet').hidden)b3Attach();});
-function b3View(k){if(k==='side')B3.yaw=0;if(k==='front')B3.yaw=Math.PI/2;if(k==='back')B3.yaw=-Math.PI/2;if(k==='q')B3.yaw=.6;if(k==='auto')B3.auto=!B3.auto;B3.pitch=k==='top'?1.1:.12;}
+function b3View(k){B3.faceCam=k==='face';if(k==='face'){B3.yaw=1.2;B3.dist=1.25;B3.pitch=.05;return;}if(B3.dist<1.6)B3.dist=3.2;if(k==='side')B3.yaw=0;if(k==='front')B3.yaw=Math.PI/2;if(k==='back')B3.yaw=-Math.PI/2;if(k==='q')B3.yaw=.6;if(k==='auto')B3.auto=!B3.auto;B3.pitch=k==='top'?1.1:.12;}
 var PARTNER_EX={id:'partner',name:'Your HR² training partner',cat:'Partner',eq:['bw'],jt:['Shoulders','Elbows','Core'],mu:['biceps','shoulder','back','chest','core','quads'],dose:'Every day',pat:'flex',what:'Your partner trains with you in every demo.',how:'Drag to spin your partner. Pinch or scroll to zoom. Tap any muscle to learn what it does.',cue:'Pick a look, build, color and hair below.',feel:'Gold glow means a muscle is working. Teal means it is stretching.',why:'Seeing the muscle work helps you feel it in your own body.',pr:[]};
 function demoEx(){return demo.id==='partner'?PARTNER_EX:EX_(demo.id);}
 function avatarPanel(){var av=avatar(),sw=function(arr,k,cur){return arr.map(function(c,i){return '<button type="button" class="swatch" data-act="avset" data-k="'+k+'" data-v="'+i+'" style="--sw:'+c+'" aria-pressed="'+(i===cur)+'" aria-label="'+(k==='skin'?'Skin tone ':'Hair color ')+(i+1)+'"></button>';}).join('');};
