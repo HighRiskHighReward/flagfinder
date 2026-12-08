@@ -204,3 +204,13 @@ Theme borrowed from the coach's film-room science portals (layout and feel only;
 - Demo data now carries ~20 weeks of fictional workout history and monthly testing so time frames have something to show (separate RNG, existing demo values unchanged).
 - Head coach name defaults to **Coach Thomas** (still editable in Links & name).
 - Test: `scratchpad/an.cjs` (portals + analytics, 390px and 1280px, dark and light).
+
+## Round 17: The Climb (athlete + family progress room)
+
+- **The Climb.** On the Progress tab in the athlete app and the Family portal. A night-to-dawn mountain with a switchback trail; the climber animates to today's **climb score** (0–100), gold dots mark the end of each month this season, and camps B–4 light up as they're reached. The **summit only lights up with a real college offer** (a target at Offer or Committed). The goal is editable: full-ride (default), athletic scholarship, academic scholarship + play, roster spot, or a custom goal.
+  - Score = training on plan (30, last 28 days) + physical gains since first test (25) + Mind Gym rating (15, last 28 days) + daily missions (10) + recruiting (20: profile + furthest college stage, counted at today's level). Capped at 92 until an offer.
+- **Body charts** (Strength: bench, squat, power clean · Speed: 40, shuttle · Power: vertical, broad): diverging bar of change since first test (gold better, orange worse), line of every test, donut of improved / held / dropped across every retest. Power Clean added to the measurements.
+- **Mind charts:** Mind Gym weekly rating line, rating by skill bar, session mix donut · Daily habits: workouts per week vs plan, move/fuel/grind days, mission-day donut · Character: weekly 1–5 rating line and latest trait bar, plus a weekly rating form (parent or self) for respect, persistence, ambition, discipline, camaraderie and integrity.
+- **Family Today:** "A few things you need to know" (data-driven, each with a "say it" line) and the **Parent playbook** (be direct, be stern, be encouraging, push; character pillars; a clear line on pain and burnout).
+- Demo data adds fictional Mind Gym history, weekly character ratings and older daily missions (separate RNGs).
+- Test: `scratchpad/climb.cjs`.

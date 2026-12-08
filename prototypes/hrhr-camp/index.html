@@ -725,6 +725,52 @@ button.drchip{cursor:pointer;font-family:var(--f-body)}
 .drmore{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
 .drlink{color:var(--accent-ink);font-weight:700;text-decoration:none}
 @media (max-width:480px){.drstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ---- The Climb ---- */
+:root{--sky1:#05070F;--sky2:#2A1F06;--mt1:#3A3628;--mt2:#141310;--mback:#1E1D18;--snow:#F4F1E4;--star:1}
+:root[data-theme="light"]{--sky1:#CFE0F2;--sky2:#F8E3A6;--mt1:#8C8574;--mt2:#4D483C;--mback:#B4AE9C;--snow:#FFFFFF;--star:0}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--sky1:#CFE0F2;--sky2:#F8E3A6;--mt1:#8C8574;--mt2:#4D483C;--mback:#B4AE9C;--snow:#FFFFFF;--star:0}}
+.climb h2 .gold-txt{color:var(--accent-ink);-webkit-text-fill-color:var(--accent-ink);background:none}
+.climb{border-top:4px solid var(--accent);background:radial-gradient(120% 90% at 100% 0%,rgba(212,178,40,.12),transparent 60%),var(--surface)}
+.climbhd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.climbsc{display:grid;justify-items:end;gap:2px}.climbsc b{font-family:var(--f-cond);font-size:3.2rem;line-height:.9;color:var(--accent-ink)}.climbsc small{color:var(--muted);font-size:.75rem}
+.climbgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));align-items:start}
+.mtn{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.mstar{fill:#fff;opacity:calc(.55*var(--star))}
+.mback{fill:var(--mback)}.msnow{fill:var(--snow);opacity:.92}.mshade{fill:#000;opacity:.18}
+.mtrail{fill:none;stroke:var(--snow);stroke-width:2;stroke-dasharray:3 5;opacity:.55}
+.mdone{fill:none;stroke:#F5D44A;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(245,212,74,.7))}
+.mhist{fill:#F5D44A;stroke:#111;stroke-width:1.2;cursor:pointer;outline:none}
+.mcamp circle{fill:#1A1A19;stroke:var(--snow);stroke-width:1.5}.mcamp text{fill:var(--snow);font-size:9px;font-weight:800;font-family:var(--f-body)}
+.mcamp.got circle{fill:#D4C618;stroke:#111}.mcamp.got text{fill:#111}.mcamp{cursor:pointer;outline:none}.mcamp:focus-visible circle,.mcamp.on circle{stroke-width:3}
+.mflag line{stroke:var(--snow);stroke-width:2}.mflag path{fill:#8a8a80}.mflag.won path{fill:#F5D44A}
+.mglow{fill:#F5D44A;opacity:.28}.mbody{fill:#F5D44A;stroke:#111;stroke-width:1.5}.mcheck{fill:none;stroke:#111;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mclimber .mglow{animation:mpulse 1.8s ease-in-out infinite}@keyframes mpulse{50%{opacity:.08}}
+@media (prefers-reduced-motion: reduce){.mclimber .mglow{animation:none}}
+.cparts,.ccamps{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.cparts li{display:grid;grid-template-columns:minmax(0,1fr) 90px 52px;gap:8px;align-items:center;font-size:.86rem}
+.cparts b{text-align:right}.cparts small{color:var(--muted);font-weight:500}
+.cbar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}.cbar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.ccamps li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.86rem}
+.ccamps small{display:block;color:var(--muted)}
+.cdot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.75rem;border:1.5px solid var(--line);color:var(--muted)}
+.ccamps li.got .cdot{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.cdot.sum{font-size:.9rem}
+.pgsec{display:grid;gap:14px}.pgsec>.card-h{flex-wrap:wrap;gap:10px}
+.chrform{display:grid;gap:8px}
+.chrrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.chrrow small{display:block;color:var(--muted);font-size:.78rem}
+.chrbtns{display:flex;gap:4px}.chrbtns button{width:38px;height:38px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);font-weight:800;color:var(--fg)}
+.chrbtns button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+@media (max-width:480px){.chrrow{grid-template-columns:1fr}.chrbtns button{flex:1}}
+.fknow{border-left:4px solid var(--accent)}
+.fklist{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:10px}
+.fklist li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.fklist small{display:block;color:var(--muted);margin-top:2px}
+.fkic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:900}
+.fklist li.win .fkic{background:color-mix(in srgb,var(--gA) 22%,transparent);color:var(--gA)}
+.fklist li.push .fkic{background:color-mix(in srgb,var(--gC) 22%,transparent);color:var(--gC)}
+.playbook{border-top:4px solid var(--accent)}
+.pbgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:12px}
+.pbp{background:var(--surface-2);border-radius:12px;padding:12px;border-left:3px solid var(--accent)}.pbp b{font-size:1.15rem}.pbp p{font-size:.88rem;margin-top:4px}
 </style>
 
 <header class="top">
@@ -1723,7 +1769,7 @@ var MET=[
  {k:'ht',name:'Height',unit:'in'},{k:'wt',name:'Weight',unit:'lb'},{k:'wing',name:'Wingspan',unit:'in'},
  {k:'dash40',name:'40-Yard Dash',unit:'s',lower:true},{k:'shuttle',name:'5-10-5 Shuttle',unit:'s',lower:true},
  {k:'vert',name:'Vertical Jump',unit:'in'},{k:'broad',name:'Broad Jump',unit:'in'},
- {k:'bench',name:'Bench Press (1-rep max)',unit:'lb'},{k:'squat',name:'Back Squat (1-rep max)',unit:'lb'}
+ {k:'bench',name:'Bench Press (1-rep max)',unit:'lb'},{k:'squat',name:'Back Squat (1-rep max)',unit:'lb'},{k:'clean',name:'Power Clean (1-rep max)',unit:'lb'}
 ];
 function M_(k){return MET.filter(function(m){return m.k===k;})[0];}
 function fmtMet(k,v){if(v==null||v==='')return '—';if(k==='ht'||k==='wing'){var f=Math.floor(v/12),i=Math.round((v-f*12)*10)/10;return k==='ht'?f+'\''+i+'"':v+'"';}var m=M_(k);return v+(m.unit==='s'?' s':' '+m.unit);}
@@ -3033,9 +3079,9 @@ function demoApp(c){
   var R=rng(c.num*97+c.cls), g=c.cls<=2027?1:c.cls<=2028?0.6:c.cls<=2029?0.3:0, now=Date.now(), day=86400000;
   var lineman=c.pos==='OL', big=c.pos==='LB'||lineman;
   var base={ht:66+Math.round(g*5+R()*4+(big?3:0)),wt:Math.round(130+g*45+R()*20+(lineman?70:big?30:0)),wing:0,dash40:+(5.35-g*0.5-R()*0.2+(lineman?0.5:0)).toFixed(2),shuttle:+(4.85-g*0.35-R()*0.15+(lineman?0.35:0)).toFixed(2),vert:Math.round(20+g*8+R()*4-(lineman?4:0)),broad:Math.round(88+g*16+R()*8-(lineman?8:0)),bench:Math.round(95+g*90+R()*20+(lineman?60:0)),squat:Math.round(135+g*120+R()*30+(lineman?80:0))};
-  base.wing=base.ht+Math.round(1+R()*3);
+  base.wing=base.ht+Math.round(1+R()*3);base.clean=Math.round((base.squat||200)*.62/5)*5;
   var measures=[],RH=rng(c.num*131+c.cls*7);
-  ['ht','wt','wing','dash40','shuttle','vert','broad','bench','squat'].forEach(function(k){
+  ['ht','wt','wing','dash40','shuttle','vert','broad','bench','squat','clean'].forEach(function(k){
     var m=M_(k),v=base[k];
     var old=k==='ht'||k==='wing'?v:(m.lower?+(v+0.12+R()*0.08).toFixed(2):Math.round(v*0.93));
     measures.push({k:k,v:old,at:now-70*day,by:'trainer',ver:true});
@@ -3047,10 +3093,15 @@ function demoApp(c){
   var schools=[['Texas Tech University','FBS','Researching'],['Southern Arkansas University','D2','Contacted'],['Southern Illinois University','FCS','Camp'],['University of Texas at Austin','FBS','Researching'],['University of Alabama','FBS','Researching'],['Abilene Christian University','FCS','Contacted']];
   var targets=schools.filter(function(){return R()<0.6;}).map(function(s,i){return {id:'t'+i,name:s[0],div:s[1],st:s[2]};});
   var missions={};for(var j=1;j<=9;j++){if(j<=3||R()<0.75)missions[dkey(now-j*day)]={move:true,fuel:true,grind:j<=3||R()<0.85};}
-  return {games:demoGames(c),missions:missions,listened:[],measures:measures,logs:logs,targets:targets,checklist:{r1:true,r2:true,r3:c.cls<=2028,r4:c.cls<=2028,r6:c.cls<=2027},
+  var RM=rng(c.num*173+3);for(var jj=10;jj<=130;jj++){var pr=.35+.4*(1-jj/130);if(RM()<pr)missions[dkey(now-jj*day)]={move:RM()<.9,fuel:RM()<.8,grind:RM()<.7};}
+  return {mind:demoMind(c,g),character:demoChar(c,g),games:demoGames(c),missions:missions,listened:[],measures:measures,logs:logs,targets:targets,checklist:{r1:true,r2:true,r3:c.cls<=2028,r4:c.cls<=2028,r6:c.cls<=2027},
     profile:{dream:c.cls<=2028?['Texas Tech University','University of Texas at Austin','Southern Arkansas University'][c.num%3]:'',why:'',school:'Demo High School',city:c.city,cls:c.cls,pos:c.pos,pos2:'',sport:c.sport,gpa:gpa,wgpa:+(gpa+0.3).toFixed(2),sat:c.cls<=2027?String(1080+Math.round(R()*200)):'',act:'',ncaa:c.cls<=2028?'yes':'no',core:({2027:'14',2028:'10',2029:'6',2030:'2'})[c.cls]||'0',major:'',film:c.cls<=2028?'https://example.com/film/'+c.id:'',stats:'',awards:'',service:String(Math.round(R()*30)),hscoach:'',email:'',parentEmail:'',social:''},
     reminders:[{id:'rm1',t:'06:30',label:'Daily motivation'},{id:'rm2',t:'16:30',label:'Workout time'}],favs:['v1','q1'],lastRead:0};
 }
+function demoMind(c,g){var R=rng(c.num*211+c.cls),now=Date.now(),ids=['cover','routes','read','eyes','script','track','snap','audible'],s=[],lv={};
+  for(var h=120;h>=1;h--){if(R()<.38){var gid=ids[Math.floor(R()*ids.length)],rt=Math.round(clamp(40+g*10+(1-h/120)*26+(R()-.5)*16,20,96)),l=lv[gid]||1;s.push({g:gid,at:now-h*86400000-Math.floor(R()*36e5*6),lv:l,rt:rt,acc:Math.round(clamp(rt+12+(R()-.5)*10,25,99)),x:null,by:'athlete'});if(rt>=72&&l<10)lv[gid]=l+1;}}
+  ids.forEach(function(i){if(!lv[i])lv[i]=1;});return {s:s,lv:lv,bank:[],routine:''};}
+function demoChar(c,g){var R=rng(c.num*97+11),now=Date.now(),out=[];for(var w=16;w>=1;w--){if(R()<.8){var r={};CHAR_T.forEach(function(t,i){r[t[0]]=Math.round(clamp(2.4+g*.8+(1-w/16)*1.4+(R()-.5)*1.6,1,5));});out.push({at:now-w*7*86400000+Math.floor(R()*864e5),by:w%4===0?'coach':'parent',r:r});}}return out;}
 /* ---------- Platform data helpers ---------- */
 var appDemoCache={};
 function cliById(id){return CLIENTS.filter(function(c){return c.id===id;})[0]||null;}
@@ -3113,6 +3164,129 @@ function recText(c){
   L.push('','CONTACT');if(sh.contacts)L.push('  Athlete: '+(p.email||'—'),'  Parent: '+(p.parentEmail||'—'));L.push('  High school coach: '+(p.hscoach||'—'),'  Trainer: '+HEAD+', HR² Sports Performance');
   return L.join('\n');
 }
+
+/* ---------- The Climb: athlete + family progress room (physical, cognitive, character) ---------- */
+var GOALS=[['full','Full-ride scholarship'],['partial','Athletic scholarship'],['academic','Academic scholarship + play'],['roster','Earn a college roster spot'],['custom','My own goal']];
+var CHAR_T=[['respect','Respect','Eye contact, "yes sir / yes ma\'am", listens to coaches and teachers the first time.'],['persistence','Persistence','Finishes every rep and every assignment, especially on hard days.'],['ambition','Ambition','Sets goals, talks about them, and acts like they mean them.'],['discipline','Discipline','Sleep, food, phone and homework handled without being told twice.'],['camaraderie','Camaraderie','Lifts teammates up, celebrates others, never leaves someone behind.'],['integrity','Integrity','Tells the truth, owns mistakes, does right when no one is watching.']];
+var PG_CATS={strength:['Strength',['bench','squat','clean']],speed:['Speed',['dash40','shuttle']],power:['Power',['vert','broad']]};
+var CLIMB_CAMPS=[[0,'Base camp','Started training with HR²'],[20,'Camp 1','Locked in: training on plan'],[40,'Camp 2','Measurable gains on testing day'],[60,'Camp 3','Mind sharp, habits daily'],[80,'Camp 4','Recruit-ready and on college radar']];
+function goalOf(d){var p=d.profile||{},g=p.goal||'full',lbl=g==='custom'&&p.goalText?p.goalText:(GOALS.filter(function(x){return x[0]===g;})[0]||GOALS[0])[1];return {k:g,l:lbl,school:p.dream||''};}
+function pctChange(m,a,b){if(!a||!b||!a.v)return null;var x=(b.v-a.v)/a.v*100;return +(m.lower?-x:x).toFixed(1);}
+function metsAsOf(d,k,t){return (d.measures||[]).filter(function(m){return m.k===k&&m.at<=t;}).sort(function(a,b){return a.at-b.at;});}
+function bestStage(d){var o=['Researching','Contacted','Camp','Visit','Offer','Committed'],b=-1;(d.targets||[]).forEach(function(t){b=Math.max(b,o.indexOf(t.st));});return b;}
+function climbParts(c,d,t){
+  var goal=planFor(c).days.length||3,w=(d.logs||[]).filter(function(l){return l.at>t-28*DAY&&l.at<=t;}).length;
+  var imp=[];['dash40','shuttle','vert','broad','bench','squat','clean'].forEach(function(k){var ms=metsAsOf(d,k,t);if(ms.length>1){var v=pctChange(M_(k),ms[0],ms[ms.length-1]);if(v!=null)imp.push(v);}});
+  var ms=(mindOf(d).s||[]).filter(function(s){return s.rt!=null&&s.at>t-28*DAY&&s.at<=t;}),hab=0;for(var i=0;i<28;i++)if(missionDone(d,dkey(t-i*DAY)))hab++;
+  var st=bestStage(d),cp=completeness(d).pct;
+  var p={train:Math.min(1,w/(goal*4))*30,body:clamp((avg(imp)||0)/8,0,1)*25,mind:(ms.length?avg(ms.map(function(s){return s.rt;}))/100:0)*15,habits:hab/28*10,recruit:(cp/100*.6+Math.max(0,st)/5*.4)*20};
+  var tot=p.train+p.body+p.mind+p.habits+p.recruit,summit=st>=4;
+  return {p:p,score:Math.round(summit?100:Math.min(92,tot)),summit:summit};
+}
+function climbHistory(c,d){var now=Date.now(),dt=new Date(),y=dt.getMonth()>=7?dt.getFullYear():dt.getFullYear()-1,out=[];
+  for(var m=0;m<12;m++){var end=new Date(y,7+m+1,0,23,59).getTime();if(end>now)break;out.push({t:end,l:new Date(end).toLocaleDateString(undefined,{month:'short'}),s:climbParts(c,d,end).score});}
+  out.push({t:now,l:'Now',s:climbParts(c,d,now).score});return out;}
+var TRAIL=[[34,286],[150,268],[88,246],[196,222],[120,198],[214,176],[150,152],[226,132],[176,110],[222,90],[196,70],[214,48]];
+function trailAt(f){var L=[0],i;for(i=1;i<TRAIL.length;i++)L.push(L[i-1]+Math.hypot(TRAIL[i][0]-TRAIL[i-1][0],TRAIL[i][1]-TRAIL[i-1][1]));var tgt=clamp(f,0,1)*L[L.length-1];
+  for(i=1;i<L.length;i++)if(L[i]>=tgt){var u=(tgt-L[i-1])/(L[i]-L[i-1]||1);return [TRAIL[i-1][0]+(TRAIL[i][0]-TRAIL[i-1][0])*u,TRAIL[i-1][1]+(TRAIL[i][1]-TRAIL[i-1][1])*u,i];}return TRAIL[TRAIL.length-1].concat([TRAIL.length-1]);}
+function mountainSvg(c,d){
+  var cp=climbParts(c,d,Date.now()),hist=climbHistory(c,d),G=goalOf(d),f=cp.score/100,pos=trailAt(f);
+  var full='M'+TRAIL.map(function(p){return p.join(' ');}).join('L');
+  var done=TRAIL.slice(0,pos[2]).concat([[pos[0],pos[1]]]),donePath='M'+done.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1);}).join('L');
+  var stars='';for(var i=0;i<26;i++){var sx=(i*137)%360,sy=(i*53)%120+6;stars+='<circle cx="'+sx+'" cy="'+sy+'" r="'+(i%3?0.8:1.3)+'" class="mstar"/>';}
+  var camps=CLIMB_CAMPS.map(function(k,j){var q=trailAt(k[0]/100),got=cp.score>=k[0];return '<g class="mcamp'+(got?' got':'')+'" tabindex="0" role="img" aria-label="'+esc(k[1]+': '+k[2])+'" data-tip="'+esc(k[1]+' · '+k[2]+(got?' ✓':''))+'"><circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="9"/><text x="'+q[0].toFixed(1)+'" y="'+(q[1]+3.5).toFixed(1)+'" text-anchor="middle">'+(j||'B')+'</text></g>';}).join('');
+  var dots=hist.slice(0,-1).map(function(h){var q=trailAt(h.s/100);return '<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="3.2" class="mhist" tabindex="0" role="img" aria-label="'+esc(h.l+': climb '+h.s)+'" data-tip="'+esc('End of '+h.l+': climb score '+h.s)+'"/>';}).join('');
+  var anim='<animateMotion dur="2.4s" fill="freeze" calcMode="linear" keyPoints="0;'+(Math.max(0.001,climbLenFrac(f))).toFixed(3)+'" keyTimes="0;1" path="'+full+'"/>';
+  return '<svg class="mtn" viewBox="0 0 360 300" role="img" aria-label="'+esc(c.name+' is at climb score '+cp.score+' of 100 on the way to '+G.l)+'"><defs><linearGradient id="mSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient><linearGradient id="mRock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--mt1)"/><stop offset="1" style="stop-color:var(--mt2)"/></linearGradient><radialGradient id="mSun" cx=".6" cy=".14" r=".5"><stop offset="0" stop-color="#F5D44A" stop-opacity=".55"/><stop offset="1" stop-color="#F5D44A" stop-opacity="0"/></radialGradient></defs>'+
+    '<rect width="360" height="300" fill="url(#mSky)"/><rect width="360" height="300" fill="url(#mSun)"/>'+stars+
+    '<path d="M0 300L0 196L46 160L84 184L128 132L162 168L200 150L250 120L300 160L330 140L360 168L360 300Z" class="mback"/>'+
+    '<path d="M0 300L18 262L60 236L96 206L126 182L150 150L176 118L196 84L214 40L232 82L252 104L270 140L300 176L330 214L360 240L360 300Z" fill="url(#mRock)"/>'+
+    '<path d="M214 40L232 82L222 76L212 88L202 74L196 84Z" class="msnow"/><path d="M214 40L232 82L252 104L270 140L300 176L330 214L360 240L360 300L214 300Z" class="mshade"/>'+
+    '<path d="'+full+'" class="mtrail"/><path d="'+donePath+'" class="mdone"/>'+dots+camps+
+    '<g class="mflag'+(cp.summit?' won':'')+'"><line x1="214" y1="40" x2="214" y2="12"/><path d="M214 12L240 18L214 25Z"/></g>'+
+    '<g class="mclimber">'+anim+'<circle r="12" class="mglow"/><circle r="6.5" class="mbody"/><path d="M-3.4 -.6l2.4 2.6l4.6 -5" class="mcheck"/></g></svg>';
+}
+function climbLenFrac(f){return clamp(f,0,1);}
+function climbCard(c,d,mode){
+  var cp=climbParts(c,d,Date.now()),hist=climbHistory(c,d),G=goalOf(d),fn=first(c.name),prev=hist.length>1?hist[hist.length-2].s:null,ch=prev==null?null:cp.score-prev;
+  var parts=[['train','Training on plan',30],['body','Physical gains',25],['mind','Mind Gym',15],['habits','Daily habits',10],['recruit','Recruiting',20]].map(function(x){var v=cp.p[x[0]];return '<li><span>'+x[1]+'</span><span class="cbar"><i style="width:'+(v/x[2]*100).toFixed(0)+'%"></i></span><b class="num">'+Math.round(v)+'<small>/'+x[2]+'</small></b></li>';}).join('');
+  var camps=CLIMB_CAMPS.map(function(k,j){var got=cp.score>=k[0];return '<li class="'+(got?'got':'')+'"><span class="cdot">'+(j||'B')+'</span><span><b>'+k[1]+'</b><small>'+k[2]+'</small></span>'+(got?'<span class="chip ok">Reached</span>':'<span class="note">at '+k[0]+'</span>')+'</li>';}).join('')+
+    '<li class="'+(cp.summit?'got':'')+'"><span class="cdot sum">★</span><span><b>Summit</b><small>'+esc(G.l)+(G.school?' · '+esc(G.school):'')+'. Reached when a college offers.</small></span>'+(cp.summit?'<span class="chip ok">Summit!</span>':'<span class="note">offer</span>')+'</li>';
+  var gsel='<div class="field" style="margin-top:12px"><label for="pg_goal">'+(mode==='parent'?fn+'\'s goal':'My goal after high school')+'</label><select id="pg_goal" data-pggoal="1">'+GOALS.map(function(g){return '<option value="'+g[0]+'"'+(G.k===g[0]?' selected':'')+'>'+g[1]+'</option>';}).join('')+'</select>'+(G.k==='custom'?'<input id="pg_goaltx" maxlength="60" placeholder="Type the goal" value="'+esc((d.profile||{}).goalText||'')+'" style="margin-top:6px"><button type="button" class="mini" data-act="pggoaltx" style="margin-top:6px">Save goal</button>':'')+'</div>';
+  return '<section class="card climb"><div class="climbhd"><div><div class="eyebrow mono">The Climb · '+new Date().getFullYear()+' season</div><h2 class="sc" style="font-size:clamp(1.7rem,6vw,2.4rem);margin-top:4px">'+(mode==='parent'?esc(fn)+'\'s climb':'Your climb')+' to <span class="gold-txt">'+esc(G.l)+'</span></h2></div>'+
+    '<div class="climbsc"><b class="num">'+cp.score+'</b><small>of 100</small>'+(ch==null?'':'<span class="chip '+(ch>=0?'ok':'warn')+'">'+(ch>=0?'▲ ':'▼ ')+Math.abs(ch)+' this month</span>')+'</div></div>'+
+    '<div class="climbgrid"><div class="anchart">'+mountainSvg(c,d)+'<p class="note">Gold dots: where '+(mode==='parent'?esc(fn)+' was':'you were')+' at the end of each month. Tap a camp or dot.</p></div><div><h3 class="sc">What moves '+(mode==='parent'?'them':'you')+' up</h3><ul class="cparts">'+parts+'</ul><h3 class="sc" style="margin-top:14px">Camps on the way up</h3><ol class="ccamps">'+camps+'</ol>'+gsel+'</div></div>'+
+    '<p class="note" style="margin-top:10px">Climb score = last 28 days of training, testing gains since the first test, Mind Gym, daily missions, and recruiting (profile + furthest college stage, counted at today\'s level). The summit only lights up with a real offer.</p></section>';
+}
+function pgState(){var p=state.pg||{};return {cat:p.cat||'strength',mk:p.mk||'',cog:p.cog||'mind'};}
+function pgDiverge(items){var W=360,LW=120,R=10,rowH=30,H=items.length*rowH+8,neg=items.some(function(i){return i.v<0;}),mid=neg?LW+(W-LW-R)/2:LW,half=neg?(W-LW-R)/2-30:W-LW-R-62,mx=Math.max(5,Math.max.apply(null,items.map(function(i){return Math.abs(i.v||0);})));
+  var b=items.map(function(it,j){var y=4+j*rowH,w=it.v==null?0:Math.abs(it.v)/mx*half,pos=(it.v||0)>=0,x=pos?mid:mid-w;
+    return '<text x="'+(LW-8)+'" y="'+(y+rowH/2+4)+'" text-anchor="end" class="anlbl">'+esc(it.l)+'</text>'+(w?'<rect x="'+x.toFixed(1)+'" y="'+(y+7)+'" width="'+Math.max(3,w).toFixed(1)+'" height="'+(rowH-14)+'" rx="4" fill="var('+(pos?'--c1':'--c3')+')"/>':'')+
+      '<text x="'+(pos?mid+w+6:mid-w-6).toFixed(1)+'" y="'+(y+rowH/2+4)+'" text-anchor="'+(pos?'start':'end')+'" class="anval">'+(it.v==null?'no retest':(pos?'▲ +':'▼ ')+it.v+'%')+'</text><rect class="anhit" x="0" y="'+y+'" width="'+W+'" height="'+rowH+'" tabindex="0" role="img" aria-label="'+esc(it.tip)+'" data-tip="'+esc(it.tip)+'"/>';}).join('');
+  return '<svg class="ansvg" viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Change since first test"><line x1="'+mid+'" x2="'+mid+'" y1="0" y2="'+H+'" class="anbase"/>'+b+'</svg>';}
+function physCharts(c,d){
+  var g=pgState(),cat=PG_CATS[g.cat]||PG_CATS.strength,mk=cat[1].indexOf(g.mk)>=0?g.mk:cat[1][0],M=M_(mk),a=anState();
+  var items=cat[1].map(function(k){var m=M_(k),ms=metsAsOf(d,k,Date.now()),v=ms.length>1?pctChange(m,ms[0],ms[ms.length-1]):null;return {l:m.name.replace(' (1-rep max)',''),v:v,tip:m.name+(ms.length?': '+fmtMet(k,ms[0].v)+' → '+fmtMet(k,ms[ms.length-1].v)+(v==null?'':' ('+(v>=0?'+':'')+v+'% '+(v>=0?'better':'worse')+')'):': not tested')};});
+  var ms=metsAsOf(d,mk,Date.now()),pts=ms.map(function(m){return {x:fmtD(m.at),v:m.v,tip:fmtD(m.at,{month:'short',day:'numeric',year:'numeric'})+': '+fmtMet(mk,m.v)+(m.ver?' · HR² verified':' · self-reported')};});
+  var up=0,held=0,dn=0;MET.forEach(function(m){if(m.k==='ht'||m.k==='wing'||m.k==='wt')return;var s=metsAsOf(d,m.k,Date.now());for(var i=1;i<s.length;i++){var v=pctChange(m,s[i-1],s[i]);if(v>0.4)up++;else if(v<-0.4)dn++;else held++;}});
+  var seg=anSeg('pgcat',g.cat,Object.keys(PG_CATS).map(function(k){return [k,PG_CATS[k][0]];}),'Test category').replace(/data-act="an" data-k="pgcat"/g,'data-act="pg" data-k="cat"');
+  var mseg='<div class="seg anseg-c" role="group" aria-label="Test">'+cat[1].map(function(k){return '<button type="button" data-act="pg" data-k="mk" data-v="'+k+'" aria-pressed="'+(k===mk)+'">'+{dash40:'40',shuttle:'Shuttle',vert:'Vertical',broad:'Broad',bench:'Bench',squat:'Squat',clean:'Power clean'}[k]+'</button>';}).join('')+'</div>';
+  return '<div class="pgsec"><div class="card-h" style="margin-bottom:6px"><div><div class="eyebrow mono">Physical · combine and showcase tests</div><h2 class="sc" style="margin-top:4px">Body: strength, speed, power</h2></div>'+seg+'</div><div class="angrid2">'+
+    anCard('pg-bar','Change since first test · '+cat[0].toLowerCase(),'Progression or digression','',pgDiverge(items),anTable(['Test','Change'],items.map(function(i){return [i.l,i.v==null?'—':(i.v>=0?'+':'')+i.v+'%'];})),a,'Gold = better, orange = worse. For the 40 and shuttle, faster counts as better.')+
+    anCard('pg-line',M.name+(M.lower?' · lower is better':''),'Every test over time','<div class="anctl">'+mseg+'</div>',pts.length?anLineSvg(pts,{label:M.name,fit:true,fmt:function(v){return M.unit==='s'?v.toFixed(2):String(Math.round(v));},col:'var(--c2)'}):'<p class="note">Not tested yet. Log a result below or ask your HR² coach.</p>',anTable(['Date',M.name,'Source'],ms.map(function(m){return [fmtD(m.at,{month:'short',day:'numeric',year:'numeric'}),fmtMet(mk,m.v),m.ver?'HR² verified':'Self-reported'];})),a)+
+    '</div><div class="angrid2">'+anCard('pg-pie','Every retest, all tests','Test-to-test results','',anDonutSvg([{l:'Improved',v:up},{l:'Held steady',v:held},{l:'Dropped',v:dn}],{label:'Test results',unit:'retests'}),anTable(['Result','Retests'],[['Improved',String(up)],['Held steady',String(held)],['Dropped',String(dn)]]),a,'Held steady = within 0.4%. One drop is not a trend. Two in a row is a conversation.')+'</div></div>';
+}
+function weeksBack(n){var out=[],now=Date.now();for(var i=n;i>=1;i--){var b0=now-i*7*DAY;out.push([b0,b0+7*DAY]);}return out;}
+function cogCharts(c,d,mode){
+  var g=pgState(),a=anState(),fn=first(c.name),seg='<div class="seg anseg-c" role="group" aria-label="Cognitive view">'+[['mind','Mind Gym'],['habits','Daily habits'],['character','Character']].map(function(x){return '<button type="button" data-act="pg" data-k="cog" data-v="'+x[0]+'" aria-pressed="'+(g.cog===x[0])+'">'+x[1]+'</button>';}).join('')+'</div>',body='';
+  if(g.cog==='mind'){var S=(mindOf(d).s||[]).filter(function(s){return s.rt!=null;}),W=weeksBack(16);
+    var pts=W.map(function(w){var ss=S.filter(function(s){return s.at>=w[0]&&s.at<w[1];}),v=ss.length?Math.round(avg(ss.map(function(s){return s.rt;}))):null;return {x:fmtD(w[0]),v:v,tip:'Week of '+fmtD(w[0])+': '+(v==null?'no sessions':'Mind rating '+v+' ('+ss.length+' session'+(ss.length===1?'':'s')+')')};});
+    var now=Date.now(),pil=Object.keys(MPIL).map(function(k){var gs=MGAMES.filter(function(x){return x.p===k;}).map(function(x){return x.id;}),ss=S.filter(function(s){return gs.indexOf(s.g)>=0;}),rec=ss.filter(function(s){return s.at>now-30*DAY;}),old=ss.slice(0,Math.max(1,Math.min(4,ss.length)));var v=rec.length?Math.round(avg(rec.map(function(s){return s.rt;}))):0,o=old.length?Math.round(avg(old.map(function(s){return s.rt;}))):null;return {l:MPIL[k][0],v:v,vl:rec.length?String(v):'—',n:ss.length,tip:MPIL[k][0]+' ('+MPIL[k][1]+'): last 30 days '+(rec.length?v:'no sessions')+(o!=null&&rec.length?', first sessions '+o+' ('+(v-o>=0?'+':'')+(v-o)+')':'')};});
+    body='<div class="angrid2">'+anCard('cg-line','Weekly average · 16 weeks','Mind rating over time','',S.length?anLineSvg(pts,{label:'Mind rating',max:100}):'<p class="note">No Mind Gym sessions yet. Open the Mind tab and play 5 minutes a day.</p>',anTable(['Week of','Rating'],pts.map(function(p){return [p.x,p.v==null?'—':String(p.v)];})),a,'Mind rating 0–100 from Coverage Read, Route Recall, Read & React and the other Mind Gym drills.')+
+      anCard('cg-bar','Last 30 days by skill','Where the mind is growing','',anBarSvg(pil,{label:'Mind rating by skill',max:100}),anTable(['Skill','Last 30 days','Sessions'],pil.map(function(p){return [p.l,p.vl,String(p.n)];})),a)+'</div><div class="angrid2">'+
+      anCard('cg-pie','All sessions','Training mix by skill','',anDonutSvg(pil.map(function(p){return {l:p.l,v:p.n};}),{label:'Sessions by skill',unit:'sessions'}),anTable(['Skill','Sessions'],pil.map(function(p){return [p.l,String(p.n)];})),a)+'</div>';}
+  else if(g.cog==='habits'){var W2=weeksBack(16),goal=planFor(c).days.length;
+    var wp=W2.map(function(w){var n=(d.logs||[]).filter(function(l){return l.at>=w[0]&&l.at<w[1];}).length;return {x:fmtD(w[0]),v:n,tip:'Week of '+fmtD(w[0])+': '+n+' of '+goal+' planned workouts'+(n>=goal?' · goal met':'')};});
+    var full=0,part=0,miss=0,mv=0,fu=0,gr=0;for(var i=0;i<30;i++){var mm=missionOf(d,dkey(Date.now()-i*DAY)),n=[mm.move,mm.fuel,mm.grind].filter(Boolean).length;if(n===3)full++;else if(n)part++;else miss++;if(mm.move)mv++;if(mm.fuel)fu++;if(mm.grind)gr++;}
+    var hb=[{l:'Move',v:mv,vl:mv+' days',tip:'Move (trained or practiced): '+mv+' of 30 days'},{l:'Fuel',v:fu,vl:fu+' days',tip:'Fuel (ate and drank right): '+fu+' of 30 days'},{l:'Grind',v:gr,vl:gr+' days',tip:'Grind (the extra 1%: film, school, mindset): '+gr+' of 30 days'}];
+    body='<div class="angrid2">'+anCard('hb-line','Workouts per week · plan is '+goal,'Doing the plan, week after week','',anLineSvg(wp,{label:'Workouts per week',floor:goal+1}),anTable(['Week of','Workouts'],wp.map(function(p){return [p.x,String(p.v)];})),a,'Weeks at '+goal+' or more = plan completed.')+
+      anCard('hb-bar','Daily mission · last 30 days','Move, fuel, grind','',anBarSvg(hb,{label:'Mission days',max:30}),anTable(['Mission','Days of 30'],hb.map(function(h){return [h.l,String(h.v)];})),a)+'</div><div class="angrid2">'+
+      anCard('hb-pie','Last 30 days','Mission days','',anDonutSvg([{l:'All 3 done',v:full},{l:'Some done',v:part},{l:'Missed',v:miss}],{label:'Mission days',unit:'days'}),anTable(['Day type','Days'],[['All 3 done',String(full)],['Some done',String(part)],['Missed',String(miss)]]),a)+'</div>';}
+  else {var R=(d.character||[]).slice().sort(function(x,y){return x.at-y.at;}),W3=weeksBack(16);
+    var cpts=W3.map(function(w){var rr=R.filter(function(r){return r.at>=w[0]&&r.at<w[1];}),vals=[];rr.forEach(function(r){CHAR_T.forEach(function(t){if(r.r[t[0]])vals.push(r.r[t[0]]);});});var v=vals.length?+avg(vals).toFixed(1):null;return {x:fmtD(w[0]),v:v,tip:'Week of '+fmtD(w[0])+': '+(v==null?'not rated':v+' of 5 ('+rr.map(function(r){return r.by==='parent'?'parent':r.by==='coach'?'coach':'self';}).join(', ')+')')};});
+    var last=R.filter(function(r){return r.by!=='athlete';}).slice(-1)[0]||R.slice(-1)[0],firstR=R[0];
+    var tb=CHAR_T.map(function(t){var v=last?last.r[t[0]]||0:0,o=firstR?firstR.r[t[0]]:null;return {l:t[1],v:v,vl:v?v+' / 5':'—',tip:t[1]+': '+(v?v+' of 5':'not rated')+(o&&v?' · first rating '+o:'')+'. '+t[2]};});
+    var dr=state.chrDraft||{},form='<div class="card chrform"><h3 class="sc">'+(mode==='parent'?'Rate '+esc(fn)+' this week':'Rate yourself this week')+'</h3><p class="note">1 = not yet · 3 = most days · 5 = every day, without being told. Be honest: that\'s how it grows.</p>'+
+      CHAR_T.map(function(t){return '<div class="chrrow"><span><b>'+t[1]+'</b><small>'+esc(t[2])+'</small></span><span class="chrbtns" role="group" aria-label="'+t[1]+'">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-act="chr" data-t="'+t[0]+'" data-v="'+n+'" aria-pressed="'+(dr[t[0]]===n)+'">'+n+'</button>';}).join('')+'</span></div>';}).join('')+
+      '<button type="button" class="btn btn-acc" data-act="chrsave" style="margin-top:10px">Save this week\'s rating</button></div>';
+    body='<div class="angrid2">'+anCard('ch-line','Weekly average · 1–5','Character over time','',R.length?anLineSvg(cpts,{label:'Character rating',min:0,max:5,fmt:function(v){return v.toFixed(1);}}):'<p class="note">No ratings yet. Start with this week below.</p>',anTable(['Week of','Average'],cpts.map(function(p){return [p.x,p.v==null?'—':String(p.v)];})),a)+
+      anCard('ch-bar','Latest '+(last&&last.by==='parent'?'parent':last&&last.by==='coach'?'coach':'')+' rating','Respect, persistence, ambition…','',anBarSvg(tb,{label:'Character traits',max:5}),anTable(['Trait','Rating'],tb.map(function(t){return [t.l,t.vl];})),a)+'</div>'+form;}
+  return '<div class="pgsec"><div class="card-h" style="margin-bottom:6px"><div><div class="eyebrow mono">Cognitive · mind, habits, character</div><h2 class="sc" style="margin-top:4px">Mind: how '+(mode==='parent'?esc(fn)+' is':'you are')+' developing</h2></div>'+seg+'</div>'+body+'</div>';
+}
+function climbRoom(c,d,mode){return '<div class="stack">'+climbCard(c,d,mode)+physCharts(c,d)+cogCharts(c,d,mode)+'</div>';}
+
+/* Family: a few things you need to know + the parent playbook */
+function famKnow(c,d){
+  var fn=first(c.name),out=[],now=Date.now(),cp=climbParts(c,d,now),hist=climbHistory(c,d),prev=hist.length>1?hist[hist.length-2].s:null,G=goalOf(d);
+  if(prev!=null)out.push({t:cp.score>=prev?'win':'push',h:'Climb score '+cp.score+(cp.score>=prev?' (up '+(cp.score-prev)+' this month)':' (down '+(prev-cp.score)+' this month)'),say:cp.score>=prev?'"You\'re '+(100-cp.score)+' points from the top. Keep stacking days."':'"You slipped this month. That\'s information, not an excuse. What are we changing this week?"'});
+  var best=null,worst=null;MET.forEach(function(m){if(m.k==='ht'||m.k==='wing'||m.k==='wt')return;var s=metsAsOf(d,m.k,now);if(s.length<2)return;var tot=pctChange(m,s[0],s[s.length-1]),last=pctChange(m,s[s.length-2],s[s.length-1]);if(tot!=null&&(!best||tot>best.v))best={m:m,v:tot,a:s[0],b:s[s.length-1]};if(last!=null&&last<-0.4&&(!worst||last<worst.v))worst={m:m,v:last,a:s[s.length-2],b:s[s.length-1]};});
+  if(best&&best.v>0)out.push({t:'win',h:'Biggest gain: '+best.m.name.replace(' (1-rep max)','')+' '+fmtMet(best.m.k,best.a.v)+' → '+fmtMet(best.m.k,best.b.v),say:'"I saw your '+best.m.name.replace(' (1-rep max)','').toLowerCase()+' numbers. That\'s the early mornings paying off. I\'m proud of the work."'});
+  if(worst)out.push({t:'push',h:'Dropped on the last test: '+worst.m.name.replace(' (1-rep max)','')+' ('+worst.v+'%)',say:'"One test isn\'t a trend. Sleep, food, effort: which one slipped? Fix it, and we retest."'});
+  var w=weekCount(d),goal=planFor(c).days.length;out.push(w>=goal?{t:'win',h:'Plan done this week: '+w+' of '+goal+' workouts',say:'"You did what you said you would do. That\'s what scholarship athletes do."'}:{t:'push',h:'Behind on the plan: '+w+' of '+goal+' workouts this week',say:'"We agreed on '+goal+'. You\'re at '+w+'. When is the next one? Put it on the calendar now."'});
+  var S=(mindOf(d).s||[]).filter(function(s){return s.rt!=null;}),r30=S.filter(function(s){return s.at>now-30*DAY;}),r60=S.filter(function(s){return s.at<=now-30*DAY&&s.at>now-60*DAY;});
+  if(r30.length&&r60.length){var a1=Math.round(avg(r30.map(function(s){return s.rt;}))),a0=Math.round(avg(r60.map(function(s){return s.rt;})));out.push({t:a1>=a0?'win':'push',h:'Mind rating '+a1+' (was '+a0+' the month before)',say:a1>=a0?'"Your reads are getting faster. Show me a drill tonight."':'"The mind is a muscle too. 5 minutes of Mind Gym before bed, every night this week."'});}
+  else if(!r30.length)out.push({t:'push',h:'No Mind Gym in 30 days',say:'"Five minutes a day. Phone in hand anyway: make it count."'});
+  var R=(d.character||[]).slice(-1)[0];if(R){var lo=CHAR_T.slice().sort(function(x,y){return (R.r[x[0]]||0)-(R.r[y[0]]||0);})[0];if((R.r[lo[0]]||0)>=5)out.push({t:'win',h:'Straight 5s in character on the last rating',say:'"Character is who you are when it\'s hard. Keep raising the bar for the people around you."'});else out.push({t:'push',h:'This week\'s character push: '+lo[1]+' ('+(R.r[lo[0]]||'—')+'/5)',say:CHAR_SAY[lo[0]]});}
+  return '<div class="card fknow"><div class="card-h"><div><div class="eyebrow mono">For '+esc(fn)+'\'s family</div><h2 class="sc" style="margin-top:4px">A few things you need to know</h2></div><span class="chip gold">Goal: '+esc(G.l)+'</span></div><ul class="fklist">'+out.slice(0,6).map(function(x){return '<li class="'+x.t+'"><span class="fkic">'+(x.t==='win'?'▲':'!')+'</span><span><b>'+esc(x.h)+'</b><small>Say it: '+esc(x.say)+'</small></span></li>';}).join('')+'</ul><p class="note">Pulled from '+esc(fn)+'\'s logs, testing, Mind Gym and ratings. See every chart on the Progress tab.</p></div>';
+}
+var CHAR_SAY={respect:'"Respect isn\'t a feeling, it\'s how you act. Eye contact and \'yes sir\' with every coach this week. I\'ll be watching."',persistence:'"You don\'t quit on reps, and you don\'t quit on homework. Finish what you start, every day this week."',ambition:'"Say your goal out loud. Now tell me what you did today to get closer to it."',discipline:'"Phone on the counter at 10, lights out by 10:30. Champions sleep."',camaraderie:'"Find a teammate who\'s struggling this week and pick him or her up. Leaders lift."',integrity:'"Tell the truth even when it costs you. Your name is worth more than any stat."'};
+function famPlaybook(c,d){var fn=first(c.name),G=goalOf(d);
+  var pr=[['Be direct','Say exactly what you see, in one or two sentences. No lectures, no sarcasm. "You skipped Tuesday. That can\'t happen again."'],['Be stern','The standard doesn\'t bend on tired days. Agree on the plan and the consequences ahead of time, then follow through every time.'],['Be encouraging','Praise effort, choices and attitude, not just results. Catch them doing it right, out loud and in front of others.'],['Push them','When they want to stop, ask for one more rep, one more day, one more email to a coach. Comfort is the enemy of '+esc(G.l.toLowerCase())+'.']];
+  return '<div class="card playbook"><div class="eyebrow mono">Parent playbook</div><h2 class="sc" style="margin-top:4px">Push hard. Love harder.</h2><p style="margin-top:6px">'+esc(fn)+' set the goal: <b>'+esc(G.l)+'</b>. Your job is to hold '+esc(fn)+' to the standard '+esc(fn)+' chose, every single day. Kids rise to the level we expect of them. The young men and women who earn scholarships were pushed by someone who believed in them.</p>'+
+    '<div class="pbgrid">'+pr.map(function(x){return '<div class="pbp"><b class="sc">'+x[0]+'</b><p>'+x[1]+'</p></div>';}).join('')+'</div>'+
+    '<h3 class="sc" style="margin-top:14px">Build the person, not just the player</h3><div class="stack" style="gap:8px;margin-top:8px">'+CHAR_T.map(function(t){return '<details class="fam"><summary><span><b>'+t[1]+'</b><small>'+esc(t[2])+'</small></span><span class="chip">Say it</span></summary><p style="margin-top:8px">'+esc(CHAR_SAY[t[0]])+'</p></details>';}).join('')+'</div>'+
+    '<div class="flagban" style="margin-top:14px"><b>Know the line.</b> Push through soreness, boredom and excuses. Stop for sharp or one-spot pain, dizziness, or a big change in sleep, mood or appetite, and tell '+esc(HEAD)+' the same day. Pushing hard works best when '+esc(fn)+' knows you\'re in their corner no matter the score.</div>'+
+    '<p class="note" style="margin-top:10px">Rate '+esc(fn)+'\'s character each week on the Progress tab (Character view). '+esc(HEAD)+' sees the trend too.</p></div>';}
 
 /* ---------- HQ Analytics: line, bar and pie charts by time frame, grade, class and athlete ---------- */
 var AN_RANGES=[['7','7 days'],['30','30 days'],['90','90 days'],['season','Season'],['all','All time']];
@@ -3986,7 +4160,8 @@ function appToday(c,d,mode){
     (nextRm?'<button type="button" class="card" data-act="asec" data-s="recruit" style="text-align:left"><div class="eyebrow">College roadmap · '+(nextRm.g<g?'catch up from '+nextRm.g+'th grade':nextRm.g+'th grade')+'</div><b style="display:block;margin-top:4px">'+esc(nextRm.t)+'</b></button>':'')+'</div>'+
     '<div class="card"><div class="card-h"><h3>Reminders</h3><button type="button" class="linkbtn" data-act="asec" data-s="fuel">Edit</button></div><ul class="list">'+(rem.map(function(r){return '<li><span>'+esc(r.label)+'</span><b class="num">'+esc(r.t)+'</b></li>';}).join('')||'<li class="muted">No reminders set.</li>')+'</ul></div>';
 }
-function appProgress(c,d){
+function appProgress(c,d){return climbRoom(c,d,state.amode==='parent'?'parent':'athlete')+appProgress0(c,d);}
+function appProgress0(c,d){
   var lv=appLevel(appXP(d)), x=appXP(d), pct=lv.next?clamp((x-lv.cur[0])/(lv.next[0]-lv.cur[0]),0,1)*100:100, earned=ABADGES.filter(function(b){return b.ok(d);}).length;
   var tiles=MET.map(function(m){var l=latestMet(d,m.k),f=firstMet(d,m.k),b=bestMet(d,m.k);if(!l)return '<div class="mtile"><span class="q">'+m.name+'</span><span class="v">—</span><span class="note">Not tested yet</span></div>';
     var ch=f&&f!==l?(m.lower?f.v-l.v:l.v-f.v):0, chTxt=ch>0?'<span class="delta up">▲ '+(m.unit==='s'?ch.toFixed(2):Math.round(ch))+' '+m.unit+' better</span>':ch<0?'<span class="delta down">▼ '+(m.unit==='s'?Math.abs(ch).toFixed(2):Math.abs(Math.round(ch)))+' '+m.unit+'</span>':'<span class="delta flat">'+(m.k==='ht'||m.k==='wt'||m.k==='wing'?'Latest':'Baseline')+'</span>';
@@ -4154,7 +4329,7 @@ function renderFamily(){
   else if(tab==='games')body=gameLogCard(sel,d,true);
   else if(tab==='college')body='<div class="card"><p class="muted">This is exactly what college coaches see when '+esc(first(sel.name))+' shares a profile. Sharing settings are in the athlete app under Recruit.</p></div><div class="card">'+recCard(sel)+'</div>';
   else if(tab==='account')body=famAccountTab(acc);
-  else body=famHome(sel,d);
+  else body=famKnow(sel,d)+famHome(sel,d)+famPlaybook(sel,d);
   return '<div class="stack">'+head+switcher+tabs+body+'</div>';
 }
 function famHome(c,d){
@@ -4529,6 +4704,10 @@ document.addEventListener('click',function(e){
   else if(act==='door'){state.door=el.getAttribute('data-k');save();render();var tb=document.getElementById('dt_'+state.door);if(tb)tb.focus();}
   else if(act==='hsecgo'){state.hsec=el.getAttribute('data-s');save();}
   else if(act==='theme'){var cur=document.documentElement.getAttribute('data-theme'),isL=cur?cur==='light':matchMedia('(prefers-color-scheme: light)').matches,nx=isL?'dark':'light';document.documentElement.setAttribute('data-theme',nx);try{localStorage.setItem('hr2-theme',nx);}catch(err){}render();}
+  else if(act==='pg'){var pg=pgState();pg[el.getAttribute('data-k')]=el.getAttribute('data-v');if(el.getAttribute('data-k')==='cat')pg.mk='';state.pg=pg;save();render();}
+  else if(act==='chr'){state.chrDraft=state.chrDraft||{};state.chrDraft[el.getAttribute('data-t')]=+el.getAttribute('data-v');save();render();}
+  else if(act==='chrsave'){var dr=state.chrDraft||{},miss=CHAR_T.filter(function(t){return !dr[t[0]];});if(miss.length){toast('Rate all 6: '+miss.map(function(t){return t[1];}).join(', ')+' still open');return;}var cc2=cliById(state.appWho)||CLIENTS[0],ch=(appDoc(cc2.id).character||[]).slice(-60);ch.push({at:Date.now(),by:state.amode==='parent'?'parent':'athlete',r:dr});appSet(cc2.id,{character:ch});state.chrDraft={};save();render();toast('Character rating saved');}
+  else if(act==='pggoaltx'){var gx=document.getElementById('pg_goaltx'),cc3=cliById(state.appWho)||CLIENTS[0],pf=Object.assign({},appDoc(cc3.id).profile||{});pf.goalText=(gx&&gx.value||'').trim().slice(0,60);appSet(cc3.id,{profile:pf});render();toast('Goal saved');}
   else if(act==='hsec'){state.hsec=el.getAttribute('data-s');save();render();window.scrollTo(0,0);}
   else if(act==='opencl'){openClient(el.getAttribute('data-id'));}
   else if(act==='recview'){openRec(el.getAttribute('data-id'));}
@@ -4715,7 +4894,7 @@ document.addEventListener('submit',function(e){
   addAthlete({first:g('nf_first'),last:g('nf_last'),div:g('nf_div'),band:g('nf_band'),num:g('nf_num'),pos:g('nf_pos'),pod:g('nf_pod'),site:g('nf_site'),guardian:g('nf_g'),contact:g('nf_c')});
   clean('nf_');save();render();toast('Added #'+g('nf_num')+' '+g('nf_first')+' to the roster');
 });
-document.addEventListener('change',function(e){if(e.target&&e.target.matches&&e.target.matches('[data-an]')){anSet(e.target.getAttribute('data-an'),e.target.value);return;}
+document.addEventListener('change',function(e){if(e.target&&e.target.matches&&e.target.matches('[data-pggoal]')){var cg=cliById(state.appWho)||CLIENTS[0],pf2=Object.assign({},appDoc(cg.id).profile||{});pf2.goal=e.target.value;appSet(cg.id,{profile:pf2});render();toast('Goal set: '+goalOf(appDoc(cg.id)).l);return;}if(e.target&&e.target.matches&&e.target.matches('[data-an]')){anSet(e.target.getAttribute('data-an'),e.target.value);return;}
   var t=e.target, p=t.getAttribute&&t.getAttribute('data-pick');
   if(p==='pPick'){state.parentChild=t.value;save();render();}
   if(p==='aPick'){state.athleteChild=t.value;save();render();}
