@@ -771,6 +771,9 @@ button.drchip{cursor:pointer;font-family:var(--f-body)}
 .playbook{border-top:4px solid var(--accent)}
 .pbgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:12px}
 .pbp{background:var(--surface-2);border-radius:12px;padding:12px;border-left:3px solid var(--accent)}.pbp b{font-size:1.15rem}.pbp p{font-size:.88rem;margin-top:4px}
+.lgtbl{min-width:860px}.lgtbl td{white-space:nowrap}.lgtbl td:nth-child(7){white-space:normal;min-width:220px}
+.lgty{display:inline-block;padding:2px 8px;border-radius:99px;font-family:var(--f-mono);font-size:.72rem;font-weight:700;border:1px solid var(--line)}
+.lgty.t-workout{border-color:var(--c1);color:var(--accent-ink)}.lgty.t-test{border-color:var(--c2)}.lgty.t-mind{border-color:var(--c4)}.lgty.t-character{border-color:var(--c3)}
 </style>
 
 <header class="top">
@@ -3288,6 +3291,45 @@ function famPlaybook(c,d){var fn=first(c.name),G=goalOf(d);
     '<div class="flagban" style="margin-top:14px"><b>Know the line.</b> Push through soreness, boredom and excuses. Stop for sharp or one-spot pain, dizziness, or a big change in sleep, mood or appetite, and tell '+esc(HEAD)+' the same day. Pushing hard works best when '+esc(fn)+' knows you\'re in their corner no matter the score.</div>'+
     '<p class="note" style="margin-top:10px">Rate '+esc(fn)+'\'s character each week on the Progress tab (Character view). '+esc(HEAD)+' sees the trend too.</p></div>';}
 
+/* ---------- HQ Data log: one row per athlete action, same shape as a portal activity sheet ---------- */
+var LOG_TYPES=[['workout','Workout'],['test','Test'],['mind','Mind Gym'],['mission','Mission'],['character','Character']];
+function metCat(k){for(var c in PG_CATS){if(PG_CATS[c][1].indexOf(k)>=0)return PG_CATS[c][0];}return 'Body';}
+function whoBy(b){return b==='parent'?'parent':b==='trainer'||b==='coach'?'coach':'athlete';}
+function grpShort(c){var g=TGROUPS.filter(function(x){return x.id===c.grp;})[0];return g?g.name.split(' · ')[0].replace(' Group',''):'1-on-1';}
+function dataLog(c0){var out=[];(c0?[c0]:CLIENTS).forEach(function(c){var d=appDoc(c.id),base={c:c,coach:HEAD,grp:grpShort(c)};
+  (d.logs||[]).forEach(function(l){out.push(Object.assign({at:l.at,type:'workout',cat:planFor(c).name,det:(l.title||'Workout')+' · '+l.done+'/'+l.of+' exercises'+(l.rpe?' · effort '+l.rpe+'/10':''),by:whoBy(l.by)},base));});
+  (d.measures||[]).forEach(function(m){var M=M_(m.k);if(!M)return;out.push(Object.assign({at:m.at,type:'test',cat:metCat(m.k),det:M.name+': '+fmtMet(m.k,m.v)+(m.ver?' · verified':''),by:whoBy(m.by)},base));});
+  (mindOf(d).s||[]).forEach(function(s){var G=MG_(s.g);out.push(Object.assign({at:s.at,type:'mind',cat:G&&MPIL[G.p]?MPIL[G.p][0]:'Mind',det:(G?G.name:s.g)+(s.lv?' · level '+s.lv:'')+(s.rt!=null?' · rating '+s.rt:''),by:whoBy(s.by)},base));});
+  (d.character||[]).forEach(function(r){var v=CHAR_T.map(function(t){return r.r[t[0]]||0;}).filter(Boolean);out.push(Object.assign({at:r.at,type:'character',cat:'Character',det:'Weekly rating · avg '+(v.length?(avg(v)).toFixed(1):'—')+' / 5',by:whoBy(r.by)},base));});
+  Object.keys(d.missions||{}).forEach(function(k){var m=d.missions[k],n=[m.move,m.fuel,m.grind].filter(Boolean).length;if(n)out.push(Object.assign({at:new Date(k+'T20:00:00').getTime(),type:'mission',cat:'Habits',det:'Daily mission '+n+'/3'+(n===3?' · complete':''),by:'athlete'},base));});
+});return out.sort(function(a,b){return b.at-a.at;});}
+function lgState(){var l=state.lg||{};return {t:l.t||'30',ty:l.ty||'all',grp:l.grp||'all',who:l.who||'all',n:l.n||60};}
+function lgSet(k,v){var l=lgState();l[k]=v;if(k!=='n')l.n=60;state.lg=l;save();render();}
+function lgRows(){var l=lgState(),s=Date.now()-(+l.t)*DAY;return dataLog(l.who!=='all'?cliById(l.who):null).filter(function(r){return r.at>=s&&(l.ty==='all'||r.type===l.ty)&&(l.grp==='all'||r.grp===l.grp);});}
+function fmtStamp(t){var d=new Date(t);return dkey(t)+' '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});}
+function lgSheet(rows,sep){var q=function(v){v=String(v==null?'':v);return sep===','&&/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v.replace(/\t|\n/g,' ');};
+  return [['time','coach','group','athlete','number','type','category','detail','entered_by']].concat(rows.map(function(r){return [fmtStamp(r.at),r.coach,r.grp,r.c.name,'#'+r.c.num,r.type,r.cat,r.det,r.by];})).map(function(r){return r.map(q).join(sep);}).join('\n');}
+function renderLogHQ(){
+  var l=lgState(),rows=lgRows(),a=anState(),days=+l.t,now=Date.now();
+  var grps=['1-on-1'].concat(TGROUPS.map(function(g){return g.name.split(' · ')[0].replace(' Group','');}));
+  var fil='<div class="card anfilters"><div class="anfrow"><span class="eyebrow">Time frame</span><div class="seg anseg-c" role="group" aria-label="Time frame">'+[['1','Today'],['7','7 days'],['30','30 days'],['90','90 days']].map(function(o){return '<button type="button" data-act="lg" data-k="t" data-v="'+o[0]+'" aria-pressed="'+(l.t===o[0])+'">'+o[1]+'</button>';}).join('')+'</div></div>'+
+    '<div class="anfrow"><span class="eyebrow">Type</span><div class="seg anseg-c" role="group" aria-label="Type">'+[['all','All']].concat(LOG_TYPES).map(function(o){return '<button type="button" data-act="lg" data-k="ty" data-v="'+o[0]+'" aria-pressed="'+(l.ty===o[0])+'">'+o[1]+'</button>';}).join('')+'</div></div>'+
+    '<div class="anfrow anfsel"><label class="eyebrow" for="lgGrp">Group</label><select id="lgGrp" data-lg="grp"><option value="all">All groups</option>'+grps.map(function(g){return '<option'+(l.grp===g?' selected':'')+'>'+esc(g)+'</option>';}).join('')+'</select><label class="eyebrow" for="lgWho">Athlete</label><select id="lgWho" data-lg="who"><option value="all">All athletes</option>'+CLIENTS.map(function(c){return '<option value="'+c.id+'"'+(l.who===c.id?' selected':'')+'>#'+c.num+' '+esc(c.name)+'</option>';}).join('')+'</select></div></div>';
+  var byT=LOG_TYPES.map(function(t){var n=rows.filter(function(r){return r.type===t[0];}).length;return {l:t[1],v:n,vl:String(n),tip:t[1]+': '+n+' entries'};});
+  var nb=days<=1?24:Math.min(days,30),bs=days<=1?3600000:DAY*Math.max(1,Math.ceil(days/30)),pts=[];
+  for(var i=0;i<nb;i++){var b0=days<=1?new Date().setHours(0,0,0,0)+i*bs:now-(nb-i)*bs,b1=b0+bs,n=rows.filter(function(r){return r.at>=b0&&r.at<b1;}).length;pts.push({x:days<=1?new Date(b0).toLocaleTimeString(undefined,{hour:'numeric'}):fmtD(b0),v:days<=1&&b0>now?null:n,tip:(days<=1?new Date(b0).toLocaleTimeString(undefined,{hour:'numeric'}):fmtD(b0)+(bs>DAY?' +'+(bs/DAY-1)+'d':''))+': '+n+' entries'});}
+  var act=rows.reduce(function(m,r){m[r.c.id]=1;return m;},{}),viaP=rows.filter(function(r){return r.by==='parent';}).length;
+  var kpis='<div class="kpis"><div class="kpi" style="--kc:var(--c1)"><span class="eyebrow">Entries</span><b class="kbig num">'+rows.length+'</b><small>'+(days<=1?'today':'last '+days+' days')+'</small></div><div class="kpi" style="--kc:var(--c2)"><span class="eyebrow">Athletes active</span><b class="kbig num">'+Object.keys(act).length+'/'+(l.who!=='all'?1:CLIENTS.length)+'</b><small>at least one entry</small></div><div class="kpi" style="--kc:var(--c3)"><span class="eyebrow">Entered by parents</span><b class="kbig num">'+viaP+'</b><small>marked so coaches know</small></div><div class="kpi" style="--kc:var(--c4)"><span class="eyebrow">Last entry</span><b class="kbig num" style="font-size:1.5rem">'+(rows[0]?ago(rows[0].at):'—')+'</b><small>'+(rows[0]?esc('#'+rows[0].c.num+' '+rows[0].c.name+' · '+rows[0].type):'nothing yet')+'</small></div></div>';
+  var tbl='<div class="card"><div class="card-h"><div><div class="eyebrow mono">time · coach · group · athlete · type · category</div><h3 class="sc" style="margin-top:4px">Activity log</h3></div><span class="chips"><button type="button" class="btn" data-act="lgcopy">Copy for Sheets</button><button type="button" class="btn" data-act="lgcsv">Download CSV</button></span></div>'+
+    '<div class="tbl-wrap"><table class="antbl lgtbl"><thead><tr><th>Time</th><th>Coach</th><th>Group</th><th>Athlete</th><th>Type</th><th>Category</th><th>Detail</th><th>By</th></tr></thead><tbody>'+
+    (rows.slice(0,l.n).map(function(r){return '<tr class="anrow" data-act="opencl" data-id="'+r.c.id+'" tabindex="0"><td class="num">'+esc(fmtStamp(r.at))+'</td><td>'+esc(r.coach)+'</td><td>'+esc(r.grp)+'</td><td><b>#'+r.c.num+' '+esc(r.c.name)+'</b></td><td><span class="lgty t-'+r.type+'">'+r.type+'</span></td><td>'+esc(r.cat)+'</td><td>'+esc(r.det)+'</td><td>'+r.by+'</td></tr>';}).join('')||'<tr><td colspan="8" class="muted">No entries for these filters.</td></tr>')+'</tbody></table></div>'+
+    (rows.length>l.n?'<button type="button" class="btn" data-act="lg" data-k="n" data-v="'+(l.n+100)+'" style="margin-top:10px">Show 100 more ('+(rows.length-l.n)+' left)</button>':'')+
+    '<p class="note" style="margin-top:8px">Columns match a portal activity sheet: paste with Copy for Sheets into any Google Sheet, or download the CSV. Entries come straight from athletes\' and parents\' app activity.</p></div>';
+  return '<div class="card anhero"><div class="eyebrow mono">HR² HQ · Data log</div><h2 class="sc" style="font-size:clamp(1.6rem,5vw,2.3rem);margin-top:4px">Every rep, on the record</h2><p class="muted" style="margin-top:4px">One row for every workout, test, Mind Gym session, daily mission and character rating, across every athlete.</p></div>'+fil+kpis+
+    '<div class="angrid2">'+anCard('lg-line',days<=1?'By hour · today':'Per '+(bs>DAY?bs/DAY+' days':'day'),'Activity over time','',anLineSvg(pts,{label:'Entries over time',floor:4}),anTable(['When','Entries'],pts.map(function(p){return [p.x,p.v==null?'—':String(p.v)];})),a)+
+    anCard('lg-bar',days<=1?'Today':'Last '+days+' days','Entries by type','',anBarSvg(byT,{label:'Entries by type'}),anTable(['Type','Entries'],byT.map(function(b){return [b.l,b.vl];})),a)+'</div>'+tbl;
+}
+
 /* ---------- HQ Analytics: line, bar and pie charts by time frame, grade, class and athlete ---------- */
 var AN_RANGES=[['7','7 days'],['30','30 days'],['90','90 days'],['season','Season'],['all','All time']];
 var AN_BY=[['grade','Grade level'],['cls','Class'],['grp','Training group'],['prog','Program'],['pos','Position']];
@@ -3489,9 +3531,9 @@ applyTheme();
 /* ---------- HQ: the head instructor's home and business sections ---------- */
 function renderHeadHub(){
   var sec=state.hsec||'hq';
-  var secs=[['hq','HQ'],['data','Analytics'],['camp','Camps'],['pt','Personal'],['group','Groups'],['recruit','Recruiting'],['plans','Plans'],['events','Calendar'],['live','Live Growth'],['mail','Recruit Mail'],['pod','Podcast'],['links','Links & name']];
+  var secs=[['hq','HQ'],['data','Analytics'],['log','Data log'],['camp','Camps'],['pt','Personal'],['group','Groups'],['recruit','Recruiting'],['plans','Plans'],['events','Calendar'],['live','Live Growth'],['mail','Recruit Mail'],['pod','Podcast'],['links','Links & name']];
   var nav='<nav class="hnav" aria-label="HQ sections">'+secs.map(function(s){return '<button type="button" data-act="hsec" data-s="'+s[0]+'" aria-pressed="'+(sec===s[0])+'">'+s[1]+'</button>';}).join('')+'</nav>';
-  var body=sec==='mail'?renderMailHQ():sec==='links'?'<div class="grid2"><div class="stack">'+renderPortalsCard()+'</div></div>':sec==='live'?renderGrowthHQ():sec==='events'?renderEventsHQ():sec==='pod'?renderPodHQ():sec==='data'?renderAnalyticsHQ():sec==='camp'?renderHead():sec==='pt'?renderPT():sec==='group'?renderGroups():sec==='recruit'?renderRecruit():sec==='plans'?renderPlans():renderHQ();
+  var body=sec==='mail'?renderMailHQ():sec==='links'?'<div class="grid2"><div class="stack">'+renderPortalsCard()+'</div></div>':sec==='live'?renderGrowthHQ():sec==='events'?renderEventsHQ():sec==='pod'?renderPodHQ():sec==='data'?renderAnalyticsHQ():sec==='log'?renderLogHQ():sec==='camp'?renderHead():sec==='pt'?renderPT():sec==='group'?renderGroups():sec==='recruit'?renderRecruit():sec==='plans'?renderPlans():renderHQ();
   return '<div class="stack">'+nav+body+'</div>';
 }
 function inboxComposer(){
@@ -4704,6 +4746,9 @@ document.addEventListener('click',function(e){
   else if(act==='door'){state.door=el.getAttribute('data-k');save();render();var tb=document.getElementById('dt_'+state.door);if(tb)tb.focus();}
   else if(act==='hsecgo'){state.hsec=el.getAttribute('data-s');save();}
   else if(act==='theme'){var cur=document.documentElement.getAttribute('data-theme'),isL=cur?cur==='light':matchMedia('(prefers-color-scheme: light)').matches,nx=isL?'dark':'light';document.documentElement.setAttribute('data-theme',nx);try{localStorage.setItem('hr2-theme',nx);}catch(err){}render();}
+  else if(act==='lg'){lgSet(el.getAttribute('data-k'),el.getAttribute('data-k')==='n'?+el.getAttribute('data-v'):el.getAttribute('data-v'));}
+  else if(act==='lgcsv'){try{var lb=new Blob([lgSheet(lgRows(),',')],{type:'text/csv'}),la=document.createElement('a');la.href=URL.createObjectURL(lb);la.download='hr2-data-log.csv';document.body.appendChild(la);la.click();setTimeout(function(){URL.revokeObjectURL(la.href);la.remove();},500);toast('CSV downloaded');}catch(err){toast('Download blocked here. Try from a browser tab.');}}
+  else if(act==='lgcopy'){var tx=lgSheet(lgRows(),'\t');(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(tx):Promise.reject()).then(function(){toast('Copied '+lgRows().length+' rows. Paste into cell A1 of a Google Sheet.');},function(){toast('Copy blocked here. Use Download CSV instead.');});}
   else if(act==='pg'){var pg=pgState();pg[el.getAttribute('data-k')]=el.getAttribute('data-v');if(el.getAttribute('data-k')==='cat')pg.mk='';state.pg=pg;save();render();}
   else if(act==='chr'){state.chrDraft=state.chrDraft||{};state.chrDraft[el.getAttribute('data-t')]=+el.getAttribute('data-v');save();render();}
   else if(act==='chrsave'){var dr=state.chrDraft||{},miss=CHAR_T.filter(function(t){return !dr[t[0]];});if(miss.length){toast('Rate all 6: '+miss.map(function(t){return t[1];}).join(', ')+' still open');return;}var cc2=cliById(state.appWho)||CLIENTS[0],ch=(appDoc(cc2.id).character||[]).slice(-60);ch.push({at:Date.now(),by:state.amode==='parent'?'parent':'athlete',r:dr});appSet(cc2.id,{character:ch});state.chrDraft={};save();render();toast('Character rating saved');}
@@ -4894,7 +4939,7 @@ document.addEventListener('submit',function(e){
   addAthlete({first:g('nf_first'),last:g('nf_last'),div:g('nf_div'),band:g('nf_band'),num:g('nf_num'),pos:g('nf_pos'),pod:g('nf_pod'),site:g('nf_site'),guardian:g('nf_g'),contact:g('nf_c')});
   clean('nf_');save();render();toast('Added #'+g('nf_num')+' '+g('nf_first')+' to the roster');
 });
-document.addEventListener('change',function(e){if(e.target&&e.target.matches&&e.target.matches('[data-pggoal]')){var cg=cliById(state.appWho)||CLIENTS[0],pf2=Object.assign({},appDoc(cg.id).profile||{});pf2.goal=e.target.value;appSet(cg.id,{profile:pf2});render();toast('Goal set: '+goalOf(appDoc(cg.id)).l);return;}if(e.target&&e.target.matches&&e.target.matches('[data-an]')){anSet(e.target.getAttribute('data-an'),e.target.value);return;}
+document.addEventListener('change',function(e){if(e.target&&e.target.matches&&e.target.matches('[data-lg]')){lgSet(e.target.getAttribute('data-lg'),e.target.value);return;}if(e.target&&e.target.matches&&e.target.matches('[data-pggoal]')){var cg=cliById(state.appWho)||CLIENTS[0],pf2=Object.assign({},appDoc(cg.id).profile||{});pf2.goal=e.target.value;appSet(cg.id,{profile:pf2});render();toast('Goal set: '+goalOf(appDoc(cg.id)).l);return;}if(e.target&&e.target.matches&&e.target.matches('[data-an]')){anSet(e.target.getAttribute('data-an'),e.target.value);return;}
   var t=e.target, p=t.getAttribute&&t.getAttribute('data-pick');
   if(p==='pPick'){state.parentChild=t.value;save();render();}
   if(p==='aPick'){state.athleteChild=t.value;save();render();}

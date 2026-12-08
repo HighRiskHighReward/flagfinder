@@ -214,3 +214,11 @@ Theme borrowed from the coach's film-room science portals (layout and feel only;
 - **Family Today:** "A few things you need to know" (data-driven, each with a "say it" line) and the **Parent playbook** (be direct, be stern, be encouraging, push; character pillars; a clear line on pain and burnout).
 - Demo data adds fictional Mind Gym history, weekly character ratings and older daily missions (separate RNGs).
 - Test: `scratchpad/climb.cjs`.
+
+## Round 18: HQ Data log
+
+- New HQ section **Data log**: one row per athlete action (workout, test, Mind Gym session, daily mission, character rating) in the same column shape as a portal activity sheet: `time · coach · group · athlete · number · type · category · detail · entered_by`.
+- Filters: today / 7 / 30 / 90 days, type, group, athlete. KPIs (entries, active athletes, parent-entered, last entry), activity-over-time line, entries-by-type bar, paged table (rows open the athlete).
+- **Copy for Sheets** (tab-separated, paste into A1) and **Download CSV**.
+- Built from the shape of the coach's science-portal log export only; no rows or student information from it were used.
+- Test: `scratchpad/lg.cjs`.
