@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Poppins:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=JetBrains+Mono:wght@500;700&family=Poppins:wght@400;500;600;700;800&family=Saira+Condensed:wght@600;700;800&display=swap">
 <style>
 /* Layout: black HR² header band like hrx2performance.com; one column on phones, two-column dashboard from 900px.
    Brand: black sections, gold accents (#D4C618 / #C7B426 / #E6DB49), bronze #B47D2C, Audiowide display + Poppins body. */
@@ -648,6 +648,83 @@ body.locked .roles{display:none}
 .builds{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));margin-top:6px}
 .partnercard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;text-align:left;width:100%;background:linear-gradient(135deg,#1c1b17,#0b0b0a);border:1px solid #3B3A33;color:#F1F0EA}
 .partnercard b{display:block;font-size:1.1rem;margin-top:2px}.partnercard small{display:block;color:#B9B6AA}
+/* ---- Data room + front doors (Nighthawk-style film room, HR² gold) ---- */
+:root{--c1:#B8941F;--c2:#338ced;--c3:#e76624;--c4:#9887ef;--f-cond:"Saira Condensed","Arial Narrow",system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme="light"]{--c1:#A88400;--c2:#257de0;--c3:#f47230;--c4:#6a4ce2}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--c1:#A88400;--c2:#257de0;--c3:#f47230;--c4:#6a4ce2}}
+.eyebrow{font-family:var(--f-mono);letter-spacing:.12em}
+.sc{font-family:var(--f-cond);font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.mono{font-family:var(--f-mono)}
+.anhero{background:radial-gradient(120% 140% at 100% 0%,rgba(212,178,40,.16),transparent 55%),var(--surface);border-left:4px solid var(--accent)}
+.anfilters{display:grid;gap:10px;padding:14px}
+.anfrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.anfrow>.eyebrow{min-width:84px}
+.anfsel select{min-width:0;flex:1 1 160px;max-width:280px}
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
+.kpi{display:grid;gap:3px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--kc);border-radius:12px;padding:12px 14px}
+.kbig{font-family:var(--f-cond);font-size:2.1rem;font-weight:800;line-height:1}
+.kpi small{color:var(--muted);font-size:.78rem}
+.angrid2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.ancard .card-h{align-items:flex-start}
+.anctl{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
+.anctl select{max-width:220px}
+.anseg-c button{padding:6px 10px;font-size:.8rem}
+.anchart{position:relative}
+.ansvg{display:block;width:100%;height:auto;max-height:340px;overflow:visible}
+.angrid{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+.anbase{stroke:var(--muted);stroke-width:1;opacity:.6}
+.anax{fill:var(--muted);font-size:9.5px;font-family:var(--f-body)}
+.anlbl{fill:var(--fg);font-size:11px;font-family:var(--f-body);font-weight:600}
+.anval{fill:var(--fg);font-size:11px;font-family:var(--f-body);font-weight:700}
+.antrack{fill:var(--surface-2)}
+.ancenter{fill:var(--fg);font-size:26px;font-weight:800;font-family:var(--f-cond)}
+.anhit{fill:transparent;cursor:crosshair;outline:none}
+.anhit:focus-visible,.anhit.on{fill:rgba(212,198,24,.10)}
+.anseg{cursor:pointer;outline:none;transition:opacity .15s}
+.anseg:focus-visible,.anseg.on{opacity:.82;stroke:var(--fg)}
+.andonut{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:16px;align-items:center}
+.anleg{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.anleg li{display:grid;grid-template-columns:14px 1fr auto auto;gap:8px;align-items:center;font-size:.88rem}
+.anleg small{color:var(--muted);min-width:34px;text-align:right}
+.answ{width:12px;height:12px;border-radius:3px}
+.antip{position:fixed;z-index:80;pointer-events:none;background:var(--fg);color:var(--bg);font-size:.8rem;font-weight:600;padding:6px 10px;border-radius:8px;box-shadow:var(--shadow);max-width:260px}
+.antbl td small,.antbl th small{display:block;color:var(--muted);font-weight:500;font-size:.75rem}
+.anroster .angrp th{background:var(--surface-2);text-align:left;font-family:var(--f-cond);font-size:1rem;text-transform:uppercase;letter-spacing:.04em;padding:8px 10px;border-left:3px solid var(--accent)}
+.anroster .angrp th small{display:inline;margin-left:8px;font-family:var(--f-body);text-transform:none;letter-spacing:0}
+.anroster{min-width:660px}.anroster td:first-child{white-space:nowrap}.anrow{cursor:pointer}.anrow:hover td,.anrow:focus-visible td{background:rgba(212,198,24,.06)}
+.anth{background:none;border:0;padding:0;font:inherit;color:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.antbl .up{color:var(--gA);font-weight:700}.antbl .dn{color:var(--gD);font-weight:700}
+@media (max-width:480px){.andonut{grid-template-columns:1fr}.andonut svg{max-width:180px;margin:0 auto}.anfrow>.eyebrow{min-width:0;width:100%}}
+.doors{position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line);min-height:min(86vh,760px);isolation:isolate;color:var(--fg)}
+#doorsCv{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.drin{position:relative;padding:clamp(14px,3vw,28px);display:grid;gap:18px;min-height:inherit;align-content:start}
+.drtop{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.drtop .drchip:first-child{margin-right:auto}
+.drchip{background:color-mix(in srgb,var(--surface) 55%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));color:var(--fg);border-radius:999px;padding:7px 12px;font-size:.74rem;font-weight:700;letter-spacing:.08em}
+button.drchip{cursor:pointer;font-family:var(--f-body)}
+.drgrid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center;padding-top:clamp(8px,4vh,48px)}
+.drkick{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink)}
+.drhero h1{font-size:clamp(3rem,13vw,6.2rem);margin:10px 0 12px}
+.drhero h1 span{color:var(--accent);text-shadow:0 0 28px rgba(212,178,40,.35)}
+.drhero p{max-width:46ch;color:var(--fg);opacity:.86}
+.drstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.drstats div{background:color-mix(in srgb,var(--surface) 55%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:10px}
+.drstats b{display:block;font-family:var(--f-cond);font-size:1.7rem;line-height:1}
+.drstats span{font-size:.7rem;color:var(--muted)}
+.drdemo{margin-top:12px;font-size:.78rem;color:var(--muted)}
+.drpanel{background:color-mix(in srgb,var(--surface) 62%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.drtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:color-mix(in srgb,var(--bg) 60%,transparent);border-radius:12px;padding:4px}
+.drtabs button{border:0;background:none;border-radius:9px;padding:10px 4px;font-family:var(--f-cond);font-weight:800;font-size:1rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);cursor:pointer;min-height:44px}
+.drtabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+.drpane{padding:16px 6px 6px}
+.drpane h2{font-size:clamp(1.8rem,6vw,2.4rem);margin:6px 0 8px}
+.drpane ul{margin:12px 0 14px;padding:0;list-style:none;display:grid;gap:8px}
+.drpane li{padding-left:22px;position:relative}
+.drpane li:before{content:"";position:absolute;left:4px;top:.5em;width:8px;height:8px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
+.drgo{display:flex;justify-content:center;width:100%;text-decoration:none;min-height:48px;align-items:center;font-size:1rem;margin-top:6px}
+.drmore{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+.drlink{color:var(--accent-ink);font-weight:700;text-decoration:none}
+@media (max-width:480px){.drstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 <header class="top">
@@ -657,6 +734,7 @@ body.locked .roles{display:none}
       <div><b>HIGH RISK HIGH REWARD</b><span>Sports Performance &amp; Fitness · Camp</span></div>
     </div>
     <nav class="roles" aria-label="Portal">
+      <a href="#portals" data-role="portals">Portals</a>
       <a href="#head" data-role="head">Head</a>
       <a href="#coach" data-role="coach">Coach</a>
       <a href="#parent" data-role="parent">Parent</a>
@@ -691,7 +769,7 @@ var SITES={prosper:{name:'Prosper Rec Center',short:'Prosper'},plano:{name:'Plan
 var GROUPS={'8-9':'Rookies 8–9','10-11':'Juniors 10–11'};
 var DIVS={boys:'Boys',girls:'Girls'};
 var POS={QB:'Quarterback',RB:'Running Back',WR:'Wide Receiver',TE:'Tight End',OL:'Offensive Line',DL:'Defensive Line',LB:'Linebacker',DB:'Defensive Back',C:'Center (flag)',RUSH:'Rusher (flag)',ATH:'Athlete (any)'};
-var HEAD='Coach Niko';
+var HEAD='Coach Thomas';
 var TRAINERS=['Coach Ray','Coach Dee','Coach Mo'];
 var COACHES=TRAINERS.concat([HEAD]);
 // Pods = pinnie colors. A trainer runs each pod, so a kid is "#22 in red" on the field.
@@ -2956,15 +3034,16 @@ function demoApp(c){
   var lineman=c.pos==='OL', big=c.pos==='LB'||lineman;
   var base={ht:66+Math.round(g*5+R()*4+(big?3:0)),wt:Math.round(130+g*45+R()*20+(lineman?70:big?30:0)),wing:0,dash40:+(5.35-g*0.5-R()*0.2+(lineman?0.5:0)).toFixed(2),shuttle:+(4.85-g*0.35-R()*0.15+(lineman?0.35:0)).toFixed(2),vert:Math.round(20+g*8+R()*4-(lineman?4:0)),broad:Math.round(88+g*16+R()*8-(lineman?8:0)),bench:Math.round(95+g*90+R()*20+(lineman?60:0)),squat:Math.round(135+g*120+R()*30+(lineman?80:0))};
   base.wing=base.ht+Math.round(1+R()*3);
-  var measures=[];
+  var measures=[],RH=rng(c.num*131+c.cls*7);
   ['ht','wt','wing','dash40','shuttle','vert','broad','bench','squat'].forEach(function(k){
     var m=M_(k),v=base[k];
     var old=k==='ht'||k==='wing'?v:(m.lower?+(v+0.12+R()*0.08).toFixed(2):Math.round(v*0.93));
     measures.push({k:k,v:old,at:now-70*day,by:'trainer',ver:true});
-    if(k!=='ht'&&k!=='wing')measures.push({k:k,v:v,at:now-6*day,by:k==='wt'?'athlete':'trainer',ver:k!=='wt'});
+    if(k!=='ht'&&k!=='wing'){[52,36,20].forEach(function(dd,ii){var f=(ii+1)/4+(RH()-.5)*.12,x=old+(v-old)*f,lo=Math.min(old,v),hi=Math.max(old,v);x=Math.max(lo,Math.min(hi,x));measures.push({k:k,v:m.lower?+x.toFixed(2):Math.round(x),at:now-dd*day,by:'trainer',ver:true});});measures.push({k:k,v:v,at:now-6*day,by:k==='wt'?'athlete':'trainer',ver:k!=='wt'});}
   });
   var gpa=+(3.0+R()*0.9).toFixed(2);
   var logs=[];for(var i=1;i<=9;i++){if(R()<0.75)logs.push({at:now-i*2*day,title:'Workout',done:5+Math.floor(R()*3),of:7,rpe:6+Math.floor(R()*3)});}
+  for(var h=10;h<=70;h++){if(RH()<Math.min(.8,.3+.45*(1-h/70)*(g+.5)))logs.push({at:now-h*2*day-Math.floor(RH()*day*.5),title:'Workout',done:Math.min(7,3+Math.floor(RH()*3+(1-h/70)*2)),of:7,rpe:5+Math.floor(RH()*4)});}
   var schools=[['Texas Tech University','FBS','Researching'],['Southern Arkansas University','D2','Contacted'],['Southern Illinois University','FCS','Camp'],['University of Texas at Austin','FBS','Researching'],['University of Alabama','FBS','Researching'],['Abilene Christian University','FCS','Contacted']];
   var targets=schools.filter(function(){return R()<0.6;}).map(function(s,i){return {id:'t'+i,name:s[0],div:s[1],st:s[2]};});
   var missions={};for(var j=1;j<=9;j++){if(j<=3||R()<0.75)missions[dkey(now-j*day)]={move:true,fuel:true,grind:j<=3||R()<0.85};}
@@ -3035,12 +3114,210 @@ function recText(c){
   return L.join('\n');
 }
 
+/* ---------- HQ Analytics: line, bar and pie charts by time frame, grade, class and athlete ---------- */
+var AN_RANGES=[['7','7 days'],['30','30 days'],['90','90 days'],['season','Season'],['all','All time']];
+var AN_BY=[['grade','Grade level'],['cls','Class'],['grp','Training group'],['prog','Program'],['pos','Position']];
+var AN_MET=['dash40','shuttle','vert','broad','bench','squat','wt'];
+var AN_POS=['QB','RB','WR','TE','OL','DL','LB','DB','ATH'];
+var DAY=86400000;
+function anState(){var a=state.an||{};return {t:a.t||'30',by:a.by||'grade',g:a.g||'all',who:a.who||'all',lm:a.lm||'w',bm:a.bm||'c',dm:a.dm||'prog',mk:a.mk||'dash40',pa:a.pa||'',sort:a.sort||'name',dir:a.dir||1,tv:a.tv||{}};}
+function anSet(k,v){var a=anState();a[k]=v;state.an=a;save();render();}
+function ordinal(n){var s=n%100;return n+(s>10&&s<14?'th':n%10===1?'st':n%10===2?'nd':n%10===3?'rd':'th');}
+function anStart(t){var now=Date.now();if(t==='season'){var d=new Date(),y=d.getMonth()>=7?d.getFullYear():d.getFullYear()-1;return new Date(y,7,1).getTime();}
+  if(t==='all'){var m=now-7*DAY;CLIENTS.forEach(function(c){(appDoc(c.id).logs||[]).forEach(function(l){if(l.at<m)m=l.at;});});return m-DAY;}return now-(+t)*DAY;}
+function anRangeLbl(t){return t==='season'?'since Aug 1':t==='all'?'all time':'last '+t+' days';}
+function progOf(c){var p=c.prog.indexOf('pt')>=0,g=c.prog.indexOf('group')>=0;return p&&g?'Both':p?'Personal':'Group';}
+function anKey(c,by){
+  if(by==='grade'){var g=gradeOf(c);return {k:g,l:ordinal(g)+' grade'};}
+  if(by==='cls')return {k:c.cls,l:'Class of '+c.cls};
+  if(by==='grp'){var gi=-1;TGROUPS.forEach(function(g,i){if(g.id===c.grp)gi=i;});return gi<0?{k:99,l:'1-on-1 only'}:{k:gi,l:TGROUPS[gi].name};}
+  if(by==='prog'){var p=progOf(c);return {k:['Personal','Group','Both'].indexOf(p),l:p==='Both'?'Personal + group':p==='Personal'?'Personal training':'Group training'};}
+  var pi=AN_POS.indexOf(c.pos);return {k:pi<0?50:pi,l:POS[c.pos]||c.pos};
+}
+function anPool(a){return CLIENTS.filter(function(c){return (a.g==='all'||String(gradeOf(c))===a.g)&&(a.who==='all'||c.id===a.who);});}
+function anLogs(c,s,e){return (appDoc(c.id).logs||[]).filter(function(l){return l.at>=s&&l.at<e;});}
+function anStat(c,s,e){var d=appDoc(c.id),L=anLogs(c,s,e),dn=0,of=0;L.forEach(function(l){dn+=+l.done||0;of+=+l.of||0;});
+  var f40=null,l40=null;(d.measures||[]).forEach(function(m){if(m.k==='dash40'){if(!f40||m.at<f40.at)f40=m;if(!l40||m.at>l40.at)l40=m;}});
+  var ver=(d.measures||[]).filter(function(m){return m.ver&&m.at>=s&&m.at<e;}).length;
+  return {c:c,n:L.length,comp:of?Math.round(dn/of*100):null,prof:completeness(d).pct,ver:ver,l40:l40,d40:f40&&l40&&f40!==l40?+(l40.v-f40.v).toFixed(2):null,wk:weekCount(d),goal:planFor(c).days.length};}
+function anGroups(rows,by){var m={};rows.forEach(function(r){var k=anKey(r.c,by);if(!m[k.l])m[k.l]={k:k.k,l:k.l,rows:[]};m[k.l].rows.push(r);});return Object.keys(m).map(function(x){return m[x];}).sort(function(a,b){return a.k-b.k;});}
+function niceMax(v){if(!(v>0))return 1;var p=Math.pow(10,Math.floor(Math.log10(v))),n=v/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p;}
+function fmtD(t,o){return new Date(t).toLocaleDateString(undefined,o||{month:'short',day:'numeric'});}
+
+/* Charts: hand-built SVG, one axis, thin marks, hover and keyboard tooltips (data-tip) */
+function anLineSvg(pts,o){
+  o=o||{};var W=360,H=196,L=34,R=12,T=14,B=28,pw=W-L-R,ph=H-T-B,vals=pts.map(function(p){return p.v;}).filter(function(v){return v!=null;});
+  var lo=o.min!=null?o.min:0,hi=o.max!=null?o.max:niceMax(Math.max.apply(null,vals.concat([o.floor||1])));
+  if(o.fit&&vals.length){var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),pad=(mx-mn)*.25||Math.abs(mx)*.05||1;lo=mn-pad;hi=mx+pad;}
+  var X=function(i){return L+(pts.length<2?pw/2:i*pw/(pts.length-1));},Y=function(v){return T+ph-(v-lo)/(hi-lo||1)*ph;};
+  var g='',i,yt=4;for(i=0;i<=yt;i++){var v=lo+(hi-lo)*i/yt,y=Y(v);g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" class="angrid"/><text x="'+(L-6)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="end" class="anax">'+(o.fmt?o.fmt(v):Math.round(v))+'</text>';}
+  var step=Math.max(1,Math.ceil(pts.length/5));pts.forEach(function(p,j){if(j%step===0)g+='<text x="'+X(j).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" class="anax">'+esc(p.x)+'</text>';});
+  var segs=[],cur=[];pts.forEach(function(p,j){if(p.v==null){if(cur.length)segs.push(cur);cur=[];}else cur.push([X(j),Y(p.v)]);});if(cur.length)segs.push(cur);
+  var col=o.col||'var(--c1)',path='',area='';segs.forEach(function(s){path+='M'+s.map(function(q){return q[0].toFixed(1)+' '+q[1].toFixed(1);}).join('L');if(s.length>1)area+='M'+s[0][0].toFixed(1)+' '+(T+ph)+'L'+s.map(function(q){return q[0].toFixed(1)+' '+q[1].toFixed(1);}).join('L')+'L'+s[s.length-1][0].toFixed(1)+' '+(T+ph)+'Z';});
+  var dots=pts.map(function(p,j){return p.v==null?'':'<circle cx="'+X(j).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="'+(pts.length>16?3:4)+'" fill="'+col+'" stroke="var(--surface)" stroke-width="2"/>';}).join('');
+  var hw=pts.length<2?pw:pw/(pts.length-1),hits=pts.map(function(p,j){return '<rect class="anhit" x="'+(X(j)-hw/2).toFixed(1)+'" y="'+T+'" width="'+hw.toFixed(1)+'" height="'+ph+'" tabindex="0" role="img" aria-label="'+esc(p.tip)+'" data-tip="'+esc(p.tip)+'"/>';}).join('');
+  return '<svg class="ansvg" viewBox="0 0 '+W+' '+H+'" role="group" aria-label="'+esc(o.label||'Line chart')+'">'+g+'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(T+ph)+'" y2="'+(T+ph)+'" class="anbase"/><path d="'+area+'" fill="'+col+'" opacity=".12"/><path d="'+path+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'+dots+hits+'</svg>';
+}
+function anBarSvg(items,o){
+  o=o||{};var W=360,LW=110,R=44,rowH=30,T=6,H=T+items.length*rowH+4,pw=W-LW-R,mx=o.max||niceMax(Math.max.apply(null,items.map(function(i){return i.v||0;}).concat([1])));
+  var b=items.map(function(it,j){var y=T+j*rowH,w=Math.max(it.v?4:0,(it.v||0)/mx*pw),lbl=it.l.length>17?it.l.slice(0,16)+'…':it.l;
+    return '<text x="'+(LW-8)+'" y="'+(y+rowH/2+4)+'" text-anchor="end" class="anlbl">'+esc(lbl)+'</text><rect x="'+LW+'" y="'+(y+6)+'" width="'+pw+'" height="'+(rowH-12)+'" rx="4" class="antrack"/>'+
+      (w?'<path d="M'+LW+' '+(y+6)+'h'+(w-4).toFixed(1)+'a4 4 0 0 1 4 4v'+(rowH-20)+'a4 4 0 0 1 -4 4h-'+(w-4).toFixed(1)+'z" fill="'+(it.col||'var(--c1)')+'"/>':'')+
+      '<text x="'+(LW+w+6).toFixed(1)+'" y="'+(y+rowH/2+4)+'" class="anval">'+esc(it.vl)+'</text><rect class="anhit" x="0" y="'+y+'" width="'+W+'" height="'+rowH+'" tabindex="0" role="img" aria-label="'+esc(it.tip)+'" data-tip="'+esc(it.tip)+'"/>';}).join('');
+  return '<svg class="ansvg" viewBox="0 0 '+W+' '+H+'" role="group" aria-label="'+esc(o.label||'Bar chart')+'">'+b+'</svg>';
+}
+function anDonutSvg(segs,o){
+  o=o||{};var tot=segs.reduce(function(s,x){return s+x.v;},0),cx=80,cy=80,r=62,ri=40,a0=-Math.PI/2,out='';
+  if(!tot)return '<p class="note">No data in this range.</p>';
+  segs.forEach(function(s,i){if(!s.v)return;var a1=a0+s.v/tot*Math.PI*2,big=a1-a0>Math.PI?1:0;
+    var p=s.v===tot?'M'+cx+' '+(cy-r)+'A'+r+' '+r+' 0 1 1 '+(cx-.01)+' '+(cy-r)+'L'+(cx-.01)+' '+(cy-ri)+'A'+ri+' '+ri+' 0 1 0 '+cx+' '+(cy-ri)+'Z':
+      'M'+(cx+r*Math.cos(a0)).toFixed(2)+' '+(cy+r*Math.sin(a0)).toFixed(2)+'A'+r+' '+r+' 0 '+big+' 1 '+(cx+r*Math.cos(a1)).toFixed(2)+' '+(cy+r*Math.sin(a1)).toFixed(2)+'L'+(cx+ri*Math.cos(a1)).toFixed(2)+' '+(cy+ri*Math.sin(a1)).toFixed(2)+'A'+ri+' '+ri+' 0 '+big+' 0 '+(cx+ri*Math.cos(a0)).toFixed(2)+' '+(cy+ri*Math.sin(a0)).toFixed(2)+'Z';
+    var tip=s.l+': '+s.v+' ('+Math.round(s.v/tot*100)+'%)';
+    out+='<path d="'+p+'" fill="var(--c'+(i+1)+')" stroke="var(--surface)" stroke-width="2" class="anseg" tabindex="0" role="img" aria-label="'+esc(tip)+'" data-tip="'+esc(tip)+'"/>';a0=a1;});
+  var leg=segs.map(function(s,i){return '<li><span class="answ" style="background:var(--c'+(i+1)+')"></span><span>'+esc(s.l)+'</span><b class="num">'+s.v+'</b><small>'+Math.round(s.v/tot*100)+'%</small></li>';}).join('');
+  return '<div class="andonut"><svg viewBox="0 0 160 160" class="ansvg" role="group" aria-label="'+esc(o.label||'Pie chart')+'">'+out+'<text x="80" y="80" text-anchor="middle" class="ancenter">'+tot+'</text><text x="80" y="97" text-anchor="middle" class="anax">'+esc(o.unit||'total')+'</text></svg><ul class="anleg">'+leg+'</ul></div>';
+}
+function anTable(head,rows){return '<div class="tbl-wrap"><table class="antbl"><thead><tr>'+head.map(function(h){return '<th>'+esc(h)+'</th>';}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';}
+function anCard(id,eyebrow,title,ctrl,chart,tbl,a,note){var tv=!!a.tv[id];
+  return '<div class="card ancard"><div class="card-h"><div><div class="eyebrow">'+eyebrow+'</div><h3 class="sc" style="margin-top:4px">'+title+'</h3></div><button type="button" class="mini" data-act="antv" data-c="'+id+'" aria-pressed="'+tv+'">'+(tv?'Chart':'Table')+'</button></div>'+(ctrl||'')+'<div class="anchart">'+(tv?tbl:chart)+'</div>'+(note?'<p class="note" style="margin-top:8px">'+note+'</p>':'')+'</div>';}
+function anSeg(k,cur,opts,lbl){return '<div class="seg anseg-c" role="group" aria-label="'+esc(lbl)+'">'+opts.map(function(o){return '<button type="button" data-act="an" data-k="'+k+'" data-v="'+o[0]+'" aria-pressed="'+(cur===o[0])+'">'+o[1]+'</button>';}).join('')+'</div>';}
+
+function renderAnalyticsHQ(){
+  var a=anState(),now=Date.now(),s=anStart(a.t),span=now-s,pool=anPool(a),rows=pool.map(function(c){return anStat(c,s,now);});
+  var prevOK=a.t!=='all'&&a.t!=='season',prev=prevOK?pool.map(function(c){return anStat(c,s-span,s);}):[];
+  var sum=function(r,k){return r.reduce(function(x,y){return x+(y[k]||0);},0);};
+  var compOf=function(){var dn=0,of=0;pool.forEach(function(c){anLogs(c,s,now).forEach(function(l){dn+=+l.done||0;of+=+l.of||0;});});return of?Math.round(dn/of*100):null;};
+  var nW=sum(rows,'n'),pW=sum(prev,'n'),comp=compOf(),act=rows.filter(function(r){return r.n>0;}).length,ver=sum(rows,'ver'),prof=Math.round(avg(rows.map(function(r){return r.prof;}))||0);
+  var delta=prevOK&&pW?Math.round((nW-pW)/pW*100):null;
+  var grades=CLIENTS.map(gradeOf).filter(function(v,i,x){return x.indexOf(v)===i;}).sort(function(x,y){return x-y;});
+  var gopts=[['all','All grades']].concat(grades.map(function(g){return [String(g),ordinal(g)];}));
+  var whoOpts='<option value="all">All athletes ('+CLIENTS.filter(function(c){return a.g==='all'||String(gradeOf(c))===a.g;}).length+')</option>'+CLIENTS.slice().sort(function(x,y){return gradeOf(x)-gradeOf(y)||x.num-y.num;}).filter(function(c){return a.g==='all'||String(gradeOf(c))===a.g;}).map(function(c){return '<option value="'+c.id+'"'+(a.who===c.id?' selected':'')+'>#'+c.num+' '+esc(c.name)+' · '+ordinal(gradeOf(c))+'</option>';}).join('');
+  var filters='<div class="card anfilters"><div class="anfrow"><span class="eyebrow">Time frame</span>'+anSeg('t',a.t,AN_RANGES,'Time frame')+'</div>'+
+    '<div class="anfrow"><span class="eyebrow">Grade</span>'+anSeg('g',a.g,gopts,'Grade level')+'</div>'+
+    '<div class="anfrow anfsel"><label class="eyebrow" for="anWho">Athlete</label><select id="anWho" data-an="who">'+whoOpts+'</select><label class="eyebrow" for="anBy">Organize by</label><select id="anBy" data-an="by">'+AN_BY.map(function(b){return '<option value="'+b[0]+'"'+(a.by===b[0]?' selected':'')+'>'+b[1]+'</option>';}).join('')+'</select></div></div>';
+  var kpi=function(col,lbl,big,sub){return '<div class="kpi" style="--kc:'+col+'"><span class="eyebrow">'+lbl+'</span><b class="kbig num">'+big+'</b><small>'+sub+'</small></div>';};
+  var kpis='<div class="kpis">'+kpi('var(--c1)','Workouts logged',nW,delta==null?anRangeLbl(a.t):(delta>=0?'▲ ':'▼ ')+Math.abs(delta)+'% vs previous '+a.t+' days')+
+    kpi('var(--c2)','Avg completion',comp==null?'—':comp+'%','exercises finished per workout')+
+    kpi('var(--c3)','Active athletes',act+'/'+pool.length,'logged at least one workout')+
+    kpi('var(--c4)','Verified tests',ver,'HR²-verified measurements · '+anRangeLbl(a.t))+
+    kpi('var(--accent)','Recruiting profile',prof+'%','average profile complete')+'</div>';
+
+  /* Line: workouts or completion over time */
+  var daily=a.t==='7',bs=daily?DAY:7*DAY,nb=Math.max(2,Math.ceil(span/bs)),pts=[];
+  for(var i=0;i<nb;i++){var b0=now-(nb-i)*bs,b1=b0+bs,n=0,dn=0,of=0,ath={};pool.forEach(function(c){anLogs(c,Math.max(b0,s),b1).forEach(function(l){n++;dn+=+l.done||0;of+=+l.of||0;ath[c.id]=1;});});
+    var v=a.lm==='w'?n:a.lm==='a'?Object.keys(ath).length:(of?Math.round(dn/of*100):null),lbl=daily?fmtD(b1-1,{weekday:'short'}):fmtD(b0);
+    pts.push({x:lbl,v:v,tip:(daily?fmtD(b1-1,{weekday:'long',month:'short',day:'numeric'}):'Week of '+fmtD(b0))+': '+(v==null?'no workouts':a.lm==='w'?v+' workout'+(v===1?'':'s'):a.lm==='a'?v+' active athlete'+(v===1?'':'s'):v+'% completion')});}
+  var lineCtl='<div class="anctl">'+anSeg('lm',a.lm,[['w','Workouts'],['c','Completion %'],['a','Active athletes']],'Line metric')+'</div>';
+  var line=anCard('line',(daily?'Daily':'Weekly')+' · '+anRangeLbl(a.t),'Training over time',lineCtl,anLineSvg(pts,{label:'Training over time',max:a.lm==='c'?100:null,fmt:a.lm==='c'?function(v){return Math.round(v)+'%';}:null,floor:a.lm==='a'?pool.length:4}),
+    anTable([daily?'Day':'Week of',a.lm==='w'?'Workouts':a.lm==='a'?'Active athletes':'Completion'],pts.map(function(p){return [p.x,p.v==null?'—':a.lm==='c'?p.v+'%':String(p.v)];})),a);
+
+  /* Bar: compare groups (grade, class, group, program, position) */
+  var grp=anGroups(rows,a.by),byL=AN_BY.filter(function(b){return b[0]===a.by;})[0][1];
+  var bitems=grp.map(function(G){var r=G.rows,v,vl;
+    if(a.bm==='c'){var dn=0,of=0;r.forEach(function(x){anLogs(x.c,s,now).forEach(function(l){dn+=+l.done||0;of+=+l.of||0;});});v=of?Math.round(dn/of*100):0;vl=of?v+'%':'—';}
+    else if(a.bm==='w'){v=+(sum(r,'n')/r.length).toFixed(1);vl=String(v);}
+    else {v=Math.round(avg(r.map(function(x){return x.prof;})));vl=v+'%';}
+    return {l:G.l,v:v,vl:vl,tip:G.l+' · '+r.length+' athlete'+(r.length===1?'':'s')+': '+vl+(a.bm==='c'?' completion':a.bm==='w'?' workouts per athlete':' profile complete')};});
+  var barCtl='<div class="anctl">'+anSeg('bm',a.bm,[['c','Completion %'],['w','Workouts / athlete'],['p','Profile %']],'Bar metric')+'</div>';
+  var bar=anCard('bar','By '+byL.toLowerCase()+' · '+anRangeLbl(a.t),'Compare '+(a.by==='grade'?'grade levels':a.by==='cls'?'classes':a.by==='grp'?'training groups':a.by==='prog'?'programs':'positions'),barCtl,
+    anBarSvg(bitems,{label:'Compare by '+byL,max:a.bm==='w'?null:100}),anTable([byL,'Athletes',a.bm==='c'?'Completion':a.bm==='w'?'Workouts / athlete':'Profile'],grp.map(function(G,j){return [G.l,String(G.rows.length),bitems[j].vl];})),a);
+
+  /* Pie: program mix, position mix, weekly status, or camp session */
+  var segs,unit='athletes',dnote='';
+  if(a.dm==='prog'){segs=['Personal','Group','Both'].map(function(p){return {l:p==='Both'?'Personal + group':p==='Personal'?'Personal training':'Group training',v:pool.filter(function(c){return progOf(c)===p;}).length};});}
+  else if(a.dm==='pos'){var cnt={};pool.forEach(function(c){cnt[c.pos]=(cnt[c.pos]||0)+1;});var ks=Object.keys(cnt).sort(function(x,y){return cnt[y]-cnt[x]||AN_POS.indexOf(x)-AN_POS.indexOf(y);});segs=ks.slice(0,3).map(function(k){return {l:POS[k]||k,v:cnt[k]};});if(ks.length>3)segs.push({l:'Other positions',v:ks.slice(3).reduce(function(x,k){return x+cnt[k];},0)});}
+  else if(a.dm==='status'){segs=[{l:'Goal met',v:rows.filter(function(r){return r.wk>=r.goal;}).length},{l:'Building',v:rows.filter(function(r){return r.wk>0&&r.wk<r.goal;}).length},{l:'Quiet',v:rows.filter(function(r){return r.wk===0;}).length}];dnote='This week, against each athlete\'s plan.';}
+  else {var site=state.site,sn=state.current[site],ca=ATH().filter(function(x){return x.site===site;});segs=[{l:'Rated',v:ca.filter(function(x){return status(x,sn)==='done';}).length},{l:'Not rated yet',v:ca.filter(function(x){return status(x,sn)==='todo';}).length},{l:'Absent',v:ca.filter(function(x){return status(x,sn)==='absent';}).length}];unit='campers';dnote=(SITES[site]?SITES[site].name||site:site)+' · Session '+sn+' of 8. Camp is separate from the time frame.';}
+  var dCtl='<div class="anctl">'+anSeg('dm',a.dm,[['prog','Program'],['pos','Position'],['status','This week'],['camp','Camp today']],'Pie view')+'</div>';
+  var pie=anCard('pie','Mix · '+(a.dm==='camp'?'camp':'athletes in view'),a.dm==='prog'?'Program mix':a.dm==='pos'?'Position mix':a.dm==='status'?'Weekly status':'Camp session status',dCtl,anDonutSvg(segs,{label:'Pie chart',unit:unit}),anTable(['Slice','Count'],segs.map(function(x){return [x.l,String(x.v)];})),a,dnote);
+
+  /* Per-athlete progress line from testing */
+  var pc=cliById(a.who!=='all'?a.who:a.pa)||pool[0]||CLIENTS[0],pd=appDoc(pc.id),M=M_(a.mk)||M_('dash40');
+  var ms=(pd.measures||[]).filter(function(m){return m.k===M.k;}).sort(function(x,y){return x.at-y.at;});
+  var mp=ms.map(function(m){return {x:fmtD(m.at),v:m.v,tip:fmtD(m.at,{month:'short',day:'numeric',year:'numeric'})+': '+fmtMet(M.k,m.v)+(m.ver?' · HR² verified':' · self-reported')};});
+  var chg=ms.length>1?+(ms[ms.length-1].v-ms[0].v).toFixed(2):null,good=chg!=null&&(M.lower?chg<0:chg>0);
+  var paSel=a.who==='all'?'<select data-an="pa" aria-label="Athlete for progress">'+pool.map(function(c){return '<option value="'+c.id+'"'+(c.id===pc.id?' selected':'')+'>#'+c.num+' '+esc(c.name)+'</option>';}).join('')+'</select>':'';
+  var pCtl='<div class="anctl">'+paSel+anSeg('mk',M.k,AN_MET.map(function(k){var m=M_(k);return [k,{dash40:'40',shuttle:'Shuttle',vert:'Vertical',broad:'Broad',bench:'Bench',squat:'Squat',wt:'Weight'}[k]||m.name];}),'Measurement')+'</div>';
+  var prog=anCard('prog','Per athlete · all testing','#'+pc.num+' '+esc(pc.name)+' · '+esc(M.name),pCtl,mp.length?anLineSvg(mp,{label:pc.name+' '+M.name,fit:true,fmt:function(v){return M.unit==='s'?v.toFixed(2):String(Math.round(v));},col:'var(--c2)'}):'<p class="note">No '+esc(M.name)+' tests yet.</p>',
+    anTable(['Date',M.name,'Source'],ms.map(function(m){return [fmtD(m.at,{month:'short',day:'numeric',year:'numeric'}),fmtMet(M.k,m.v),m.ver?'HR² verified':'Self-reported'];})),a,
+    chg==null?'One test so far. Retest to see a trend.':'<span class="chip '+(good?'ok':'warn')+'">'+(chg>0?'+':'')+chg+(M.unit?' '+M.unit:'')+' since first test</span> '+(M.lower?'Lower is better.':'Higher is better.'));
+
+  /* Roster grouped by the chosen dimension */
+  var cols=[['name','Athlete'],['grade','Grade'],['cls','Class'],['n','Workouts'],['comp','Completion'],['l40','40'],['d40','40 change'],['prof','Profile']];
+  var sv=function(r,k){return k==='name'?r.c.name:k==='grade'?gradeOf(r.c):k==='cls'?r.c.cls:k==='l40'?(r.l40?r.l40.v:99):k==='d40'?(r.d40==null?99:r.d40):r[k]==null?-1:r[k];};
+  var srt=function(x,y){var p=sv(x,a.sort),q=sv(y,a.sort);return (p<q?-1:p>q?1:0)*a.dir;};
+  var th=cols.map(function(c){var on=a.sort===c[0];return '<th aria-sort="'+(on?(a.dir>0?'ascending':'descending'):'none')+'"><button type="button" class="anth" data-act="ansort" data-k="'+c[0]+'">'+c[1]+(on?(a.dir>0?' ▲':' ▼'):'')+'</button></th>';}).join('');
+  var body=grp.map(function(G){var r=G.rows.slice().sort(srt),cp=0,co=0;r.forEach(function(x){anLogs(x.c,s,now).forEach(function(l){cp+=+l.done||0;co+=+l.of||0;});});
+    return '<tr class="angrp"><th colspan="'+cols.length+'">'+esc(G.l)+' <small>'+r.length+' athlete'+(r.length===1?'':'s')+' · '+sum(r,'n')+' workouts · '+(co?Math.round(cp/co*100)+'% completion':'no workouts')+'</small></th></tr>'+
+      r.map(function(x){return '<tr class="anrow" data-act="opencl" data-id="'+x.c.id+'" tabindex="0"><td><b>#'+x.c.num+' '+esc(x.c.name)+'</b><small>'+x.c.pos+' · '+progOf(x.c)+'</small></td><td>'+ordinal(gradeOf(x.c))+'</td><td>'+x.c.cls+'</td><td class="num">'+x.n+'</td><td class="num">'+(x.comp==null?'—':x.comp+'%')+'</td><td class="num">'+(x.l40?fmtMet('dash40',x.l40.v)+(x.l40.ver?' ✓':''):'—')+'</td><td class="num">'+(x.d40==null?'—':'<span class="'+(x.d40<0?'up':'dn')+'">'+(x.d40>0?'+':'')+x.d40+'s</span>')+'</td><td>'+ringSm(x.prof,'Profile')+'</td></tr>';}).join('');}).join('');
+  var roster='<div class="card"><div class="card-h"><div><div class="eyebrow">Roster · organized by '+byL.toLowerCase()+' · '+anRangeLbl(a.t)+'</div><h3 class="sc" style="margin-top:4px">Every athlete at a glance</h3></div><button type="button" class="btn" data-act="ancsv">Download CSV</button></div>'+
+    '<div class="tbl-wrap"><table class="antbl anroster"><thead><tr>'+th+'</tr></thead><tbody>'+(body||'<tr><td colspan="8" class="muted">No athletes match these filters.</td></tr>')+'</tbody></table></div><p class="note" style="margin-top:8px">Tap a row to open the athlete. ✓ = HR²-verified 40. Tap a column to sort.</p></div>';
+
+  var head='<div class="card anhero"><div class="eyebrow mono">HR² HQ · Analytics</div><h2 class="sc" style="font-size:clamp(1.6rem,5vw,2.3rem);margin-top:4px">Data room</h2><p class="muted" style="margin-top:4px">Every number here comes from athlete logs, HR² testing and camp ratings. Showing '+pool.length+' athlete'+(pool.length===1?'':'s')+', '+anRangeLbl(a.t)+'.</p></div>';
+  return head+filters+kpis+'<div class="angrid2">'+line+bar+'</div><div class="angrid2">'+pie+prog+'</div>'+roster;
+}
+function anCSV(){var a=anState(),now=Date.now(),s=anStart(a.t),rows=anPool(a).map(function(c){return anStat(c,s,now);});
+  var q=function(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+  var L=[['Number','Athlete','Position','Grade','Class','Program','Training group','Workouts ('+anRangeLbl(a.t)+')','Completion %','Latest 40','40 change (s)','Profile %']];
+  rows.forEach(function(r){var g=TGROUPS.filter(function(x){return x.id===r.c.grp;})[0];L.push([r.c.num,r.c.name,r.c.pos,gradeOf(r.c),r.c.cls,progOf(r.c),g?g.name:'',r.n,r.comp,r.l40?r.l40.v:'',r.d40,r.prof]);});
+  return L.map(function(r){return r.map(q).join(',');}).join('\n');}
+/* Tooltip for any [data-tip] chart mark: mouse, touch and keyboard */
+(function(){var tip=null,shownAt=0;function show(el,x,y){if(!tip){tip=document.createElement('div');tip.className='antip';tip.setAttribute('role','status');document.body.appendChild(tip);}tip.textContent=el.getAttribute('data-tip');tip.hidden=false;
+  var r=el.getBoundingClientRect();if(x==null){x=r.left+r.width/2;y=r.top;}var w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(window.innerWidth-w-8,x-w/2))+'px';tip.style.top=Math.max(8,y-h-12)+'px';el.classList.add('on');shownAt=Date.now();}
+  function hide(el){if(tip)tip.hidden=true;if(el)el.classList.remove('on');}
+  document.addEventListener('pointermove',function(e){var el=e.target.closest&&e.target.closest('[data-tip]');if(el)show(el,e.clientX,e.clientY);});
+  document.addEventListener('pointerout',function(e){var el=e.target.closest&&e.target.closest('[data-tip]');if(el)hide(el);});
+  document.addEventListener('focusin',function(e){var el=e.target.closest&&e.target.closest('[data-tip]');if(el)show(el);});
+  document.addEventListener('focusout',function(e){var el=e.target.closest&&e.target.closest('[data-tip]');if(el)hide(el);});
+  window.addEventListener('scroll',function(){if(Date.now()-shownAt>400)hide(document.querySelector('[data-tip].on'));},{passive:true});
+})();
+
+/* ---------- Front doors: Nighthawk-style entry for every audience ---------- */
+var DOORS=[
+ {k:'athlete',t:'Athlete',h:'Athlete portal',d:'Your training, your numbers, your recruiting profile. Built for phones.',b:['Today\'s workout with 3D exercise demos','Testing history and personal records','Mind Gym, missions and recruiting profile'],go:'#app',cta:'Enter athlete portal'},
+ {k:'family',t:'Family',h:'Family portal',d:'For moms, dads and guardians. See progress and stay in the loop without the group-text chaos.',b:['Progress reports and weekly status','Messages from HR² coaches','Billing plan and family account'],go:'#family',cta:'Sign in as a family'},
+ {k:'camp',t:'Camp',h:'Camp portal',d:'Summer flag and tackle camps, ages 8–11, at our recreation-center partners.',b:['Session-by-session skill ratings','Pods, schedule and camp timer','Updates sent home after each session'],go:'#parent',cta:'Open camp family view',more:[['#coach','Camp coaches'],['#athlete','Camper card']]},
+ {k:'hq',t:'Coach HQ',h:'Head coach HQ',d:'Head coach oversight for every program: personal training, groups, camps and recruiting.',b:['Analytics: line, bar and pie charts','Organize by grade level, class and group','Plans, calendar, podcast and messages'],go:'#head',cta:'Enter HQ',more:[['#head','Analytics','data']]}
+];
+function renderDoors(){
+  var k=state.door||'athlete',D=DOORS.filter(function(x){return x.k===k;})[0]||DOORS[0],now=Date.now(),w30=0;
+  CLIENTS.forEach(function(c){w30+=anLogs(c,now-30*DAY,now).length;});
+  var tabs=DOORS.map(function(x){return '<button type="button" role="tab" id="dt_'+x.k+'" aria-controls="dpane" aria-selected="'+(x.k===D.k)+'" data-act="door" data-k="'+x.k+'">'+x.t+'</button>';}).join('');
+  var more=(D.more||[]).map(function(m){return m[2]?'<a class="drlink" href="'+m[0]+'" data-act="hsecgo" data-s="'+m[2]+'">'+m[1]+' ›</a>':'<a class="drlink" href="'+m[0]+'">'+m[1]+' ›</a>';}).join('');
+  var hq=D.k==='hq'?'<p class="note">Head coach: <b>'+esc(HEAD)+'</b>'+(store.canHead?'':' · HQ opens for the owner of this page')+'</p>':'';
+  return '<section class="doors" aria-label="HR² portals"><canvas id="doorsCv" aria-hidden="true"></canvas><div class="drin">'+
+    '<div class="drtop"><span class="drchip mono">HR² · PORTALS</span><span class="drchip mono" id="doorsClock" aria-live="off">'+doorClock()+'</span><button type="button" class="drchip" data-act="theme" aria-label="Switch light or dark">'+((document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'))==='light'?'☾ Dark':'☀ Light')+'</button></div>'+
+    '<div class="drgrid"><div class="drhero"><div class="mono drkick">High Risk High Reward · Sports Performance &amp; Fitness</div><h1 class="sc">Train. Track.<br><span>Rise.</span></h1><p>One connected system. Athletes, families and camps each get their own front door, and the head coach sees all of it from HQ.</p>'+
+      '<div class="drstats"><div><b class="num">'+CLIENTS.length+'</b><span>athletes training</span></div><div><b class="num">'+ATH().length+'</b><span>camp athletes</span></div><div><b class="num">'+TGROUPS.length+'</b><span>training groups</span></div><div><b class="num">'+w30+'</b><span>workouts · 30 days</span></div></div><p class="drdemo"><span class="tag-demo">DEMO</span>Fictional athletes and families.</p></div>'+
+    '<div class="drpanel"><div class="drtabs" role="tablist" aria-label="Choose your portal">'+tabs+'</div><div class="drpane" id="dpane" role="tabpanel" aria-labelledby="dt_'+D.k+'"><div class="mono drkick">Portal · '+D.t+'</div><h2 class="sc">'+D.h+'</h2><p>'+D.d+'</p><ul>'+D.b.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'+hq+
+      '<a class="btn btn-acc drgo" href="'+D.go+'">'+D.cta+' →</a>'+(more?'<div class="drmore">'+more+'</div>':'')+'</div></div></div></div></section>';
+}
+function doorClock(){var d=new Date();return d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+' · '+d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});}
+function doorsAnim(){
+  var cv=document.getElementById('doorsCv');if(!cv||cv._run)return;cv._run=1;var ctx=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),P=[],t0=performance.now(),still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for(var i=0;i<70;i++)P.push({x:Math.random(),y:Math.random(),z:.3+Math.random()*.7,s:Math.random()*6.28});
+  function frame(now){if(!cv.isConnected)return;var W=cv.clientWidth,H=cv.clientHeight;if(!W||!H){requestAnimationFrame(frame);return;}if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+    var t=(now-t0)/1000,light=document.documentElement.getAttribute('data-theme')==='light'||(!document.documentElement.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: light)').matches);
+    ctx.setTransform(dpr,0,0,dpr,0,0);var g=ctx.createLinearGradient(0,0,0,H);if(light){g.addColorStop(0,'#FBFAF4');g.addColorStop(1,'#EFEBDA');}else{g.addColorStop(0,'#0B0A06');g.addColorStop(1,'#030303');}ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    /* turf in perspective: yard lines rolling toward the viewer */
+    var hz=H*.38,gold=light?'168,132,0':'212,178,40';ctx.lineWidth=1;
+    for(var j=0;j<14;j++){var f=((j+(still?0:t*.35))%14)/14,y=hz+(H-hz)*f*f;ctx.strokeStyle='rgba('+gold+','+(.05+.22*f)+')';ctx.beginPath();ctx.moveTo(W*.5-(W*.5+W*1.2*f),y);ctx.lineTo(W*.5+(W*.5+W*1.2*f),y);ctx.stroke();}
+    for(var k=-6;k<=6;k++){ctx.strokeStyle='rgba('+gold+',.08)';ctx.beginPath();ctx.moveTo(W*.5+k*W*.03,hz);ctx.lineTo(W*.5+k*W*.42,H);ctx.stroke();}
+    var rg=ctx.createRadialGradient(W*.72,hz,0,W*.72,hz,W*.6);rg.addColorStop(0,'rgba('+gold+','+(light?.16:.22)+')');rg.addColorStop(1,'rgba('+gold+',0)');ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
+    P.forEach(function(p){var y=(p.y-(still?0:t*.02*p.z))%1;if(y<0)y+=1;var x=p.x*W+Math.sin(t*.6+p.s)*8,a=.25+.5*p.z*(.6+.4*Math.sin(t*2+p.s));ctx.fillStyle='rgba('+gold+','+a.toFixed(2)+')';ctx.beginPath();ctx.arc(x,y*H,1.1+p.z*1.4,0,6.283);ctx.fill();});
+    var c=document.getElementById('doorsClock');if(c&&Math.floor(t)!==cv._sec){cv._sec=Math.floor(t);var s=doorClock();if(c.textContent!==s)c.textContent=s;}
+    if(!still)requestAnimationFrame(frame);}
+  requestAnimationFrame(frame);if(still)setInterval(function(){var c=document.getElementById('doorsClock');if(c)c.textContent=doorClock();},30000);
+}
+function applyTheme(){var th=null;try{th=localStorage.getItem('hr2-theme');}catch(e){}if(th==='light'||th==='dark')document.documentElement.setAttribute('data-theme',th);}
+applyTheme();
+
 /* ---------- HQ: the head instructor's home and business sections ---------- */
 function renderHeadHub(){
   var sec=state.hsec||'hq';
-  var secs=[['hq','HQ'],['camp','Camps'],['pt','Personal'],['group','Groups'],['recruit','Recruiting'],['plans','Plans'],['events','Calendar'],['live','Live Growth'],['mail','Recruit Mail'],['pod','Podcast'],['links','Links & name']];
+  var secs=[['hq','HQ'],['data','Analytics'],['camp','Camps'],['pt','Personal'],['group','Groups'],['recruit','Recruiting'],['plans','Plans'],['events','Calendar'],['live','Live Growth'],['mail','Recruit Mail'],['pod','Podcast'],['links','Links & name']];
   var nav='<nav class="hnav" aria-label="HQ sections">'+secs.map(function(s){return '<button type="button" data-act="hsec" data-s="'+s[0]+'" aria-pressed="'+(sec===s[0])+'">'+s[1]+'</button>';}).join('')+'</nav>';
-  var body=sec==='mail'?renderMailHQ():sec==='links'?'<div class="grid2"><div class="stack">'+renderPortalsCard()+'</div></div>':sec==='live'?renderGrowthHQ():sec==='events'?renderEventsHQ():sec==='pod'?renderPodHQ():sec==='camp'?renderHead():sec==='pt'?renderPT():sec==='group'?renderGroups():sec==='recruit'?renderRecruit():sec==='plans'?renderPlans():renderHQ();
+  var body=sec==='mail'?renderMailHQ():sec==='links'?'<div class="grid2"><div class="stack">'+renderPortalsCard()+'</div></div>':sec==='live'?renderGrowthHQ():sec==='events'?renderEventsHQ():sec==='pod'?renderPodHQ():sec==='data'?renderAnalyticsHQ():sec==='camp'?renderHead():sec==='pt'?renderPT():sec==='group'?renderGroups():sec==='recruit'?renderRecruit():sec==='plans'?renderPlans():renderHQ();
   return '<div class="stack">'+nav+body+'</div>';
 }
 function inboxComposer(){
@@ -3065,7 +3342,7 @@ function renderHQ(){
     tile('pt','Personal training',pt.length,'1-on-1 clients',quiet.length?'<span class="chip warn">'+quiet.length+' quiet this week</span>':'<span class="chip ok">Everyone active</span>')+
     tile('group','Group training',TGROUPS.length,TGROUPS.map(function(g){return g.when.split(' · ')[0];}).join(' · '))+
     tile('recruit','Recruiting',avgP+'%','Average profile complete · '+seniors+' seniors')+
-    tile('plans','Workout plans',allPlans().length,EXS.length+' exercises in the library')+'</div>'+
+    tile('plans','Workout plans',allPlans().length,EXS.length+' exercises in the library')+tile('data','Analytics',(function(){var n=0,t=Date.now();CLIENTS.forEach(function(c){n+=anLogs(c,t-30*DAY,t).length;});return n;})(),'Workouts logged · last 30 days','<span class="chip">Charts by grade & class</span>')+'</div>'+
     '<div class="grid2"><div class="stack"><div class="card"><div class="card-h"><h3>Today\'s fuel</h3><span class="muted">Also on every athlete\'s Today screen</span></div>'+
       '<div class="fuel verse"><p>“'+esc(v.text)+'”</p><cite>'+esc(v.ref)+' · KJV</cite></div><div class="fuel"><p>“'+esc(q.text)+'”</p><cite>'+esc(q.who)+'<small>'+esc(q.src)+'</small></cite></div></div>'+inboxComposer()+'</div>'+
     '<div class="stack"><div class="card"><div class="card-h"><h3>Athlete activity</h3><span class="muted">From the app</span></div><div class="feed">'+(act.slice(0,14).map(function(x){return '<button type="button" class="fe" data-act="opencl" data-id="'+x.c.id+'"><span class="pd" style="--pod:var(--accent)"></span><span><b>#'+x.c.num+' '+esc(x.c.name)+'</b><span>'+esc(x.t)+'</span></span><time>'+ago(x.at)+'</time></button>';}).join('')||'<p class="muted">No activity yet.</p>')+'</div></div></div></div>';
@@ -3849,7 +4126,7 @@ function convGuide(c,d,kind){
   if(kind==='profile'){ask.push('Which part of your recruiting profile can we finish this week?');tips.push('Work on it together for 15 minutes. Start with: '+(completeness(d).missing[0]||'any section')+'.');}
   if(kind==='win'){say.push('"I\'m proud of how consistent you\'ve been. That\'s what '+goal+' takes."');tips.push('Be specific: name the streak or the improvement you noticed.');}
   if(kind==='event'){ask.push('What do you want coaches to see from you there?','What do you need to prepare?');tips.push('Plan sleep, food and travel the day before. Bring water.');}
-  if(kind==='msg'){ask.push('What did Coach Niko tell you this week?');}
+  if(kind==='msg'){ask.push('What did '+HEAD+' tell you this week?');}
   ctx.forEach(function(k){var x=CTXG[k];if(!x)return;body.push(x.body);mind.push(x.mind);ask=ask.concat(x.ask);tips.push(x.tip);});
   if(!body.length)body.push('Growing bodies need 8–10 hours of sleep, water and real meals to recover from training.');
   if(!mind.length)mind.push('Chasing '+goal+' carries pressure. They need to know your support doesn\'t depend on stats.');
@@ -3976,7 +4253,7 @@ setInterval(function(){
    ===================================================================== */
 var ARTIFACT_URL='https://claude.ai/artifact/5aHMCPmUUzPiHu6du4Hktj';
 var PORTALS=[['athlete-app','app','Athlete app','For athletes: training, Academy, recruiting, fuel'],['parent-app','family','Parent app','For families: sign in, their athletes only'],['trainer-app','coach','Trainer app','For HR² trainers: rating, messages, timer'],['head-app','head','Head trainer app','Only you: HQ, emails, Live Growth']];
-function syncHead(){HEAD=((sget('live/profile')||{}).head)||'Coach Niko';}
+function syncHead(){HEAD=((sget('live/profile')||{}).head)||'Coach Thomas';}
 
 // ---- Positions used by the Academy and recruiting mail
 var POSX={OLB:'Outside Linebacker',MLB:'Middle Linebacker',CB:'Cornerback',SS:'Strong Safety',FS:'Free Safety',K:'Kicker',P:'Punter'};
@@ -4149,7 +4426,7 @@ function renderMailHQ(){
 }
 function renderPortalsCard(){return '<div class="card"><h3>Portal links</h3><p class="note" style="margin-top:4px">Each link opens straight into one portal with the other tabs hidden.</p><ul class="list" style="margin-top:10px">'+PORTALS.map(function(x){var u=ARTIFACT_URL+'#'+x[0];return '<li><span style="min-width:0"><b>'+x[2]+'</b><small class="note" style="display:block">'+x[3]+'</small><code>'+esc(u)+'</code></span><button type="button" class="mini" data-act="copyurl" data-u="'+esc(u)+'">Copy</button></li>';}).join('')+'</ul><p class="note" style="margin-top:8px">Today these open this private page, so people must have access to it. The launch app gives each portal its own sign-in.</p><div class="field" style="margin-top:12px"><label for="hd_name">Your name in the app</label><input id="hd_name" value="'+esc(HEAD)+'" maxlength="40"></div><div style="margin-top:8px"><button type="button" class="btn" data-act="headname">Save name</button></div></div>';}
 
-var ROLES=['head','coach','parent','athlete','app','family'];
+var ROLES=['head','coach','parent','athlete','app','family','portals'];
 var ALIAS={'athlete-app':'app','parent-app':'family','trainer-app':'coach','head-app':'head'};
 function role(){var h=location.hash.replace('#','');if(ALIAS[h])h=ALIAS[h];return ROLES.indexOf(h)>=0?h:(store.canHead?'head':'coach');}
 function renderMark(){$('#brandMark').innerHTML=state.logo?'<img src="'+state.logo+'" alt="HR² logo">':'<span class="mark">HR<sup>2</sup></span>';}
@@ -4160,7 +4437,8 @@ function render(){
   athCache=null;
   var hl=document.querySelector('.roles a[data-role=head]'); if(hl)hl.hidden=!store.canHead;
   document.body.classList.toggle('has-abar',r==='app');
-  rebuild($('#app'),r==='head'?(store.canHead?renderHeadHub():renderLocked()):r==='app'?renderApp():r==='family'?renderFamily():r==='coach'?renderCoach():r==='athlete'?renderAthlete():renderParent());
+  rebuild($('#app'),r==='head'?(store.canHead?renderHeadHub():renderLocked()):r==='app'?renderApp():r==='family'?renderFamily():r==='coach'?renderCoach():r==='athlete'?renderAthlete():r==='portals'?renderDoors():renderParent());
+  if(r==='portals')doorsAnim();
   applyLibSearch();
   if(r==='app'){var cc=cliById(state.appWho)||CLIENTS[0],due=statsDue(cc,appDoc(cc.id)),ck='s'+cc.id+dkey(Date.now());if(due&&!chimed[ck]){chimed[ck]=1;chime('urgent');toast('Important: enter your game stats for '+due.label);}}
   if(r==='family'){var fa=famAccount();if(fa&&!chimed.fam){chimed.fam=1;var hi=(fa.kids||[]).some(function(id){var kc=cliById(id);return kc&&famNudges(kc,appDoc(id)).some(function(x){return x.lvl==='high';});});if(hi)chime('soft');}}
@@ -4244,6 +4522,13 @@ document.addEventListener('click',function(e){
   else if(act==='eppush'){var pe=podEps().filter(function(x){return x.id===el.getAttribute('data-id');})[0];if(pe){sendInbox('all','New '+podShow().name+' episode: '+pe.title+(pe.take?'. '+pe.take:'')+' Find it in Fuel → Listen.');toast('Sent to every athlete\'s app');}}
   else if(act==='epdel'){sset('pods/eps',{items:podEps().filter(function(x){return x.id!==el.getAttribute('data-id');})});toast('Episode removed');}
   else if(act==='recdel'){sset('pods/recs',{items:podRecs().filter(function(x){return x.id!==el.getAttribute('data-id');})});}
+  else if(act==='an'){var ak=el.getAttribute('data-k'),av=el.getAttribute('data-v');if(ak==='g'){var a2=anState();a2.g=av;if(a2.who!=='all'){var wc=cliById(a2.who);if(av!=='all'&&wc&&String(gradeOf(wc))!==av)a2.who='all';}state.an=a2;save();render();}else anSet(ak,av);}
+  else if(act==='antv'){var a3=anState(),cc=el.getAttribute('data-c');a3.tv[cc]=!a3.tv[cc];state.an=a3;save();render();}
+  else if(act==='ansort'){var a4=anState(),sk=el.getAttribute('data-k');if(a4.sort===sk)a4.dir=-a4.dir;else{a4.sort=sk;a4.dir=1;}state.an=a4;save();render();}
+  else if(act==='ancsv'){try{var bl=new Blob([anCSV()],{type:'text/csv'}),ua=document.createElement('a');ua.href=URL.createObjectURL(bl);ua.download='hr2-athletes.csv';document.body.appendChild(ua);ua.click();setTimeout(function(){URL.revokeObjectURL(ua.href);ua.remove();},500);toast('CSV downloaded');}catch(err){toast('Download blocked here. Try from a browser tab.');}}
+  else if(act==='door'){state.door=el.getAttribute('data-k');save();render();var tb=document.getElementById('dt_'+state.door);if(tb)tb.focus();}
+  else if(act==='hsecgo'){state.hsec=el.getAttribute('data-s');save();}
+  else if(act==='theme'){var cur=document.documentElement.getAttribute('data-theme'),isL=cur?cur==='light':matchMedia('(prefers-color-scheme: light)').matches,nx=isL?'dark':'light';document.documentElement.setAttribute('data-theme',nx);try{localStorage.setItem('hr2-theme',nx);}catch(err){}render();}
   else if(act==='hsec'){state.hsec=el.getAttribute('data-s');save();render();window.scrollTo(0,0);}
   else if(act==='opencl'){openClient(el.getAttribute('data-id'));}
   else if(act==='recview'){openRec(el.getAttribute('data-id'));}
@@ -4430,7 +4715,7 @@ document.addEventListener('submit',function(e){
   addAthlete({first:g('nf_first'),last:g('nf_last'),div:g('nf_div'),band:g('nf_band'),num:g('nf_num'),pos:g('nf_pos'),pod:g('nf_pod'),site:g('nf_site'),guardian:g('nf_g'),contact:g('nf_c')});
   clean('nf_');save();render();toast('Added #'+g('nf_num')+' '+g('nf_first')+' to the roster');
 });
-document.addEventListener('change',function(e){
+document.addEventListener('change',function(e){if(e.target&&e.target.matches&&e.target.matches('[data-an]')){anSet(e.target.getAttribute('data-an'),e.target.value);return;}
   var t=e.target, p=t.getAttribute&&t.getAttribute('data-pick');
   if(p==='pPick'){state.parentChild=t.value;save();render();}
   if(p==='aPick'){state.athleteChild=t.value;save();render();}

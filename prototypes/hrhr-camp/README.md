@@ -187,3 +187,20 @@ A new **Mind** tab in the athlete app. It has 8 football-specific brain games an
   - New **Face** camera button for a close-up.
   - The head is slightly larger and the neck thicker, so the proportions read as athletic.
   - Soft muscle definition is painted on the torso (chest, abs, obliques, spine, shoulder blades) as shading only.
+
+## Round 16: Front doors + HQ Data room (analytics)
+
+Theme borrowed from the coach's film-room science portals (layout and feel only; no units or TEKS), recoloured in HR² black, gold and white.
+
+- **`#portals` front door.** Animated gold turf canvas (static under reduced motion), glass clock chip, light/dark toggle, live counts (no hard-coded claims) and a tabbed panel: **Athlete** (`#app`), **Family** (`#family`, own sign-in), **Camp** (`#parent`, plus camp coach and camper card) and **Coach HQ** (`#head`). Default landing is unchanged so existing links keep working.
+- **HQ › Analytics.** Time frame (7 / 30 / 90 days, season since Aug 1, all time), grade filter, single-athlete filter, "organize by" grade level, class, training group, program or position.
+  - KPI tiles: workouts (with change vs the previous period), completion, active athletes, verified tests, profile completeness.
+  - Line chart: workouts, completion % or active athletes per day/week.
+  - Bar chart: compare the chosen groups by completion, workouts per athlete or profile %.
+  - Donut: program mix, position mix (top 3 + Other), weekly status vs plan, or today's camp session.
+  - Per-athlete testing line (40, shuttle, vertical, broad, bench, squat, weight) with change since first test.
+  - Roster grouped by the chosen dimension, sortable, rows open the athlete, CSV download.
+  - Every chart: hover/keyboard tooltip, Table view, one axis, validated 4-colour palette (separate dark and light steps).
+- Demo data now carries ~20 weeks of fictional workout history and monthly testing so time frames have something to show (separate RNG, existing demo values unchanged).
+- Head coach name defaults to **Coach Thomas** (still editable in Links & name).
+- Test: `scratchpad/an.cjs` (portals + analytics, 390px and 1280px, dark and light).
