@@ -713,7 +713,7 @@ button.drchip{cursor:pointer;font-family:var(--f-body)}
 .drstats span{font-size:.7rem;color:var(--muted)}
 .drdemo{margin-top:12px;font-size:.78rem;color:var(--muted)}
 .drpanel{background:color-mix(in srgb,var(--surface) 62%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:16px;padding:14px;box-shadow:var(--shadow)}
-.drtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:color-mix(in srgb,var(--bg) 60%,transparent);border-radius:12px;padding:4px}
+.drtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:color-mix(in srgb,var(--bg) 60%,transparent);border-radius:12px;padding:4px}
 .drtabs button{border:0;background:none;border-radius:9px;padding:10px 4px;font-family:var(--f-cond);font-weight:800;font-size:1rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);cursor:pointer;min-height:44px}
 .drtabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
 .drpane{padding:16px 6px 6px}
@@ -774,6 +774,28 @@ button.drchip{cursor:pointer;font-family:var(--f-body)}
 .lgtbl{min-width:860px}.lgtbl td{white-space:nowrap}.lgtbl td:nth-child(7){white-space:normal;min-width:220px}
 .lgty{display:inline-block;padding:2px 8px;border-radius:99px;font-family:var(--f-mono);font-size:.72rem;font-weight:700;border:1px solid var(--line)}
 .lgty.t-workout{border-color:var(--c1);color:var(--accent-ink)}.lgty.t-test{border-color:var(--c2)}.lgty.t-mind{border-color:var(--c4)}.lgty.t-character{border-color:var(--c3)}
+/* ---- Three portals: gates, camp portal, HQ camps, parent voice ---- */
+.gate{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start;padding:clamp(14px,3vw,28px);border-radius:18px;border:1px solid var(--line);background:radial-gradient(90% 80% at 100% 0%,rgba(212,178,40,.18),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(212,178,40,.08),transparent 60%),var(--surface)}
+.gatehero h1{font-size:clamp(2.6rem,10vw,4.6rem);margin:10px 0 12px}.gatehero h1 span{color:var(--accent-ink)}
+.gatehero p{max-width:46ch;opacity:.88}
+.gatelist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}.gatelist li{padding-left:22px;position:relative}.gatelist li:before{content:"";position:absolute;left:4px;top:.5em;width:8px;height:8px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
+.gatefam .auth{padding:0;margin:12px 0 0}.gatefam .auth .card{border:0;padding:0;background:none;box-shadow:none}
+.cinfo{display:grid;gap:8px;margin-top:14px}.cinfo div{display:grid;gap:2px;background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:10px 12px}.cinfo small{color:var(--muted)}
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:10px 14px;margin-bottom:12px}.pbar span{display:grid;gap:2px}
+.slist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.slist li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:10px}
+.slist li.ok{border-left:4px solid var(--gA)}.slist li.miss{border-left:4px solid var(--gD)}
+.slist small{display:block;color:var(--muted)}.slist .shout{color:var(--fg);font-style:italic;margin-top:4px}.sn{font-family:var(--f-cond);font-size:1.3rem;font-weight:800;color:var(--accent-ink)}
+.campgrid,.aagrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.campc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}.campc.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.campk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}.campk div{background:var(--surface-2);border-radius:8px;padding:8px;display:grid;gap:2px}.campk b{font-family:var(--f-cond);font-size:1.35rem;line-height:1}.campk span{font-size:.68rem;color:var(--muted)}
+.campbar{height:6px;border-radius:99px;background:var(--surface-2);margin-top:10px;overflow:hidden}.campbar i{display:block;height:100%;background:var(--accent)}
+.codes{display:grid;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.codes span{display:flex;justify-content:space-between;gap:8px;font-size:.86rem}.codes code{font-family:var(--f-mono);color:var(--accent-ink)}
+.vcard.done{opacity:.7}.vrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.vrow input{flex:1 1 180px;min-width:0}
+.reply{margin-top:8px;padding:8px 10px;border-left:3px solid var(--accent);background:var(--surface-2);border-radius:6px;font-size:.9rem}
+.aaclimb{display:grid;grid-template-columns:1fr auto auto;gap:4px 8px;align-items:center;margin-bottom:8px}.aaclimb .eyebrow{grid-column:1/-1}.aaclimb .cbar{height:10px}.aaclimb b{font-family:var(--f-cond);font-size:1.4rem}.aaclimb .up{color:var(--gA)}.aaclimb .dn{color:var(--gD)}
+.linkish{background:none;border:0;padding:0;display:flex;gap:10px;align-items:center;text-align:left;color:inherit;cursor:pointer}
+@media (max-width:480px){.campk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 <header class="top">
@@ -784,12 +806,9 @@ button.drchip{cursor:pointer;font-family:var(--f-body)}
     </div>
     <nav class="roles" aria-label="Portal">
       <a href="#portals" data-role="portals">Portals</a>
-      <a href="#head" data-role="head">Head</a>
-      <a href="#coach" data-role="coach">Coach</a>
-      <a href="#parent" data-role="parent">Parent</a>
-      <a href="#athlete" data-role="athlete">Athlete</a>
-      <a href="#app" data-role="app">App</a>
-      <a href="#family" data-role="family">Family</a>
+      <a href="#camp" data-role="camp">Camp</a>
+      <a href="#app" data-role="app">Performance App</a>
+      <a href="#head" data-role="head">HQ</a>
     </nav>
   </div>
 </header>
@@ -981,7 +1000,7 @@ function fmt(s,f){f=f||state.gradeFormat;if(s==null)return '—';return f==='let
 function unitLabel(){return state.gradeFormat==='100'?'out of 100':state.gradeFormat==='10'?'out of 10':'grade';}
 function sentList(key){var out=(state.published[key]||[]).slice();sentFor(key).forEach(function(n){if(out.indexOf(n)<0)out.push(n);});return out.sort(function(x,y){return x-y;});}
 function pubOf(a){return sentList(pk(a));}
-function coachSS(a){var c=state.current[a.site];return [1,2,3,4,5,6,7,8].filter(function(n){return n<=c;});}
+function coachSS(a){var c=state.current[a.site]||1,o=[];for(var n=1;n<=Math.min(c,NS(a.site));n++)o.push(n);return o;}
 function delta(now,then){
   if(now==null||then==null)return '';
   var d=now-then, f=state.gradeFormat==='10'?(d/10).toFixed(1):Math.round(d);
@@ -991,7 +1010,7 @@ function delta(now,then){
 function growthPlan(a,ss){
   var latest=null; pres(a,ss).forEach(function(p){latest=p;});
   var plan=[], used={};
-  var workId=latest?(latest[1].work||suggestWork(latest[1].r,SESS[latest[0]-1].foc)):'';
+  var workId=latest?(latest[1].work||suggestWork(latest[1].r,SESSX(a.site,latest[0]).foc)):'';
   if(workId){var t=T_(workId),v=traitNow(a,workId,ss);plan.push({kind:'trait',t:t,name:t.name,why:'Coach\'s pick from Session '+latest[0]+'.',now:v,home:t.home,kid:t.kid});used[workId]=1;}
   var T=tests(a,ss), weakest=null;
   TESTS.forEach(function(t){var x=T[t.id].latest;if(!x)return;var s=tScore(t,x.v,a.band);if(!weakest||s<weakest.s)weakest={t:t,s:s,v:x.v};});
@@ -1067,10 +1086,10 @@ function workFor(a,n){
 function sig(){return ['See you on the field,',HEAD,'High Risk High Reward Sports Performance & Fitness'].join('\n');}
 function emNoteFor(t){return (state.emNote&&state.emNote[t])||'';}
 function preEmail(a,n){
-  var S=SESS[n-1],kid=first(a.name),c=contactOf(a),g=first(c.guardian||'there'),w=workFor(a,n),hn=hqNotes(a),ss=coachSS(a).filter(function(x){return x<n;});
+  var S=SESSX(a.site,n),kid=first(a.name),c=contactOf(a),g=first(c.guardian||'there'),w=workFor(a,n),hn=hqNotes(a),ss=coachSS(a).filter(function(x){return x<n;});
   var L=['Hi '+g+',',''];
   if(emNoteFor('pre'))L.push(emNoteFor('pre'),'');
-  L.push('SESSION '+n+' OF 8 · '+S.date+' · '+SITES[a.site].name,'Theme: '+S.theme,'What we will work on: '+S.focus+'.','');
+  L.push('SESSION '+n+' OF '+NS(a.site)+' · '+S.date+' · '+SITES[a.site].name,'Theme: '+S.theme,'What we will work on: '+S.focus+'.','');
   L.push(kid.toUpperCase()+'\'S FOCUS TODAY');
   if(w){var now=traitNow(a,w.id,ss),l=now?Math.round(now):3;L.push(w.name+'. Right now: '+lc(w.r[l-1])+'. Today we push for: '+lc(w.r[Math.min(4,l)])+'.');}
   else L.push('Day 1 is our baseline. We test speed, agility, power and strength and get to know every athlete.');
@@ -1083,7 +1102,7 @@ function preEmail(a,n){
   return {to:c.email,subject:'HR² Camp · '+kid+'\'s Session '+n+' preview: '+S.theme,body:L.join('\n')};
 }
 function postEmail(a,n){
-  var S=SESS[n-1],r=rec(a,n),kid=first(a.name),c=contactOf(a),g=first(c.guardian||'there'),hn=hqNotes(a);
+  var S=SESSX(a.site,n),r=rec(a,n),kid=first(a.name),c=contactOf(a),g=first(c.guardian||'there'),hn=hqNotes(a);
   var ss=pubOf(a).filter(function(x){return x<n;}).concat([n]);
   var L=['Hi '+g+',',''];
   if(emNoteFor('post'))L.push(emNoteFor('post'),'');
@@ -1144,6 +1163,7 @@ function fmtSeg(){
   return '<div class="seg" role="group" aria-label="Grade scale">'+[['letter','A–F'],['100','1–100'],['10','1–10']].map(function(x){return '<button type="button" data-act="fmt" data-f="'+x[0]+'" aria-pressed="'+(state.gradeFormat===x[0])+'">'+x[1]+'</button>';}).join('')+'</div>';
 }
 function childPicker(id,selected){
+  if(inPortal)return '';
   var opts=['boys','girls'].map(function(dv){
     var list=ATH().filter(function(a){return a.div===dv;}).sort(function(x,y){return x.num-y.num;});
     return '<optgroup label="'+DIVS[dv]+'">'+list.map(function(a){return '<option value="'+a.id+'"'+(a.id===selected?' selected':'')+'>'+esc(label(a))+' · '+a.pos+' · '+esc(SITES[a.site].short)+'</option>';}).join('')+'</optgroup>';
@@ -1151,25 +1171,25 @@ function childPicker(id,selected){
   return '<label class="eyebrow" for="'+id+'">Demo: switch family</label> <select id="'+id+'" data-pick="'+id+'">'+opts+'</select>';
 }
 function drive(a,ss){
-  var cells='', latest=ss[ss.length-1]||0;
-  for(var n=1;n<=8;n++){
+  var cells='', latest=ss[ss.length-1]||0, NN=NS(a.site);
+  for(var n=1;n<=NN;n++){
     var r=rec(a,n), cls='future', lbl='';
     if(ss.indexOf(n)>=0){cls=r&&r.present?'done':'miss';lbl=r&&r.present?'':'MISSED';}
     var ball=n===latest?'<svg class="ball" viewBox="0 0 30 18" aria-hidden="true"><ellipse cx="15" cy="9" rx="14" ry="8" fill="#7A3B1A" stroke="#fff" stroke-width="1.2"/><path d="M9 9h12M12 7v4M15 7v4M18 7v4" stroke="#fff" stroke-width="1.2"/></svg>':'<small>'+lbl+'</small>';
-    cells+='<div class="yd '+cls+'" title="Session '+n+' · '+esc(SESS[n-1].theme)+'"><span>S'+n+'</span>'+ball+'<small>WK'+SESS[n-1].wk+'</small></div>';
+    cells+='<div class="yd '+cls+'" title="Session '+n+' · '+esc(SESSX(a.site,n).theme)+'"><span>S'+n+'</span>'+ball+'<small>WK'+SESSX(a.site,n).wk+'</small></div>';
   }
   var att=pres(a,ss).length;
-  return '<div class="card"><div class="card-h"><h3>Camp Drive</h3><span class="muted">'+ss.length+' of 8 sessions · '+att+' attended</span></div>'+
-    '<div class="field-wrap"><div class="drive" role="img" aria-label="Camp progress: '+ss.length+' of 8 sessions complete, '+att+' attended"><div class="ez home">KICKOFF</div>'+cells+'<div class="ez">CAMP BOWL</div></div></div>'+
+  return '<div class="card"><div class="card-h"><h3>Camp Drive</h3><span class="muted">'+ss.length+' of '+NN+' sessions · '+att+' attended</span></div>'+
+    '<div class="field-wrap"><div class="drive" role="img" aria-label="Camp progress: '+ss.length+' of '+NN+' sessions complete, '+att+' attended"><div class="ez home">KICKOFF</div>'+cells+'<div class="ez">CAMP BOWL</div></div></div>'+
     '<div class="legend"><span><i style="background:var(--turf-hi)"></i>Attended</span><span><i style="background:repeating-linear-gradient(135deg,var(--turf) 0 3px,#16593A 3px 6px)"></i>Missed</span><span><i style="background:var(--turf);opacity:.55"></i>Coming up</span></div></div>';
 }
-function trendChart(pts){
-  var W=600,H=250,pl=44,pr=34,pt=30,pb=34;
-  function x(n){return pl+(n-1)*(W-pl-pr)/7;}
+function trendChart(pts,NN){
+  NN=NN||8;var W=600,H=250,pl=44,pr=34,pt=30,pb=34;
+  function x(n){return pl+(n-1)*(W-pl-pr)/(NN-1);}
   function y(v){return pt+(100-clamp(v,50,100))*(H-pt-pb)/50;}
   var g='';
   [[60,'D'],[70,'C'],[80,'B'],[90,'A'],[100,'']].forEach(function(l){g+='<line class="grid" x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(l[0])+'" y2="'+y(l[0])+'"/><text x="'+(pl-6)+'" y="'+(y(l[0])+5)+'" text-anchor="end">'+l[0]+'</text>'+(l[1]?'<text x="'+(W-pr+8)+'" y="'+(y(l[0]-5)+5)+'">'+l[1]+'</text>':'');});
-  for(var n=1;n<=8;n++)g+='<text x="'+x(n)+'" y="'+(H-8)+'" text-anchor="middle">S'+n+'</text>';
+  for(var n=1;n<=NN;n++)g+='<text x="'+x(n)+'" y="'+(H-8)+'" text-anchor="middle">S'+n+'</text>';
   pts=pts.filter(function(p){return p.v!=null;});
   if(!pts.length)return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="No scores yet">'+g+'</svg>';
   var line=pts.map(function(p,i){return (i?'L':'M')+x(p.n).toFixed(1)+' '+y(p.v).toFixed(1);}).join(' ');
@@ -1202,7 +1222,7 @@ function flagChip(a){var f=flagOf(a.id);return f&&FLAGS[f.f]?' <span class="chip
 function whoCell(a,sub){return jersey(a)+'<span style="min-width:0"><span class="who-name">'+esc(a.name)+'</span> <span class="chip pos">'+a.pos+'</span>'+flagChip(a)+'<small style="display:block"><span class="podchip" style="--pod:'+podOf(a).color+'"><i></i>'+podOf(a).name+'</span>'+(sub?' · '+sub:'')+'</small></span>';}
 
 /* ---------- Coach portal ---------- */
-function status(a,n){var r=rec(a,n);if(!r)return 'todo';if(!r.present)return 'absent';var c=r.c||{};return SESS[n-1].foc.every(function(t){return r.r[t]!=null&&!c[t];})?'done':'todo';}
+function status(a,n){var r=rec(a,n);if(!r)return 'todo';if(!r.present)return 'absent';var c=r.c||{};return SESSX(a.site,n).foc.every(function(t){return r.r[t]!=null&&!c[t];})?'done':'todo';}
 function siteRoster(){return ATH().filter(function(a){return a.site===state.site&&a.div===state.div;}).sort(function(x,y){return x.num-y.num;});}
 function groupRoster(){return siteRoster().filter(function(a){return state.group==='all'||(state.group==='pod'?podCoach(a.pod)===state.coach:a.band===state.group);});}
 function nextTodo(afterId){
@@ -1213,14 +1233,14 @@ function nextTodo(afterId){
 }
 function isPublished(){return sentList(state.site+'-'+state.div).indexOf(state.current[state.site])>=0;}
 function renderCoach(){
-  var site=state.site, n=state.current[site], S=SESS[n-1], all=siteRoster();
+  var site=state.site, n=state.current[site], S=SESSX(site,n), all=siteRoster();
   var done=all.filter(function(a){return status(a,n)==='done';}).length, abs=all.filter(function(a){return status(a,n)==='absent';}).length, left=all.length-done-abs;
   var isPub=isPublished();
   var siteSeg='<div class="seg" role="group" aria-label="Site">'+Object.keys(SITES).map(function(k){return '<button type="button" data-act="site" data-site="'+k+'" aria-pressed="'+(site===k)+'">'+SITES[k].short+'</button>';}).join('')+'</div>';
   var divSeg='<div class="seg div" role="group" aria-label="Division">'+Object.keys(DIVS).map(function(k){var c=ATH().filter(function(a){return a.site===site&&a.div===k;}).length;return '<button type="button" data-act="div" data-div="'+k+'" aria-pressed="'+(state.div===k)+'">'+DIVS[k]+' · '+c+'</button>';}).join('')+'</div>';
   var coachSel='<label class="eyebrow" for="coachPick">Coach</label> <select id="coachPick" data-pick="coach">'+COACHES.map(function(c){return '<option'+(c===state.coach?' selected':'')+'>'+c+'</option>';}).join('')+'</select>';
   var head='<div class="card"><div class="ctl"><div class="ctl-l">'+divSeg+siteSeg+'<span>'+coachSel+'</span></div></div>'+
-   '<div class="ctl" style="margin-top:14px"><div class="stepper"><button type="button" data-act="sess" data-d="-1" aria-label="Previous session">‹</button><div><div class="eyebrow">Session '+n+' of 8 · Week '+S.wk+' · '+esc(S.date)+'</div><div class="sess-title">'+esc(S.theme)+'</div></div><button type="button" data-act="sess" data-d="1" aria-label="Next session">›</button></div>'+(isPub?'<span class="chip ok">Sent to families</span>':'<span class="chip warn">Not sent yet</span>')+'</div>'+
+   '<div class="ctl" style="margin-top:14px"><div class="stepper"><button type="button" data-act="sess" data-d="-1" aria-label="Previous session">‹</button><div><div class="eyebrow">Session '+n+' of '+NS(site)+' · Week '+S.wk+' · '+esc(S.date)+'</div><div class="sess-title">'+esc(S.theme)+'</div></div><button type="button" data-act="sess" data-d="1" aria-label="Next session">›</button></div>'+(isPub?'<span class="chip ok">Sent to families</span>':'<span class="chip warn">Not sent yet</span>')+'</div>'+
    '<div style="display:grid;gap:8px;margin-top:14px"><div style="font-weight:700">'+DIVS[state.div]+' · '+done+' rated · '+abs+' absent · '+left+' to go</div><div class="progress"><i style="width:'+(all.length?Math.round((done+abs)/all.length*100):0)+'%"></i></div></div></div>';
   var unread=unreadFor(state.coach);
   var tabs='<div class="subtabs" role="tablist">'+[['home','Home'],['rate','Rate today'],['roster','Roster']].map(function(t){var badge=t[0]==='send'&&!isPub&&all.length?'<span class="count">'+all.length+'</span>':(t[0]==='home'&&unread.length?'<span class="count">'+unread.length+'</span>':'');return '<button type="button" role="tab" data-act="tab" data-tab="'+t[0]+'" aria-selected="'+(state.tab===t[0])+'">'+t[1]+badge+'</button>';}).join('')+'</div>';
@@ -1229,7 +1249,7 @@ function renderCoach(){
   return '<div class="stack">'+alertHtml+head+tabs+body+'</div>';
 }
 function renderRate(){
-  var n=state.current[state.site], S=SESS[n-1], all=siteRoster(), roster=groupRoster(), nt=nextTodo(null);
+  var n=state.current[state.site], S=SESSX(state.site,n), all=siteRoster(), roster=groupRoster(), nt=nextTodo(null);
   var grpSeg='<div class="seg" role="group" aria-label="Age group">'+[['all','All'],['pod','My pod'],['8-9','8–9'],['10-11','10–11']].map(function(g){return '<button type="button" data-act="group" data-g="'+g[0]+'" aria-pressed="'+(state.group===g[0])+'">'+g[1]+'</button>';}).join('')+'</div>';
   var modeSeg='<div class="seg" role="group" aria-label="Rating mode">'+[['athlete','One at a time'],['skill','By station']].map(function(m){return '<button type="button" data-act="mode" data-m="'+m[0]+'" aria-pressed="'+(state.mode===m[0])+'">'+m[1]+'</button>';}).join('')+'</div>';
   var start='<div class="card update"><div class="card-h" style="margin-bottom:6px"><div><div class="eyebrow">Today\'s 3 focus categories</div><h2 style="margin-top:6px;font-size:1.1rem">'+S.foc.map(function(id){return esc(T_(id).name);}).join(' · ')+'</h2></div>'+(S.test?'<span class="chip gold">Testing day</span>':'')+'</div>'+
@@ -1315,11 +1335,11 @@ function closeSheet(){if(typeof mgStop==='function')mgStop();$('#sheet').hidden=
 function rubric(t,v,carried){return v?(carried?'Last session: <b>'+v+'</b> · '+esc(t.r[v-1])+'. Tap to confirm or change.':'<b>'+v+' · </b>'+esc(t.r[v-1])):'Tap 1–5. 3 = solid for this age group.';}
 function rateRow(t){var v=draft.r[t.id],cr=!!draft.c[t.id];return '<div class="rate" data-tid="'+t.id+'"><div class="rate-h"><b>'+t.name+'</b><span>'+t.d+'</span></div><div class="scale" role="group" aria-label="'+t.name+' rating">'+[1,2,3,4,5].map(function(k){var on=v===k&&!cr;return '<button type="button" data-act="rate" data-tid="'+t.id+'" data-v="'+k+'" class="'+(on?'on':(v===k&&cr?'carry':''))+'" aria-pressed="'+on+'">'+k+'</button>';}).join('')+'</div><p class="rub" id="rub_'+t.id+'">'+rubric(t,v,cr)+'</p></div>';}
 function workChips(){
-  var S=SESS[draftN-1], sug=suggestWork(draft.r,S.foc), cur=draft.work||sug;
+  var S=SESSX(draftA.site,draftN), sug=suggestWork(draft.r,S.foc), cur=draft.work||sug;
   return TRAITS.map(function(t){return '<button type="button" class="tagbtn'+(t.id===sug?' sug':'')+'" data-act="work" data-tid="'+t.id+'" aria-pressed="'+(cur===t.id)+'">'+t.name+(t.id===sug?' · suggested':'')+'</button>';}).join('');
 }
 function renderSheet(){
-  var a=draftA,n=draftN,S=SESS[n-1];
+  var a=draftA,n=draftN,S=SESSX(draftA.site,n);
   var base=tests(a,coachSS(a).filter(function(x){return x<n;}));
   var testsHtml=S.test?'<div class="sheet-sec"><h3>Testing</h3><div class="tests">'+TESTS.map(function(t){var b=base[t.id].latest;return '<div class="field"><label for="t_'+t.id+'">'+t.name+' ('+t.unit+')</label><input id="t_'+t.id+'" type="number" inputmode="decimal" step="'+(t.unit==='s'?'0.01':'1')+'" min="0" value="'+(draft.t&&draft.t[t.id]!=null?draft.t[t.id]:'')+'"><small>'+(b?'Last: '+b.v+' '+t.unit:'First test')+' · '+(t.lower?'lower is better':'higher is better')+'</small></div>';}).join('')+'</div></div>':'';
   var groupsHtml=['mind','char','skill'].map(function(p){var list=TRAITS.filter(function(t){return t.p===p&&S.foc.indexOf(t.id)<0;});var P=PILLARS.filter(function(x){return x.id===p;})[0];return '<h3 style="margin-top:6px">'+P.name+'</h3>'+list.map(rateRow).join('');}).join('');
@@ -1341,7 +1361,7 @@ function renderSheet(){
 function readSheetInputs(){
   if(!draft||!draft.present)return;
   var s=$('#f_shout'),f=$('#f_focus'); if(s)draft.shout=s.value.trim(); if(f)draft.focus=f.value.trim();
-  if(SESS[draftN-1].test){draft.t=draft.t||{};TESTS.forEach(function(t){var el=$('#t_'+t.id);if(el){var v=el.value.trim();if(v===''){delete draft.t[t.id];}else{var num=parseFloat(v);if(!isNaN(num))draft.t[t.id]=num;}}});}
+  if(SESSX(draftA.site,draftN).test){draft.t=draft.t||{};TESTS.forEach(function(t){var el=$('#t_'+t.id);if(el){var v=el.value.trim();if(v===''){delete draft.t[t.id];}else{var num=parseFloat(v);if(!isNaN(num))draft.t[t.id]=num;}}});}
 }
 
 /* ---------- Parent portal ---------- */
@@ -1387,7 +1407,7 @@ function breakdownHtml(a,ss){
     }).join('')+'</div></div>';}).join('')+'</div></div>';
 }
 function renderParent(){
-  var a=byId(state.parentChild), ss=pubOf(a), latest=ss[ss.length-1], r=latest?rec(a,latest):null, S=latest?SESS[latest-1]:null;
+  var a=byId(state.parentChild), ss=pubOf(a), latest=ss[ss.length-1], r=latest?rec(a,latest):null, S=latest?SESSX(a.site,latest):null;
   var ov=overall(a,ss), ser=series(a,ss), firstPt=ser[0], firstSS=firstPt?ss.filter(function(x){return x<=firstPt.n;}):[];
   var upd;
   if(!S){upd='<div class="card update"><div class="empty">Your first update arrives after Session 1.</div></div>';}
@@ -1400,10 +1420,10 @@ function renderParent(){
       :'<p style="margin-top:8px;font-weight:600">We missed '+esc(first(a.name))+' today. Here is what we covered: '+esc(S.focus)+'.</p>';
     upd='<div class="card update"><div class="card-h"><div><div class="eyebrow">Latest update · '+esc(S.date)+'</div><h2 style="margin-top:6px">Session '+S.n+': '+esc(S.theme)+'</h2></div>'+(r&&r.present?'<span class="chip ok">Attended</span>':'<span class="chip off">Absent</span>')+'</div>'+body+missionCard(S.mission)+'</div>';
   }
-  var hist=ss.slice().reverse().map(function(n){var x=rec(a,n),s=SESS[n-1],wk=x&&x.present&&x.work?T_(x.work):null;return '<details><summary><span>S'+n+' · '+esc(s.theme)+'</span><span class="muted">'+esc(s.date)+(x&&x.present?'':' · Absent')+'</span></summary>'+(x&&x.present&&x.shout?'<p>“'+esc(x.shout)+'”</p>':'')+(wk?'<p class="muted">Worked on: '+esc(wk.name)+'</p>':'')+'</details>';}).join('');
+  var hist=ss.slice().reverse().map(function(n){var x=rec(a,n),s=SESSX(a.site,n),wk=x&&x.present&&x.work?T_(x.work):null;return '<details><summary><span>S'+n+' · '+esc(s.theme)+'</span><span class="muted">'+esc(s.date)+(x&&x.present?'':' · Absent')+'</span></summary>'+(x&&x.present&&x.shout?'<p>“'+esc(x.shout)+'”</p>':'')+(wk?'<p class="muted">Worked on: '+esc(wk.name)+'</p>':'')+'</details>';}).join('');
   return '<div class="stack">'+
    '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div>'+childPicker('pPick',a.id)+'</div>'+fmtSeg()+'</div>'+
-   '<section class="hero"><div style="position:relative"><div class="eyebrow">Parent portal · HR² Summer Camp 2027</div><h1><span class="n">#'+a.num+'</span> '+esc(a.name)+'</h1><div class="meta"><span class="chip pos">'+a.pos+'</span><span>'+POS[a.pos]+'</span><span>·</span><span>'+DIVS[a.div]+' '+a.band+'</span><span>·</span><span>'+esc(SITES[a.site].name)+'</span></div>'+
+   '<section class="hero"><div style="position:relative"><div class="eyebrow">Camp portal · '+esc(((campBySite(a.site)||{}).name)||'HR² Camp')+'</div><h1><span class="n">#'+a.num+'</span> '+esc(a.name)+'</h1><div class="meta"><span class="chip pos">'+a.pos+'</span><span>'+POS[a.pos]+'</span><span>·</span><span>'+DIVS[a.div]+' '+a.band+'</span><span>·</span><span>'+esc(SITES[a.site].name)+'</span></div>'+
    '<p class="lede">Overall development: <span class="'+gc(ov)+'">'+word(ov)+'</span>. '+(firstPt&&ov!=null&&ser.length>1?(ov-firstPt.v>=0.5?'Up '+Math.round(ov-firstPt.v)+' points since Day 1.':'Holding steady since Day 1.'):'Day 1 baseline is set.')+'</p></div>'+ring(ov,'Overall '+unitLabel())+'</section>'+
    '<div class="grid2"><div class="stack">'+upd+'</div><div class="stack">'+planHtml(a,ss,false)+'</div></div>'+
    fallHtml(a,ss)+
@@ -1411,7 +1431,7 @@ function renderParent(){
    breakdownHtml(a,ss)+
    drive(a,ss)+
    '<div class="grid2"><div class="stack">'+
-     '<div class="card"><div class="card-h"><h3>Overall score by session</h3><span class="muted">Higher is better</span></div>'+trendChart(ser)+'</div>'+
+     '<div class="card"><div class="card-h"><h3>Overall score by session</h3><span class="muted">Higher is better</span></div>'+trendChart(ser,NS(a.site))+'</div>'+
      '<div class="card"><div class="card-h"><h3>Testing results</h3></div>'+testTable(a,ss)+'</div>'+
    '</div><div class="stack">'+
      '<div class="card"><div class="card-h"><h3>Update history</h3></div><div class="hist">'+(hist||'<p class="muted">No updates yet.</p>')+'</div></div>'+
@@ -1427,7 +1447,7 @@ function renderAthlete(){
   var top=strength(a,ss).slice(0,3), fo=fallOutlook(a,ss);
   var lastShout=null; pres(a,ss).forEach(function(p){if(p[1].shout)lastShout={n:p[0],s:p[1].shout,c:p[1].coach};});
   var earned=BADGES.filter(function(b){return b.ok(a,ss,T);}).length;
-  var dots=''; for(var n=1;n<=8;n++){var r=rec(a,n),c=ss.indexOf(n)<0?'':(r&&r.present?'on':'miss');dots+='<span class="'+c+'" title="Session '+n+'">'+n+'</span>';}
+  var dots=''; for(var n=1;n<=NS(a.site);n++){var r=rec(a,n),c=ss.indexOf(n)<0?'':(r&&r.present?'on':'miss');dots+='<span class="'+c+'" title="Session '+n+'">'+n+'</span>';}
   var kidTier=['Fall-ready: go make plays!','On track for fall. Keep grinding.','Getting better every week. Stick to your plan.','Building your foundation. Every rep counts.'][fo.tierIdx];
   return '<div class="stack">'+
    '<div>'+childPicker('aPick',a.id)+'</div>'+
@@ -1435,7 +1455,7 @@ function renderAthlete(){
    '<div style="margin-top:10px;position:relative;display:flex;gap:8px;flex-wrap:wrap"><span class="lvl">Level '+(LEVELS.indexOf(L.cur)+1)+' · '+L.cur[1]+'</span><span class="lvl" style="background:#1A1A19;color:#D4C618;border:1px solid #2B2A25">'+a.pos+'</span></div>'+
    '<div class="xp"><div class="xp-row"><span class="num">'+x.toLocaleString()+' XP</span><span class="muted">'+(L.next?(L.next[0]-x).toLocaleString()+' XP to '+L.next[1]:'Top level reached')+'</span></div><div class="bar2"><i style="width:'+pct.toFixed(0)+'%"></i></div></div>'+
    '<div class="dots" aria-label="Sessions attended">'+dots+'</div></section>'+
-   (latest?missionCard(SESS[latest-1].mission,'Your mission before Session '+Math.min(8,latest+1)):'')+
+   (latest?missionCard(SESSX(a.site,latest).mission,'Your mission before Session '+Math.min(NS(a.site),latest+1)):'')+
    '<div class="grid2"><div class="stack">'+planHtml(a,ss,true)+
      '<div class="card"><div class="card-h"><h3>Personal bests</h3><span class="muted">Beat your own number</span></div><div class="pbs">'+TESTS.map(function(t){var tt=T[t.id],b=tt.best,d=improvement(tt,t.lower);return '<div class="pb"><span class="q">'+t.q+' · '+t.name+'</span><span class="v">'+(b?b.v+'<small>'+t.unit+'</small>':'—')+'</span>'+(d>0?'<span class="delta up">▲ '+(t.unit==='s'?d.toFixed(2):Math.round(d))+' '+t.unit+' better</span>':'<span class="delta flat">'+(tt.vals.length>1?'Next test: go get it':'Baseline set')+'</span>')+'</div>';}).join('')+'</div></div>'+
      '<div class="card"><div class="card-h"><h3>Badges</h3><span class="muted">'+earned+' of '+BADGES.length+' earned</span></div><div class="badges">'+BADGES.map(function(b){var ok=b.ok(a,ss,T);return '<div class="badge '+(ok?'got':'locked')+'">'+badgeSvg(b.code)+'<b>'+b.name+'</b><small>'+(ok?'Earned':esc(b.how))+'</small></div>';}).join('')+'</div></div>'+
@@ -1555,7 +1575,7 @@ function renderDiag(){
   var tr=strength(a,ss), top=tr.slice(0,3), low=tr.slice().reverse().slice(0,3);
   var ov=overall(a,ss), fo=fallOutlook(a,ss), f=flagOf(a.id), hn=hqNotes(a), ct=contactOf(a), T=tests(a,ss), coach=podCoach(a.pod);
   var lvl=function(z){var l=clamp(Math.round(z.v),1,5);return '<div class="nn"><span><b>Now:</b> '+esc(z.t.r[l-1])+'</span>'+(l<5?'<span><b>Next:</b> '+esc(z.t.r[l])+'</span>':'')+'</div>';};
-  var today=r&&r.present?S_foc(n).map(function(id){return T_(id).name+' '+(r.r[id]!=null&&!(r.c||{})[id]?r.r[id]:'—');}).join(' · ')+(r.work&&T_(r.work)?'<br>Work on: '+T_(r.work).name:'')+(r.shout?'<br>“'+esc(r.shout)+'”':''):(r&&!r.present?'Marked absent.':'Not rated yet this session.');
+  var today=r&&r.present?S_foc(n,a.site).map(function(id){return T_(id).name+' '+(r.r[id]!=null&&!(r.c||{})[id]?r.r[id]:'—');}).join(' · ')+(r.work&&T_(r.work)?'<br>Work on: '+T_(r.work).name:'')+(r.shout?'<br>“'+esc(r.shout)+'”':''):(r&&!r.present?'Marked absent.':'Not rated yet this session.');
   var kidFeed=allFeed().filter(function(e){return e.aid===a.id;}).slice(0,5);
   var posOpts=function(cur,none){return (none?'<option value="">None</option>':'')+Object.keys(POS).map(function(k){return '<option value="'+k+'"'+(cur===k?' selected':'')+'>'+k+' · '+POS[k]+'</option>';}).join('');};
   var sel=function(id,label,opts){return '<div class="field"><label for="'+id+'">'+label+'</label><select id="'+id+'"'+dis+'>'+opts+'</select></div>';};
@@ -1598,13 +1618,13 @@ function renderDiag(){
    '<div class="sheet-f"><button type="button" class="btn" data-act="close">Close</button></div>';
   rebuild($('#sheetP'),html);
 }
-function S_foc(n){return SESS[n-1].foc;}
+function S_foc(n,st){return SESSX(st||state.site,n).foc;}
 
 /* ---------- Head instructor portal ---------- */
 function attnOf(a,n){var st=status(a,n),f=flagOf(a.id),ss=coachSS(a),cf=traitNow(a,'conf',ss),dv=traitNow(a,'love',ss),low=(cf!=null&&cf<=2.5)||(dv!=null&&dv<=2.5);return {st:st,f:f,low:low,attn:!!(f&&f.f!=='star')||st==='todo'||low};}
 function statusChip(st){return st==='done'?'<span class="chip ok">Rated</span>':st==='absent'?'<span class="chip off">Absent</span>':'<span class="chip warn">Not rated</span>';}
 function renderHead(){
-  var site=state.site, n=state.current[site], S=SESS[n-1], ht=state.htab||'today';
+  var site=state.site, n=state.current[site], S=SESSX(site,n), ht=state.htab||'today';
   var live=store.on?(store.stale?'<span class="chip warn">Connecting…</span>':'<span class="chip ok"><i class="dot-live"></i>&nbsp;Live</span>'):'<span class="chip off">Demo: this device</span>';
   var divSeg='<div class="seg div" role="group" aria-label="Division">'+Object.keys(DIVS).map(function(k){var c=ATH().filter(function(a){return a.site===site&&a.div===k;}).length;return '<button type="button" data-act="div" data-div="'+k+'" aria-pressed="'+(state.div===k)+'">'+DIVS[k]+' · '+c+'</button>';}).join('')+'</div>';
   var siteSeg='<div class="seg" role="group" aria-label="Site">'+Object.keys(SITES).map(function(k){return '<button type="button" data-act="site" data-site="'+k+'" aria-pressed="'+(site===k)+'">'+SITES[k].short+'</button>';}).join('')+'</div>';
@@ -1612,7 +1632,7 @@ function renderHead(){
   var attn=roster.filter(function(a){return attnOf(a,n).attn;}).length;
   var log=(sget('hq/emaillog')||{}).items||[], preSent=log.some(function(l){return l.key==='pre-'+n+'-'+site+'-'+state.div;}), postSent=log.some(function(l){return l.key==='post-'+n+'-'+site+'-'+state.div;});
   var head='<div class="card"><div class="card-h"><div><div class="eyebrow">High Risk High Reward · Head instructor</div><h2 style="margin-top:6px">'+HEAD+'\'s portal</h2></div><span class="chips"><span class="chip gold">Private · only you</span>'+live+'</span></div>'+
-    '<div class="ctl"><div class="ctl-l">'+divSeg+siteSeg+'</div><div class="stepper"><button type="button" data-act="sess" data-d="-1" aria-label="Previous session">‹</button><div><div class="eyebrow">Session '+n+' of 8 · '+esc(S.date)+'</div><div class="sess-title" style="font-size:1.15rem">'+esc(S.theme)+'</div></div><button type="button" data-act="sess" data-d="1" aria-label="Next session">›</button></div></div>'+
+    '<div class="ctl"><div class="ctl-l">'+divSeg+siteSeg+'</div><div class="stepper"><button type="button" data-act="sess" data-d="-1" aria-label="Previous session">‹</button><div><div class="eyebrow">Session '+n+' of '+NS(site)+' · '+esc(S.date)+'</div><div class="sess-title" style="font-size:1.15rem">'+esc(S.theme)+'</div></div><button type="button" data-act="sess" data-d="1" aria-label="Next session">›</button></div></div>'+
     '<div style="display:grid;gap:8px;margin-top:14px"><div style="display:flex;gap:8px 14px;flex-wrap:wrap;font-weight:700"><span>'+DIVS[state.div]+' · '+done+' rated · '+abs+' absent · '+(roster.length-done-abs)+' to go</span><span class="chip '+(preSent?'ok':'off')+'">Pre-session email '+(preSent?'sent':'not sent')+'</span><span class="chip '+(postSent?'ok':'off')+'">Post-session email '+(postSent?'sent':'not sent')+'</span></div><div class="progress"><i style="width:'+(roster.length?Math.round((done+abs)/roster.length*100):0)+'%"></i></div></div></div>';
   var tabs='<div class="subtabs" role="tablist">'+[['today','Today'],['players','Players'],['emails','Parent emails'],['settings','Settings']].map(function(t){var b=t[0]==='players'&&attn?'<span class="count">'+attn+'</span>':'';return '<button type="button" role="tab" data-act="htab" data-tab="'+t[0]+'" aria-selected="'+(ht===t[0])+'">'+t[1]+b+'</button>';}).join('')+'</div>';
   var body=ht==='players'?headPlayers():ht==='emails'?renderEmails():ht==='settings'?headSettings():headToday();
@@ -1651,7 +1671,7 @@ function headPlayers(){
     '<div class="field"><label for="pSearch">Find a player</label><input id="pSearch" type="search" placeholder="Number, name, position, pod or parent" autocomplete="off"></div><div id="pList" style="margin-top:8px">'+(rows||'<p class="muted">No players yet. Add one below.</p>')+'</div></div>'+renderRoster();
 }
 function renderEmails(){
-  var type=state.emType||'post', n=state.current[state.site], S=SESS[n-1], roster=siteRoster(), sel=state.emSel||{};
+  var type=state.emType||'post', n=state.current[state.site], S=SESSX(state.site,n), roster=siteRoster(), sel=state.emSel||{};
   var mails=roster.map(function(a){return {a:a,m:type==='pre'?preEmail(a,n):postEmail(a,n),on:sel[a.id]!==false};});
   var chosen=mails.filter(function(x){return x.on&&x.m.to;}), missing=mails.filter(function(x){return !x.m.to;});
   var log=((sget('hq/emaillog')||{}).items||[]).slice().reverse(), key=type+'-'+n+'-'+state.site+'-'+state.div, sent=log.filter(function(l){return l.key===key;})[0];
@@ -3291,6 +3311,142 @@ function famPlaybook(c,d){var fn=first(c.name),G=goalOf(d);
     '<div class="flagban" style="margin-top:14px"><b>Know the line.</b> Push through soreness, boredom and excuses. Stop for sharp or one-spot pain, dizziness, or a big change in sleep, mood or appetite, and tell '+esc(HEAD)+' the same day. Pushing hard works best when '+esc(fn)+' knows you\'re in their corner no matter the score.</div>'+
     '<p class="note" style="margin-top:10px">Rate '+esc(fn)+'\'s character each week on the Progress tab (Character view). '+esc(HEAD)+' sees the trend too.</p></div>';}
 
+/* ---------- Camps & group sessions: 8- or 12-session programs set up in HQ ---------- */
+var SESS12=[
+ {n:1,date:'',wk:1,theme:'Baseline Day',focus:'Testing, athletic stance and starts',test:true,foc:['compete','coach','stance'],mission:'Wall drill: 3 sets of 20 seconds. Fast knees, tall posture, drive the arms.'},
+ {n:2,date:'',wk:1,theme:'Speed Mechanics',focus:'Arm drive, first three steps, acceleration posture',foc:['stance','focus','work'],mission:'A-skips down the driveway and back, 3 rounds. Then 4 fast 10-yard starts.'},
+ {n:3,date:'',wk:1,theme:'Change of Direction',focus:'Plant foot, sink the hips, explode out of the cut',foc:['feet','tough','coach'],mission:'Two shoes 5 yards apart. 5 figure-8s each direction, low hips the whole way.'},
+ {n:4,date:'',wk:2,theme:'Ball Skills',focus:'Hands: eyes to the tuck, high and tight carry',foc:['hands','focus','conf'],mission:'50 catches with a parent or against a wall. Eyes all the way in.'},
+ {n:5,date:'',wk:2,theme:'Position Day',focus:'Position stations: QB, receivers, backs, line, defense',foc:['tech','iq','love'],mission:'Teach someone at home one thing you learned at your position today.'},
+ {n:6,date:'',wk:2,theme:'Midpoint Testing + Routes',focus:'Re-test, then route stems and breaks',test:true,foc:['feet','iq','hands'],mission:'Run 5 slants and 5 outs in the yard. Sharp break, eyes back to the QB.'},
+ {n:7,date:'',wk:3,theme:'Defense & Pursuit',focus:'Backpedal, breaking on the ball, pursuit angles, safe flag pulls',foc:['tech','tough','team'],mission:'Backpedal 10 yards, turn and sprint 10 yards. 6 reps with full rest.'},
+ {n:8,date:'',wk:3,theme:'Football IQ: Reads',focus:'Leverage, coverage clues, where to line up',foc:['iq','focus','coach'],mission:'Watch 10 minutes of football with a parent. Call out the open receiver.'},
+ {n:9,date:'',wk:3,theme:'Competition Day',focus:'1-on-1s, relay races and winning reps',foc:['compete','conf','tough'],mission:'Race a family member 3 times. Win with class, lose with class.'},
+ {n:10,date:'',wk:4,theme:'Team & Leadership',focus:'Captains, huddles, calling plays, picking up teammates',foc:['lead','team','respect'],mission:'Do one helpful thing at home without being asked. Tell your coach about it.'},
+ {n:11,date:'',wk:4,theme:'Game Situations',focus:'Red zone, 2-minute drill, playing smart under pressure',foc:['iq','lead','work'],mission:'Draw your favorite play on paper and teach it at dinner.'},
+ {n:12,date:'',wk:4,theme:'Final Testing + Championship',focus:'Final testing, the Championship game and awards',test:true,foc:['compete','conf','lead'],mission:'Pick your fall goal and tell your parent and coach.'}
+];
+var CAMP_BASE=[
+ {id:'prosper',name:'HR² Summer Camp 2027',loc:'Prosper Rec Center',short:'Prosper',n:8,kind:'camp',ages:'8–11',base:1},
+ {id:'plano',name:'HR² Summer Camp 2027',loc:'Plano Oak Point Rec Center',short:'Plano Oak Point',n:8,kind:'camp',ages:'8–11',base:1}
+];
+var KIND_L={camp:'Camp',QB:'QB group',WR:'WR group',RB:'RB group',DB:'DB group',LB:'LB group',OL:'Line group'};
+function campsAll(){return CAMP_BASE.concat(((sget('live/camps')||{}).list)||[]);}
+function campBySite(s){return campsAll().filter(function(c){return c.id===s;})[0]||null;}
+function NS(s){var c=campBySite(s);return c&&+c.n===12?12:8;}
+function SESSX(s,n){var c=campBySite(s),A=c&&+c.n===12?SESS12:SESS,x=A[clamp(+n||1,1,A.length)-1];if(!c||!c.base)x=Object.assign({},x,{date:'Date TBA'});return x;}
+function syncCamps(){campsAll().forEach(function(c){if(!SITES[c.id])SITES[c.id]={name:c.loc||c.name,short:c.short||c.loc||c.name};if(state&&state.current&&!state.current[c.id])state.current[c.id]=1;});}
+function campLabel(c){return (c.base?c.name+' · '+c.short:c.name)+'';}
+function campCode(a){return 'CAMP-'+a.num+'-'+String(a.id).slice(-3).toUpperCase();}
+function camperByCode(code){var k=String(code||'').toUpperCase().replace(/\s+/g,'');return state.athletes.concat(ATH()).filter(function(a){return campCode(a)===k;})[0]||null;}
+
+function campsOverview(){
+  var cs=campsAll(),open=state.campCodes||'';
+  var cards=cs.map(function(c){var ro=ATH().filter(function(a){return a.site===c.id;}),n=state.current[c.id]||1,nr=ro.filter(function(a){return status(a,n)==='todo';}).length,on=state.site===c.id;
+    var ov=avg(ro.map(function(a){return overall(a,coachSS(a));}).filter(function(v){return v!=null;}));
+    return '<div class="campc'+(on?' on':'')+'"><div class="card-h" style="margin-bottom:6px"><div><div class="eyebrow mono">'+esc(KIND_L[c.kind]||'Camp')+' · '+c.n+' sessions · ages '+esc(c.ages||'—')+'</div><h3 class="sc" style="margin-top:4px">'+esc(c.name)+'</h3><p class="note">'+esc(c.loc||'')+'</p></div>'+(on?'<span class="chip gold">Running below</span>':'')+'</div>'+
+      '<div class="campk"><div><b class="num">'+ro.length+'</b><span>athletes</span></div><div><b class="num">'+n+'/'+c.n+'</b><span>session</span></div><div><b class="num">'+(ro.length?nr:'—')+'</b><span>not rated</span></div><div><b class="num">'+(ov==null?'—':fmt(ov))+'</b><span>avg overall</span></div></div>'+
+      '<div class="campbar"><i style="width:'+(n/c.n*100).toFixed(0)+'%"></i></div>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn'+(on?' btn-acc':'')+'" data-act="site" data-site="'+c.id+'">'+(on?'Selected':'Run this camp')+'</button><button type="button" class="btn" data-act="campcodes" data-id="'+c.id+'" aria-expanded="'+(open===c.id)+'">Camp portal codes</button>'+(!c.base&&!ro.length?'<button type="button" class="btn" data-act="campdel" data-id="'+c.id+'">Remove</button>':'')+'</div>'+
+      (open===c.id?'<div class="codes">'+(ro.length?ro.slice().sort(function(x,y){return x.num-y.num;}).map(function(a){return '<span><b>#'+a.num+' '+esc(a.name)+'</b><code>'+campCode(a)+'</code></span>';}).join(''):'<p class="note">No athletes yet. Add them from the roster below once this camp is selected.</p>')+'<p class="note">Families enter a code once in the Camp portal to link their camper.</p></div>':'')+'</div>';}).join('');
+  var form='<form class="card" id="campNewForm"><h3 class="sc">Add a camp or group session</h3><p class="note">It shows up in the Camp portal and the coach rating tool right away.</p><div class="formgrid" style="margin-top:10px;align-items:end">'+
+    '<div class="field"><label for="cn_name">Name</label><input id="cn_name" required maxlength="50" placeholder="Fall WR Group · Frisco"></div>'+
+    '<div class="field"><label for="cn_loc">Location</label><input id="cn_loc" required maxlength="60" placeholder="Rec center or field"></div>'+
+    '<div class="field"><label for="cn_n">Sessions</label><select id="cn_n"><option value="8">8 sessions</option><option value="12">12 sessions</option></select></div>'+
+    '<div class="field"><label for="cn_kind">Type</label><select id="cn_kind">'+Object.keys(KIND_L).map(function(k){return '<option value="'+k+'">'+KIND_L[k]+'</option>';}).join('')+'</select></div>'+
+    '<div class="field"><label for="cn_ages">Ages</label><input id="cn_ages" maxlength="20" placeholder="8–11"></div></div><button type="submit" class="btn btn-acc" style="margin-top:12px">Add it</button></form>';
+  return '<div class="card anhero"><div class="eyebrow mono">HR² HQ · Camps & group sessions</div><h2 class="sc" style="font-size:clamp(1.6rem,5vw,2.3rem);margin-top:4px">Your camps</h2><p class="muted" style="margin-top:4px">Every program you run, its session count and live rating status. Pick one to run it below. <a href="#coach" class="drlink">Open the coach rating tool ›</a></p></div><div class="campgrid">'+cards+'</div>'+form;
+}
+
+/* ---------- Camp portal: its own login for camp parents and campers ---------- */
+var CAMP_ACC='hr2-camp-accounts-v1',CAMP_SES='hr2-camp-session-v1',inPortal=false;
+function campAccs(){try{return JSON.parse(localStorage.getItem(CAMP_ACC))||{};}catch(e){return {};}}
+function saveCampAccs(a){try{localStorage.setItem(CAMP_ACC,JSON.stringify(a));return true;}catch(e){toast('This device blocked saving the account.');return false;}}
+function campSes(){var s=null;try{s=JSON.parse(sessionStorage.getItem(CAMP_SES))||JSON.parse(localStorage.getItem(CAMP_SES));}catch(e){}if(!s)return null;if(s.email&&!campAccs()[s.email])return null;if(s.camper&&!findAth(s.camper))return null;return s;}
+function setCampSes(o,keep){var v=JSON.stringify(o);try{sessionStorage.setItem(CAMP_SES,v);if(keep)localStorage.setItem(CAMP_SES,v);else localStorage.removeItem(CAMP_SES);}catch(e){}}
+function endCampSes(){try{sessionStorage.removeItem(CAMP_SES);localStorage.removeItem(CAMP_SES);}catch(e){}}
+function campInfoCards(){return '<div class="cinfo">'+campsAll().map(function(c){return '<div><span class="eyebrow mono">'+esc(KIND_L[c.kind]||'Camp')+'</span><b>'+esc(c.name)+'</b><small>'+esc(c.loc||'')+' · '+c.n+' sessions · ages '+esc(c.ages||'—')+'</small></div>';}).join('')+'</div>';}
+function campGate(){
+  var t=state.cgTab||'parent',m=state.cgMode||'in',demo=state.athletes.slice(0,2).map(function(a){return campCode(a);}).join(', ');
+  var tabs='<div class="drtabs" role="tablist" aria-label="Who is signing in" style="grid-template-columns:repeat(2,1fr)">'+[['parent','Parent'],['camper','Camper']].map(function(x){return '<button type="button" role="tab" aria-selected="'+(t===x[0])+'" data-act="cgtab" data-k="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div>';
+  var body;
+  if(t==='camper')body='<form id="campKidForm" class="stack" style="gap:10px;margin-top:14px"><p class="muted">Campers sign in with the camp code and the 4-digit PIN your parent set.</p><div class="field"><label for="ck_code">Camp code</label><input id="ck_code" required autocomplete="off" autocapitalize="characters" placeholder="CAMP-7-A1"></div><div class="field"><label for="ck_pin">PIN</label><input id="ck_pin" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" type="password" autocomplete="off"></div><button class="btn btn-acc btn-big" type="submit">Let\'s go</button><button type="button" class="btn" data-act="campdemo" data-m="camper">Try the demo camper</button></form>';
+  else if(m==='up')body='<form id="campUpForm" class="stack" style="gap:10px;margin-top:14px" autocomplete="on"><div class="field"><label for="cu_name">Your name</label><input id="cu_name" required maxlength="60" autocomplete="name"></div><div class="field"><label for="cu_email">Email</label><input id="cu_email" type="email" required maxlength="80" autocomplete="username"></div><div class="field"><label for="cu_pw">Password</label><input id="cu_pw" type="password" required minlength="8" autocomplete="new-password"><small>At least 8 characters.</small></div><div class="field"><label for="cu_code">Camper code</label><input id="cu_code" required autocomplete="off" autocapitalize="characters" placeholder="CAMP-7-A1"><small>From '+esc(HEAD)+' or your camp welcome email. Demo codes: '+demo+'.</small></div><label class="rmi"><input type="checkbox" id="cu_keep" checked><span><b>Keep me signed in on this device</b></span></label><button class="btn btn-acc btn-big" type="submit">Create camp account</button><button type="button" class="btn" data-act="cgmode" data-m="in">I have an account</button></form>';
+  else body='<form id="campInForm" class="stack" style="gap:10px;margin-top:14px" autocomplete="on"><div class="field"><label for="ci_email">Email</label><input id="ci_email" type="email" required autocomplete="username"></div><div class="field"><label for="ci_pw">Password</label><input id="ci_pw" type="password" required autocomplete="current-password"></div><label class="rmi"><input type="checkbox" id="ci_keep" checked><span><b>Keep me signed in</b></span></label><button class="btn btn-acc btn-big" type="submit">Sign in</button><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" data-act="cgmode" data-m="up">Create an account</button><button type="button" class="btn" data-act="campdemo" data-m="parent">Try the demo camp family</button></div></form>';
+  return '<section class="gate"><div class="gatehero"><div class="eyebrow mono drkick">HR² · Camp portal</div><h1 class="sc">Every drill.<br><span>Every session.</span></h1><p>Session-by-session ratings, test results, coach shout-outs and the plan for home, for each camp your athlete attends.</p>'+campInfoCards()+'</div><div class="drpanel">'+tabs+body+'<p class="note" style="margin-top:12px">Camp accounts are separate from the Sports Performance App. <span class="tag-demo">DEMO</span> Accounts in this preview stay on this device.</p></div></section>';
+}
+function campSessions(a){var ss=pubOf(a),N=NS(a.site),c=campBySite(a.site)||{},out='';
+  for(var n=1;n<=N;n++){var S=SESSX(a.site,n),r=ss.indexOf(n)>=0?rec(a,n):null,st=ss.indexOf(n)<0?(n<=(state.current[a.site]||1)?'Update coming':'Upcoming'):r&&r.present?'Attended':'Absent';
+    out+='<li class="'+(st==='Attended'?'ok':st==='Absent'?'miss':'')+'"><span class="sn num">S'+n+'</span><span><b>'+esc(S.theme)+(S.test?' · testing':'')+'</b><small>'+esc(S.focus)+' · '+esc(S.date)+'</small>'+(r&&r.present&&r.shout?'<small class="shout">“'+esc(r.shout)+'”</small>':'')+'</span><span class="chip'+(st==='Attended'?' ok':st==='Absent'?' off':'')+'">'+st+'</span></li>';}
+  return '<div class="card"><div class="card-h"><div><div class="eyebrow mono">'+esc(c.name||'Camp')+' · '+esc(c.loc||'')+'</div><h2 class="sc" style="margin-top:4px">All '+N+' sessions</h2></div><span class="chip gold">'+pres(a,ss).length+' attended</span></div><ol class="slist">'+out+'</ol></div>';}
+function renderCampPortal(){
+  var s=campSes();if(!s)return campGate();
+  if(s.camper){var k=findAth(s.camper);state.athleteChild=k.id;inPortal=true;var h=renderAthlete();inPortal=false;
+    return '<div class="stack"><div class="pbar"><span><span class="eyebrow mono">Camp portal · camper</span><b>#'+k.num+' '+esc(first(k.name))+'</b></span><button type="button" class="btn" data-act="campout">Sign out</button></div>'+h+'</div>';}
+  var acc=campAccs()[s.email],kids=(acc.kids||[]).map(findAth).filter(Boolean),sel=kids.filter(function(x){return x.id===state.campKid;})[0]||kids[0],tab=state.campTab||'progress';
+  var head='<div class="card hqhero"><div class="card-h" style="margin-bottom:0"><div><div class="eyebrow mono">HR² Camp portal</div><h1 class="sc" style="font-size:clamp(1.6rem,5vw,2.2rem);margin-top:6px">Welcome, '+esc(first(acc.name))+'</h1></div><button type="button" class="btn" data-act="campout">Sign out</button></div></div>';
+  var sw='<div class="kidrow">'+kids.map(function(k){var c=campBySite(k.site)||{};return '<button type="button" class="kidcard'+(sel&&sel.id===k.id?' on':'')+'" data-act="campkid" data-id="'+k.id+'"><span class="jersey" style="--pod:'+(PODS[k.pod]||{color:'#D4C618'}).color+'">#'+k.num+'</span><span><b>'+esc(k.name)+'</b><small>'+esc(c.name||'Camp')+' · '+esc((SITES[k.site]||{}).short||'')+'</small></span></button>';}).join('')+'</div>';
+  if(!sel)return '<div class="stack">'+head+campAccountTab(acc,null)+'</div>';
+  var tabs='<div class="subtabs" role="tablist">'+[['progress','Progress'],['sessions','Sessions'],['camper','Camper view'],['msg','Message coach'],['account','Account']].map(function(t){return '<button type="button" role="tab" data-act="camptab" data-t="'+t[0]+'" aria-selected="'+(tab===t[0])+'">'+t[1]+'</button>';}).join('')+'</div>',body;
+  if(tab==='sessions')body=campSessions(sel);
+  else if(tab==='camper'){state.athleteChild=sel.id;inPortal=true;body=renderAthlete();inPortal=false;}
+  else if(tab==='msg')body=reqBox('camp',sel);
+  else if(tab==='account')body=campAccountTab(acc,sel);
+  else {state.parentChild=sel.id;inPortal=true;body=renderParent();inPortal=false;}
+  return '<div class="stack">'+head+sw+tabs+body+'</div>';
+}
+function campAccountTab(acc,sel){var kids=(acc.kids||[]).map(findAth).filter(Boolean);
+  return '<div class="grid2"><form class="card" id="campAddForm"><h3>Add a camper</h3><p class="note">Enter the camp code from '+esc(HEAD)+'.</p><div class="field" style="margin-top:10px"><label for="ca_code">Camp code</label><input id="ca_code" required autocomplete="off" autocapitalize="characters"></div><button class="btn btn-acc" type="submit" style="margin-top:10px">Add camper</button></form>'+
+    (kids.length?'<form class="card" id="campPinForm"><h3>Camper sign-in PIN</h3><p class="note">Your camper signs in with their camp code and this PIN. They see their own card only.</p><div class="formgrid" style="margin-top:10px;align-items:end"><div class="field"><label for="cp_kid">Camper</label><select id="cp_kid">'+kids.map(function(k){return '<option value="'+k.id+'"'+(sel&&sel.id===k.id?' selected':'')+'>#'+k.num+' '+esc(k.name)+' · '+campCode(k)+((acc.pins||{})[k.id]?' · PIN set':'')+'</option>';}).join('')+'</select></div><div class="field"><label for="cp_pin">4-digit PIN</label><input id="cp_pin" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" type="password" autocomplete="off"></div></div><button class="btn" type="submit" style="margin-top:10px">Save PIN</button></form>':'')+'</div>';}
+
+/* ---------- Requests and feedback to the head coach (camp + app families) ---------- */
+var REQ_T=['Request','Question','Feedback','Concern'];
+function myReqIds(){try{return JSON.parse(localStorage.getItem('hr2-my-reqs'))||[];}catch(e){return [];}}
+function allReqs(){return Object.keys(store.docs).filter(function(k){return k.indexOf('app/req-')===0&&store.docs[k]&&store.docs[k].text;}).map(function(k){return store.docs[k];}).sort(function(a,b){return b.at-a.at;});}
+function reqBox(src,kid){var mine=myReqIds(),sent=allReqs().filter(function(r){return mine.indexOf(r.id)>=0&&r.kid===kid.id;});
+  return '<div class="grid2"><form class="card" id="reqForm" data-src="'+src+'" data-kid="'+kid.id+'"><div class="eyebrow mono">To '+esc(HEAD)+'</div><h3 class="sc" style="margin-top:4px">Send a request or feedback</h3><p class="note">About '+esc(first(kid.name))+'. Goes straight to the head coach\'s HQ.</p>'+
+    '<div class="chips" role="group" aria-label="Type" style="margin-top:10px">'+REQ_T.map(function(t){return '<button type="button" class="tagbtn" data-act="reqtype" data-k="'+t+'" aria-pressed="'+((state.reqType||'Request')===t)+'">'+t+'</button>';}).join('')+'</div>'+
+    '<div class="field" style="margin-top:10px"><label for="rq_text">Message</label><textarea id="rq_text" required maxlength="600" placeholder="Example: Can '+esc(first(kid.name))+' get extra work on catching?"></textarea><small>Please don\'t include medical details or passwords. Call '+esc(HEAD)+' for anything urgent.</small></div><button class="btn btn-acc" type="submit" style="margin-top:10px">Send to '+esc(HEAD)+'</button></form>'+
+    '<div class="card"><h3>Sent from this device</h3><div class="stack" style="gap:8px;margin-top:10px">'+(sent.map(function(r){return '<div class="mcard"><span class="chip">'+esc(r.type)+'</span> <span class="chip'+(r.st==='done'?' ok':'')+'">'+(r.st==='done'?'Handled':'Sent')+'</span><p style="margin-top:6px">'+esc(r.text)+'</p>'+(r.reply?'<p class="reply"><b>'+esc(HEAD)+':</b> '+esc(r.reply)+'</p>':'')+'<span class="note">'+ago(r.at)+'</span></div>';}).join('')||'<p class="muted">Nothing sent yet.</p>')+'</div></div></div>';}
+function renderVoiceHQ(){
+  var f=state.vF||'new',src=state.vS||'all',R=allReqs().filter(function(r){return (f==='all'||(f==='new'?r.st!=='done':r.st==='done'))&&(src==='all'||r.src===src);});
+  var nm=function(r){var c=cliById(r.kid),a=c?null:findAth(r.kid);return c?'#'+c.num+' '+c.name:a?'#'+a.num+' '+a.name:'An athlete';};
+  var cards=R.map(function(r){return '<div class="card vcard'+(r.st==='done'?' done':'')+'"><div class="card-h" style="margin-bottom:6px"><div><span class="chip gold">'+esc(r.type)+'</span> <span class="chip">'+(r.src==='camp'?'Camp portal':'Performance App')+'</span> <span class="note">'+ago(r.at)+' · from '+(r.from==='athlete'?'athlete':'parent')+'</span></div><b>'+esc(nm(r))+'</b></div><p>'+esc(r.text)+'</p>'+(r.reply?'<p class="reply"><b>Your reply:</b> '+esc(r.reply)+'</p>':'')+
+    '<div class="vrow"><input id="vr_'+r.id+'" maxlength="300" placeholder="Reply (they see it in their portal)" aria-label="Reply"><button type="button" class="btn" data-act="vreply" data-id="'+r.id+'">Reply</button><button type="button" class="btn'+(r.st==='done'?'':' btn-acc')+'" data-act="vdone" data-id="'+r.id+'">'+(r.st==='done'?'Reopen':'Mark handled')+'</button></div></div>';}).join('');
+  var ck=[];CLIENTS.forEach(function(c){var k=(appDoc(c.id).checkin||{});(k.ctx||[]).forEach(function(x){var L=LIFECTX.filter(function(y){return y[0]===x;})[0];if(L)ck.push({c:c,l:L[1],at:k.at});});});
+  var seg=function(k,cur,opts){return '<div class="seg anseg-c">'+opts.map(function(o){return '<button type="button" data-act="vf" data-k="'+k+'" data-v="'+o[0]+'" aria-pressed="'+(cur===o[0])+'">'+o[1]+'</button>';}).join('')+'</div>';};
+  return '<div class="card anhero"><div class="eyebrow mono">HR² HQ · Parent voice</div><h2 class="sc" style="font-size:clamp(1.6rem,5vw,2.3rem);margin-top:4px">What families are saying</h2><p class="muted" style="margin-top:4px">Requests and feedback from the Camp portal and the Performance App, plus what parents flagged in their weekly check-in.</p></div>'+
+    '<div class="card anfilters"><div class="anfrow"><span class="eyebrow">Status</span>'+seg('vF',f,[['new','Open'],['done','Handled'],['all','All']])+'</div><div class="anfrow"><span class="eyebrow">From</span>'+seg('vS',src,[['all','All'],['camp','Camp portal'],['app','Performance App']])+'</div></div>'+
+    '<div class="grid2"><div class="stack">'+(cards||'<div class="card"><p class="muted">Nothing here. When a parent sends a request it shows up instantly.</p></div>')+'</div><div class="stack"><div class="card"><h3 class="sc">Family check-ins this week</h3><p class="note">What parents picked under "What\'s going on in their life".</p><ul class="list" style="margin-top:10px">'+(ck.map(function(x){return '<li><span><b>#'+x.c.num+' '+esc(x.c.name)+'</b><small class="note" style="display:block">'+(x.at?ago(x.at):'')+'</small></span><span class="chip">'+esc(x.l)+'</span></li>';}).join('')||'<li class="muted">No check-ins yet.</li>')+'</ul></div></div></div>';
+}
+
+/* ---------- HQ: athletes using the Performance App ---------- */
+function renderAppAthHQ(){
+  var srt=state.aaS||'climb',rows=CLIENTS.map(function(c){var d=appDoc(c.id),cp=climbParts(c,d,Date.now()),h=climbHistory(c,d),prev=h.length>1?h[h.length-2].s:null,S=(mindOf(d).s||[]).filter(function(s){return s.rt!=null&&s.at>Date.now()-30*DAY;}),ch=(d.character||[]).slice(-1)[0],cv=ch?CHAR_T.map(function(t){return ch.r[t[0]]||0;}).filter(Boolean):[],rq=allReqs().filter(function(r){return r.kid===c.id&&r.st!=='done';}).length,ll=lastLog(d);
+    return {c:c,d:d,sc:cp.score,chg:prev==null?null:cp.score-prev,wk:weekCount(d),goal:planFor(c).days.length,mind:S.length?Math.round(avg(S.map(function(s){return s.rt;}))):null,chr:cv.length?+avg(cv).toFixed(1):null,rq:rq,last:ll?ll.at:0,G:goalOf(d)};});
+  rows.sort(function(a,b){return srt==='grade'?gradeOf(b.c)-gradeOf(a.c)||a.c.num-b.c.num:srt==='attn'?(a.wk/a.goal)-(b.wk/b.goal)||b.rq-a.rq:b.sc-a.sc;});
+  var card=function(r){return '<div class="card aacard"><div class="card-h" style="margin-bottom:8px"><button type="button" class="linkish" data-act="opencl" data-id="'+r.c.id+'">'+cliWho(r.c)+'</button>'+(r.rq?'<span class="chip warn">'+r.rq+' parent request'+(r.rq>1?'s':'')+'</span>':'')+'</div>'+
+    '<div class="aaclimb"><span class="eyebrow mono">Climb to '+esc(r.G.l)+'</span><div class="cbar"><i style="width:'+r.sc+'%"></i></div><b class="num">'+r.sc+'</b>'+(r.chg==null?'':'<small class="'+(r.chg>=0?'up':'dn')+'">'+(r.chg>=0?'▲':'▼')+Math.abs(r.chg)+'</small>')+'</div>'+
+    '<div class="campk"><div><b class="num">'+r.wk+'/'+r.goal+'</b><span>workouts this week</span></div><div><b class="num">'+(r.mind==null?'—':r.mind)+'</b><span>Mind rating</span></div><div><b class="num">'+(r.chr==null?'—':r.chr)+'</b><span>character</span></div><div><b class="num" style="font-size:1rem">'+(r.last?ago(r.last):'—')+'</b><span>last workout</span></div></div></div>';};
+  var seg='<div class="seg anseg-c">'+[['climb','Climb score'],['attn','Needs attention'],['grade','Grade']].map(function(o){return '<button type="button" data-act="aas" data-v="'+o[0]+'" aria-pressed="'+(srt===o[0])+'">'+o[1]+'</button>';}).join('')+'</div>';
+  return '<div class="card anhero"><div class="eyebrow mono">HR² HQ · Performance App</div><h2 class="sc" style="font-size:clamp(1.6rem,5vw,2.3rem);margin-top:4px">Athletes on the app</h2><p class="muted" style="margin-top:4px">Climb score, this week\'s training, Mind Gym and character for every athlete. Tap a name for the full profile. Charts by grade and class are in Analytics.</p><div style="margin-top:10px">'+seg+'</div></div><div class="aagrid">'+rows.map(card).join('')+'</div>';
+}
+
+/* ---------- Performance App: one sign-in for athletes and parents ---------- */
+var ATH_ACC='hr2-athlete-accounts-v1',ATH_SES='hr2-athlete-session-v1';
+function athAccs(){try{return JSON.parse(localStorage.getItem(ATH_ACC))||{};}catch(e){return {};}}
+function athSes(){var s=null;try{s=JSON.parse(sessionStorage.getItem(ATH_SES))||JSON.parse(localStorage.getItem(ATH_SES));}catch(e){}return s&&cliById(s.cid)?s:null;}
+function setAthSes(cid,keep){var v=JSON.stringify({cid:cid,at:Date.now()});try{sessionStorage.setItem(ATH_SES,v);if(keep)localStorage.setItem(ATH_SES,v);else localStorage.removeItem(ATH_SES);}catch(e){}}
+function endAthSes(){try{sessionStorage.removeItem(ATH_SES);localStorage.removeItem(ATH_SES);}catch(e){}}
+function perfGate(){
+  var t=state.pgTab||'athlete',m=state.athMode||'in',codes=CLIENTS.slice(0,3).map(function(c){return athleteCode(c);}).join(', '),fa=famAccount(),body;
+  if(t==='parent')body=fa?'<div class="stack" style="gap:10px;margin-top:14px"><p>Signed in as <b>'+esc(fa.name)+'</b>.</p><a class="btn btn-acc btn-big drgo" href="#family">Continue to the parent view →</a></div>':'<div class="gatefam">'+famAuth()+'</div>';
+  else if(m==='new')body='<form id="athNewForm" class="stack" style="gap:10px;margin-top:14px"><p class="muted">First time? Create a password with the athlete code from '+esc(HEAD)+'.</p><div class="field"><label for="an_code">Athlete code</label><input id="an_code" required autocomplete="username" autocapitalize="characters" placeholder="HR2-12-28"></div><div class="field"><label for="an_pw">New password</label><input id="an_pw" type="password" required minlength="8" autocomplete="new-password"><small>At least 8 characters.</small></div><button class="btn btn-acc btn-big" type="submit">Create password</button><button type="button" class="btn" data-act="athmode" data-m="in">I have a password</button></form>';
+  else body='<form id="athInForm" class="stack" style="gap:10px;margin-top:14px" autocomplete="on"><div class="field"><label for="ai_code">Athlete code</label><input id="ai_code" required autocomplete="username" autocapitalize="characters" placeholder="HR2-12-28"><small>Demo codes: '+codes+'.</small></div><div class="field"><label for="ai_pw">Password</label><input id="ai_pw" type="password" required autocomplete="current-password"></div><label class="rmi"><input type="checkbox" id="ai_keep" checked><span><b>Keep me signed in</b></span></label><button class="btn btn-acc btn-big" type="submit">Sign in</button><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" data-act="athmode" data-m="new">First time? Create a password</button><button type="button" class="btn" data-act="athdemo">Try the demo athlete</button></div></form>';
+  var tabs='<div class="drtabs" role="tablist" aria-label="Who is signing in" style="grid-template-columns:repeat(2,1fr)">'+[['athlete','Athlete'],['parent','Parent']].map(function(x){return '<button type="button" role="tab" aria-selected="'+(t===x[0])+'" data-act="pgtab" data-k="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div>';
+  return '<section class="gate"><div class="gatehero"><div class="eyebrow mono drkick">HR² · Sports Performance App</div><h1 class="sc">Train. Think.<br><span>Get recruited.</span></h1><p>Your workouts with 3D demos, Mind Gym, testing, the climb to your goal and your recruiting profile. Parents sign in to oversee their athlete.</p><ul class="gatelist"><li>Workout plans built by '+esc(HEAD)+'</li><li>Mind Gym brain training</li><li>Progress charts and The Climb</li><li>Recruiting profile colleges can see</li></ul></div><div class="drpanel">'+tabs+body+'<p class="note" style="margin-top:12px">Separate from the Camp portal. <span class="tag-demo">DEMO</span> Accounts in this preview stay on this device.</p></div></section>';
+}
+
 /* ---------- HQ Data log: one row per athlete action, same shape as a portal activity sheet ---------- */
 var LOG_TYPES=[['workout','Workout'],['test','Test'],['mind','Mind Gym'],['mission','Mission'],['character','Character']];
 function metCat(k){for(var c in PG_CATS){if(PG_CATS[c][1].indexOf(k)>=0)return PG_CATS[c][0];}return 'Body';}
@@ -3443,7 +3599,7 @@ function renderAnalyticsHQ(){
   if(a.dm==='prog'){segs=['Personal','Group','Both'].map(function(p){return {l:p==='Both'?'Personal + group':p==='Personal'?'Personal training':'Group training',v:pool.filter(function(c){return progOf(c)===p;}).length};});}
   else if(a.dm==='pos'){var cnt={};pool.forEach(function(c){cnt[c.pos]=(cnt[c.pos]||0)+1;});var ks=Object.keys(cnt).sort(function(x,y){return cnt[y]-cnt[x]||AN_POS.indexOf(x)-AN_POS.indexOf(y);});segs=ks.slice(0,3).map(function(k){return {l:POS[k]||k,v:cnt[k]};});if(ks.length>3)segs.push({l:'Other positions',v:ks.slice(3).reduce(function(x,k){return x+cnt[k];},0)});}
   else if(a.dm==='status'){segs=[{l:'Goal met',v:rows.filter(function(r){return r.wk>=r.goal;}).length},{l:'Building',v:rows.filter(function(r){return r.wk>0&&r.wk<r.goal;}).length},{l:'Quiet',v:rows.filter(function(r){return r.wk===0;}).length}];dnote='This week, against each athlete\'s plan.';}
-  else {var site=state.site,sn=state.current[site],ca=ATH().filter(function(x){return x.site===site;});segs=[{l:'Rated',v:ca.filter(function(x){return status(x,sn)==='done';}).length},{l:'Not rated yet',v:ca.filter(function(x){return status(x,sn)==='todo';}).length},{l:'Absent',v:ca.filter(function(x){return status(x,sn)==='absent';}).length}];unit='campers';dnote=(SITES[site]?SITES[site].name||site:site)+' · Session '+sn+' of 8. Camp is separate from the time frame.';}
+  else {var site=state.site,sn=state.current[site],ca=ATH().filter(function(x){return x.site===site;});segs=[{l:'Rated',v:ca.filter(function(x){return status(x,sn)==='done';}).length},{l:'Not rated yet',v:ca.filter(function(x){return status(x,sn)==='todo';}).length},{l:'Absent',v:ca.filter(function(x){return status(x,sn)==='absent';}).length}];unit='campers';dnote=(SITES[site]?SITES[site].name||site:site)+' · Session '+sn+' of '+NS(site)+'. Camp is separate from the time frame.';}
   var dCtl='<div class="anctl">'+anSeg('dm',a.dm,[['prog','Program'],['pos','Position'],['status','This week'],['camp','Camp today']],'Pie view')+'</div>';
   var pie=anCard('pie','Mix · '+(a.dm==='camp'?'camp':'athletes in view'),a.dm==='prog'?'Program mix':a.dm==='pos'?'Position mix':a.dm==='status'?'Weekly status':'Camp session status',dCtl,anDonutSvg(segs,{label:'Pie chart',unit:unit}),anTable(['Slice','Count'],segs.map(function(x){return [x.l,String(x.v)];})),a,dnote);
 
@@ -3490,13 +3646,12 @@ function anCSV(){var a=anState(),now=Date.now(),s=anStart(a.t),rows=anPool(a).ma
 
 /* ---------- Front doors: Nighthawk-style entry for every audience ---------- */
 var DOORS=[
- {k:'athlete',t:'Athlete',h:'Athlete portal',d:'Your training, your numbers, your recruiting profile. Built for phones.',b:['Today\'s workout with 3D exercise demos','Testing history and personal records','Mind Gym, missions and recruiting profile'],go:'#app',cta:'Enter athlete portal'},
- {k:'family',t:'Family',h:'Family portal',d:'For moms, dads and guardians. See progress and stay in the loop without the group-text chaos.',b:['Progress reports and weekly status','Messages from HR² coaches','Billing plan and family account'],go:'#family',cta:'Sign in as a family'},
- {k:'camp',t:'Camp',h:'Camp portal',d:'Summer flag and tackle camps, ages 8–11, at our recreation-center partners.',b:['Session-by-session skill ratings','Pods, schedule and camp timer','Updates sent home after each session'],go:'#parent',cta:'Open camp family view',more:[['#coach','Camp coaches'],['#athlete','Camper card']]},
- {k:'hq',t:'Coach HQ',h:'Head coach HQ',d:'Head coach oversight for every program: personal training, groups, camps and recruiting.',b:['Analytics: line, bar and pie charts','Organize by grade level, class and group','Plans, calendar, podcast and messages'],go:'#head',cta:'Enter HQ',more:[['#head','Analytics','data']]}
+ {k:'camp',t:'Camp',h:'Camp portal',d:'For camp families and campers. Its own login, separate from the app.',b:['Session-by-session ratings and test results','Coach shout-outs and the plan for home','8- or 12-session camps and group sessions'],go:'#camp',cta:'Open the Camp portal'},
+ {k:'app',t:'Performance App',h:'Sports Performance App',d:'Athletes train here. Parents sign in to oversee their athlete.',b:['Workout plans with 3D exercise demos','Mind Gym, The Climb and progress charts','Recruiting profile colleges can see'],go:'#app',cta:'Sign in to the app'},
+ {k:'hq',t:'Coach HQ',h:'Head coach HQ',d:'For the head coach only: every camp, every app athlete and every parent request in one place.',b:['Camps and group sessions with live ratings','App athletes, analytics and the data log','Parent voice: requests and feedback'],go:'#head',cta:'Enter HQ',more:[['#head','Analytics','data'],['#head','Parent voice','voice']]}
 ];
 function renderDoors(){
-  var k=state.door||'athlete',D=DOORS.filter(function(x){return x.k===k;})[0]||DOORS[0],now=Date.now(),w30=0;
+  var k=state.door||'camp',D=DOORS.filter(function(x){return x.k===k;})[0]||DOORS[0],now=Date.now(),w30=0;
   CLIENTS.forEach(function(c){w30+=anLogs(c,now-30*DAY,now).length;});
   var tabs=DOORS.map(function(x){return '<button type="button" role="tab" id="dt_'+x.k+'" aria-controls="dpane" aria-selected="'+(x.k===D.k)+'" data-act="door" data-k="'+x.k+'">'+x.t+'</button>';}).join('');
   var more=(D.more||[]).map(function(m){return m[2]?'<a class="drlink" href="'+m[0]+'" data-act="hsecgo" data-s="'+m[2]+'">'+m[1]+' ›</a>':'<a class="drlink" href="'+m[0]+'">'+m[1]+' ›</a>';}).join('');
@@ -3531,9 +3686,9 @@ applyTheme();
 /* ---------- HQ: the head instructor's home and business sections ---------- */
 function renderHeadHub(){
   var sec=state.hsec||'hq';
-  var secs=[['hq','HQ'],['data','Analytics'],['log','Data log'],['camp','Camps'],['pt','Personal'],['group','Groups'],['recruit','Recruiting'],['plans','Plans'],['events','Calendar'],['live','Live Growth'],['mail','Recruit Mail'],['pod','Podcast'],['links','Links & name']];
+  var secs=[['hq','HQ'],['camp','Camps'],['ath','App athletes'],['voice','Parent voice'+(function(){var n=allReqs().filter(function(r){return r.st!=='done';}).length;return n?' ('+n+')':'';})()],['data','Analytics'],['log','Data log'],['pt','Personal'],['group','Groups'],['recruit','Recruiting'],['plans','Plans'],['events','Calendar'],['live','Live Growth'],['mail','Recruit Mail'],['pod','Podcast'],['links','Links & name']];
   var nav='<nav class="hnav" aria-label="HQ sections">'+secs.map(function(s){return '<button type="button" data-act="hsec" data-s="'+s[0]+'" aria-pressed="'+(sec===s[0])+'">'+s[1]+'</button>';}).join('')+'</nav>';
-  var body=sec==='mail'?renderMailHQ():sec==='links'?'<div class="grid2"><div class="stack">'+renderPortalsCard()+'</div></div>':sec==='live'?renderGrowthHQ():sec==='events'?renderEventsHQ():sec==='pod'?renderPodHQ():sec==='data'?renderAnalyticsHQ():sec==='log'?renderLogHQ():sec==='camp'?renderHead():sec==='pt'?renderPT():sec==='group'?renderGroups():sec==='recruit'?renderRecruit():sec==='plans'?renderPlans():renderHQ();
+  var body=sec==='mail'?renderMailHQ():sec==='links'?'<div class="grid2"><div class="stack">'+renderPortalsCard()+'</div></div>':sec==='live'?renderGrowthHQ():sec==='events'?renderEventsHQ():sec==='pod'?renderPodHQ():sec==='data'?renderAnalyticsHQ():sec==='log'?renderLogHQ():sec==='camp'?campsOverview()+renderHead():sec==='ath'?renderAppAthHQ():sec==='voice'?renderVoiceHQ():sec==='pt'?renderPT():sec==='group'?renderGroups():sec==='recruit'?renderRecruit():sec==='plans'?renderPlans():renderHQ();
   return '<div class="stack">'+nav+body+'</div>';
 }
 function inboxComposer(){
@@ -3554,11 +3709,11 @@ function renderHQ(){
   act.sort(function(a,b){return b.at-a.at;});
   var v=todayVerse(), q=todayQuote();
   return '<div class="card hqhero"><div class="eyebrow">HR² HQ · '+new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+'</div><h1 style="font-size:clamp(1.6rem,5vw,2.4rem);margin-top:6px">'+greet+', '+HEAD+'.</h1><p class="muted" style="margin-top:6px">Everything you run in one place. Tap a section to go deep.</p></div>'+
-    '<div class="tiles">'+tile('camp','Camps',campKids,'Prosper & Plano · Session '+campN+' of 8',notRated?'<span class="chip warn">'+notRated+' not rated today</span>':'<span class="chip ok">All rated</span>')+
+    '<div class="tiles">'+tile('camp','Camps',campKids,campsAll().length+' programs · '+campsAll().map(function(c){return c.short||c.name;}).slice(0,3).join(' · '),notRated?'<span class="chip warn">'+notRated+' not rated today</span>':'<span class="chip ok">All rated</span>')+
     tile('pt','Personal training',pt.length,'1-on-1 clients',quiet.length?'<span class="chip warn">'+quiet.length+' quiet this week</span>':'<span class="chip ok">Everyone active</span>')+
     tile('group','Group training',TGROUPS.length,TGROUPS.map(function(g){return g.when.split(' · ')[0];}).join(' · '))+
     tile('recruit','Recruiting',avgP+'%','Average profile complete · '+seniors+' seniors')+
-    tile('plans','Workout plans',allPlans().length,EXS.length+' exercises in the library')+tile('data','Analytics',(function(){var n=0,t=Date.now();CLIENTS.forEach(function(c){n+=anLogs(c,t-30*DAY,t).length;});return n;})(),'Workouts logged · last 30 days','<span class="chip">Charts by grade & class</span>')+'</div>'+
+    tile('plans','Workout plans',allPlans().length,EXS.length+' exercises in the library')+tile('ath','App athletes',CLIENTS.length,'Climb, training, Mind Gym','')+tile('voice','Parent voice',allReqs().filter(function(r){return r.st!=='done';}).length,'Open requests from families',allReqs().filter(function(r){return r.st!=='done';}).length?'<span class="chip warn">Needs a reply</span>':'<span class="chip ok">All handled</span>')+tile('data','Analytics',(function(){var n=0,t=Date.now();CLIENTS.forEach(function(c){n+=anLogs(c,t-30*DAY,t).length;});return n;})(),'Workouts logged · last 30 days','<span class="chip">Charts by grade & class</span>')+'</div>'+
     '<div class="grid2"><div class="stack"><div class="card"><div class="card-h"><h3>Today\'s fuel</h3><span class="muted">Also on every athlete\'s Today screen</span></div>'+
       '<div class="fuel verse"><p>“'+esc(v.text)+'”</p><cite>'+esc(v.ref)+' · KJV</cite></div><div class="fuel"><p>“'+esc(q.text)+'”</p><cite>'+esc(q.who)+'<small>'+esc(q.src)+'</small></cite></div></div>'+inboxComposer()+'</div>'+
     '<div class="stack"><div class="card"><div class="card-h"><h3>Athlete activity</h3><span class="muted">From the app</span></div><div class="feed">'+(act.slice(0,14).map(function(x){return '<button type="button" class="fe" data-act="opencl" data-id="'+x.c.id+'"><span class="pd" style="--pod:var(--accent)"></span><span><b>#'+x.c.num+' '+esc(x.c.name)+'</b><span>'+esc(x.t)+'</span></span><time>'+ago(x.at)+'</time></button>';}).join('')||'<p class="muted">No activity yet.</p>')+'</div></div></div></div>';
@@ -3937,14 +4092,18 @@ var MREPS={QB:['Feel your cleats in the grass. Hear the crowd fade. You are calm
  GEN:['Close your eyes. Breathe out slowly. Feel your feet on the ground.','See yourself warming up with sharp, confident movement.','First play: you explode off the line and do your job perfectly.','A mistake happens. You breathe, say your cue word and reset right away.','Big moment in the fourth quarter. Calm mind, strong body. You make the play.','Feel the pride after the game. You prepared for this.']};
 function gReps(){var c=mgWho(),key=c.pos==='QB'?'QB':c.pos==='WR'||c.pos==='TE'?'WR':c.pos==='RB'?'RB':['CB','SS','FS','DB'].indexOf(c.pos)>=0?'DB':'GEN',S=MREPS[key],k=0,A=mgA();
   var show=function(){if(k>=S.length){mgFinish({acc:null,rt:null,stat:[[S.length+'','mental reps']]});return;}A.innerHTML=mgHud('Rep '+(k+1)+' of '+S.length,k/S.length)+'<div class="mgrep"><p>'+esc(S[k])+'</p><small class="note">Close your eyes and play it at full speed, in first person. Then tap Next.</small></div><button type="button" class="btn btn-acc mgbig" id="mgNx">'+(k===S.length-1?'Finish':'Next rep')+'</button>';mgTap(document.getElementById('mgNx'),function(){k++;show();});};show();}
-function renderApp(){
+function renderApp(){var as=athSes();
+  if(as){state.appWho=as.cid;state.amode='athlete';var ac=cliById(as.cid);return '<div class="pbar"><span><span class="eyebrow mono">Sports Performance App</span><b>#'+ac.num+' '+esc(ac.name)+'</b></span><button type="button" class="btn" data-act="athout">Sign out</button></div>'+renderApp0(true);}
+  if(store.canHead&&!state.perfGate)return '<p class="flagban" style="margin-bottom:12px"><b>Coach preview.</b> Athletes and parents see a sign-in screen first. <button type="button" class="linkbtn" data-act="perfgate" data-v="1">See it</button></p>'+renderApp0(false);
+  return (store.canHead?'<p class="flagban" style="margin-bottom:12px">Sign-in screen preview. <button type="button" class="linkbtn" data-act="perfgate" data-v="0">Back to coach preview</button></p>':'')+perfGate();}
+function renderApp0(lock){
   var c=cliById(state.appWho)||CLIENTS[0], d=appDoc(c.id), sec=state.asec||'today', mode=state.amode||'athlete';
   var who='<select id="appWho" data-pick="appWho" aria-label="Demo: choose athlete">'+CLIENTS.map(function(x){return '<option value="'+x.id+'"'+(x.id===c.id?' selected':'')+'>#'+x.num+' '+esc(x.name)+' · '+x.pos+' · '+x.cls+'</option>';}).join('')+'</select>';
   var modeSeg='<div class="seg" role="group" aria-label="Who is using the app"><button type="button" data-act="amode" data-m="athlete" aria-pressed="'+(mode==='athlete')+'">Athlete</button><button type="button" data-act="amode" data-m="parent" aria-pressed="'+(mode==='parent')+'">Parent</button></div>';
   var body=sec==='workout'?appWorkout(c,d):sec==='train'?appTrain(c,d):sec==='progress'?appProgress(c,d):sec==='recruit'?appRecruit(c,d):sec==='fuel'?appFuel(c,d):sec==='mind'?appMind(c,d):appToday(c,d,mode);
   var tabs=[['today','Today'],['train','Train'],['mind','Mind'],['progress','Progress'],['recruit','Recruit'],['fuel','Fuel']];
   var bar='<nav class="abar" aria-label="App">'+tabs.map(function(t){var on=sec===t[0]||(sec==='workout'&&t[0]==='today');return '<button type="button" data-act="asec" data-s="'+t[0]+'" aria-current="'+(on?'page':'false')+'">'+ICO[t[0]]+''+t[1]+'</button>';}).join('')+'</nav>';
-  return '<div class="app"><div class="app-top"><span class="eyebrow">Demo: switch athlete</span>'+who+modeSeg+'</div>'+
+  return '<div class="app">'+(lock?'':'<div class="app-top"><span class="eyebrow">Demo: switch athlete</span>'+who+modeSeg+'</div>')+
     (mode==='parent'?'<p class="flagban" style="margin-bottom:12px"><b>Parent view.</b> Anything you enter is marked "entered by parent" so coaches know who added it.</p>':'')+body+bar+'</div>';
 }
 /* ---------- Recruiting data: majors, school directory, coach roles ---------- */
@@ -4470,7 +4629,7 @@ setInterval(function(){
    ===================================================================== */
 var ARTIFACT_URL='https://claude.ai/artifact/5aHMCPmUUzPiHu6du4Hktj';
 var PORTALS=[['athlete-app','app','Athlete app','For athletes: training, Academy, recruiting, fuel'],['parent-app','family','Parent app','For families: sign in, their athletes only'],['trainer-app','coach','Trainer app','For HR² trainers: rating, messages, timer'],['head-app','head','Head trainer app','Only you: HQ, emails, Live Growth']];
-function syncHead(){HEAD=((sget('live/profile')||{}).head)||'Coach Thomas';}
+function syncHead(){syncCamps();HEAD=((sget('live/profile')||{}).head)||'Coach Thomas';}
 
 // ---- Positions used by the Academy and recruiting mail
 var POSX={OLB:'Outside Linebacker',MLB:'Middle Linebacker',CB:'Cornerback',SS:'Strong Safety',FS:'Free Safety',K:'Kicker',P:'Punter'};
@@ -4643,18 +4802,18 @@ function renderMailHQ(){
 }
 function renderPortalsCard(){return '<div class="card"><h3>Portal links</h3><p class="note" style="margin-top:4px">Each link opens straight into one portal with the other tabs hidden.</p><ul class="list" style="margin-top:10px">'+PORTALS.map(function(x){var u=ARTIFACT_URL+'#'+x[0];return '<li><span style="min-width:0"><b>'+x[2]+'</b><small class="note" style="display:block">'+x[3]+'</small><code>'+esc(u)+'</code></span><button type="button" class="mini" data-act="copyurl" data-u="'+esc(u)+'">Copy</button></li>';}).join('')+'</ul><p class="note" style="margin-top:8px">Today these open this private page, so people must have access to it. The launch app gives each portal its own sign-in.</p><div class="field" style="margin-top:12px"><label for="hd_name">Your name in the app</label><input id="hd_name" value="'+esc(HEAD)+'" maxlength="40"></div><div style="margin-top:8px"><button type="button" class="btn" data-act="headname">Save name</button></div></div>';}
 
-var ROLES=['head','coach','parent','athlete','app','family','portals'];
+var ROLES=['head','coach','parent','athlete','app','family','portals','camp'];
 var ALIAS={'athlete-app':'app','parent-app':'family','trainer-app':'coach','head-app':'head'};
 function role(){var h=location.hash.replace('#','');if(ALIAS[h])h=ALIAS[h];return ROLES.indexOf(h)>=0?h:(store.canHead?'head':'coach');}
 function renderMark(){$('#brandMark').innerHTML=state.logo?'<img src="'+state.logo+'" alt="HR² logo">':'<span class="mark">HR<sup>2</sup></span>';}
 function render(){
   setTimeout(function(){applyMlSearch();},0);syncHead();var r=role();document.body.classList.toggle('locked',!!ALIAS[location.hash.replace('#','')]);
-  document.querySelectorAll('.roles a').forEach(function(el){if(el.getAttribute('data-role')===r)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
+  var navR=r==='family'?'app':(r==='parent'||r==='athlete'||r==='coach')?'camp':r;document.querySelectorAll('.roles a').forEach(function(el){if(el.getAttribute('data-role')===navR)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
   renderMark();
   athCache=null;
   var hl=document.querySelector('.roles a[data-role=head]'); if(hl)hl.hidden=!store.canHead;
   document.body.classList.toggle('has-abar',r==='app');
-  rebuild($('#app'),r==='head'?(store.canHead?renderHeadHub():renderLocked()):r==='app'?renderApp():r==='family'?renderFamily():r==='coach'?renderCoach():r==='athlete'?renderAthlete():r==='portals'?renderDoors():renderParent());
+  rebuild($('#app'),r==='head'?(store.canHead?renderHeadHub():renderLocked()):r==='app'?renderApp():r==='family'?renderFamily():r==='coach'?renderCoach():r==='athlete'?renderAthlete():r==='portals'?renderDoors():r==='camp'?renderCampPortal():renderParent());
   if(r==='portals')doorsAnim();
   applyLibSearch();
   if(r==='app'){var cc=cliById(state.appWho)||CLIENTS[0],due=statsDue(cc,appDoc(cc.id)),ck='s'+cc.id+dkey(Date.now());if(due&&!chimed[ck]){chimed[ck]=1;chime('urgent');toast('Important: enter your game stats for '+due.label);}}
@@ -4682,7 +4841,7 @@ document.addEventListener('click',function(e){
   else if(act==='mode'){state.mode=el.getAttribute('data-m');save();render();}
   else if(act==='skill'){state.skill=el.getAttribute('data-tid');save();render();}
   else if(act==='tab'){state.tab=el.getAttribute('data-tab');save();render();window.scrollTo(0,0);}
-  else if(act==='sess'){var s=state.site;state.current[s]=clamp(state.current[s]+(+el.getAttribute('data-d')),1,8);save();render();}
+  else if(act==='sess'){var s=state.site;state.current[s]=clamp((state.current[s]||1)+(+el.getAttribute('data-d')),1,NS(s));save();render();}
   else if(act==='publish'){var key=state.site+'-'+state.div,n=state.current[state.site];state.published[key]=state.published[key]||[];if(state.published[key].indexOf(n)<0)state.published[key].push(n);
     var sl=sentList(key);if(sl.indexOf(n)<0)sl.push(n);sset('sent/'+key,{sessions:sl});pushFeed({t:'sent',key:key,n:n,count:siteRoster().length});save();render();toast('Session '+n+' updates sent to '+siteRoster().length+' '+DIVS[state.div]+' families');}
   else if(act==='logoclear'){state.logo='';save();render();toast('Logo removed');}
@@ -4746,6 +4905,24 @@ document.addEventListener('click',function(e){
   else if(act==='door'){state.door=el.getAttribute('data-k');save();render();var tb=document.getElementById('dt_'+state.door);if(tb)tb.focus();}
   else if(act==='hsecgo'){state.hsec=el.getAttribute('data-s');save();}
   else if(act==='theme'){var cur=document.documentElement.getAttribute('data-theme'),isL=cur?cur==='light':matchMedia('(prefers-color-scheme: light)').matches,nx=isL?'dark':'light';document.documentElement.setAttribute('data-theme',nx);try{localStorage.setItem('hr2-theme',nx);}catch(err){}render();}
+  else if(act==='cgtab'){state.cgTab=el.getAttribute('data-k');save();render();}
+  else if(act==='cgmode'){state.cgMode=el.getAttribute('data-m');save();render();}
+  else if(act==='campdemo'){var cm=el.getAttribute('data-m');if(cm==='camper'){setCampSes({camper:state.athletes[0].id},false);render();toast('Signed in as the demo camper');}else{var ca0=campAccs();hashPw('hr2camp2027','camp-salt').then(function(h){ca0['camp.demo@example.com']={name:'Demo Camp Parent',salt:'camp-salt',hash:h,kids:[state.athletes[0].id,state.athletes[6].id],pins:{},created:Date.now()};if(saveCampAccs(ca0)){setCampSes({email:'camp.demo@example.com'},false);state.campTab='progress';state.campKid=null;save();render();toast('Signed in to the demo camp family');}});}}
+  else if(act==='campout'){endCampSes();state.campKid=null;save();render();toast('Signed out');}
+  else if(act==='campkid'){state.campKid=el.getAttribute('data-id');save();render();}
+  else if(act==='camptab'){state.campTab=el.getAttribute('data-t');save();render();window.scrollTo(0,0);}
+  else if(act==='campcodes'){var cid0=el.getAttribute('data-id');state.campCodes=state.campCodes===cid0?'':cid0;save();render();}
+  else if(act==='campdel'){var dl0=((sget('live/camps')||{}).list||[]).filter(function(c){return c.id!==el.getAttribute('data-id');});sset('live/camps',{list:dl0});if(!SITES[state.site]||!campBySite(state.site))state.site='prosper';save();render();toast('Removed');}
+  else if(act==='reqtype'){state.reqType=el.getAttribute('data-k');save();render();}
+  else if(act==='vf'){state[el.getAttribute('data-k')]=el.getAttribute('data-v');save();render();}
+  else if(act==='vdone'){var vd=store.docs['app/req-'+el.getAttribute('data-id')];if(vd){var nv=Object.assign({},vd,{st:vd.st==='done'?'new':'done'});sset('app/req-'+vd.id,nv);render();toast(nv.st==='done'?'Marked handled':'Reopened');}}
+  else if(act==='vreply'){var vr=store.docs['app/req-'+el.getAttribute('data-id')],vi=document.getElementById('vr_'+el.getAttribute('data-id')),vt=vi&&vi.value.trim();if(vr&&vt){sset('app/req-'+vr.id,Object.assign({},vr,{reply:vt.slice(0,300),repliedAt:Date.now(),st:'done'}));render();toast('Reply sent');}else toast('Type a reply first');}
+  else if(act==='aas'){state.aaS=el.getAttribute('data-v');save();render();}
+  else if(act==='pgtab'){state.pgTab=el.getAttribute('data-k');save();render();}
+  else if(act==='athmode'){state.athMode=el.getAttribute('data-m');save();render();}
+  else if(act==='athdemo'){setAthSes(CLIENTS[0].id,false);state.asec='today';save();render();toast('Signed in as the demo athlete');}
+  else if(act==='athout'){endAthSes();state.perfGate=true;state.athMode='in';save();render();toast('Signed out');}
+  else if(act==='perfgate'){state.perfGate=el.getAttribute('data-v')==='1';save();render();window.scrollTo(0,0);}
   else if(act==='lg'){lgSet(el.getAttribute('data-k'),el.getAttribute('data-k')==='n'?+el.getAttribute('data-v'):el.getAttribute('data-v'));}
   else if(act==='lgcsv'){try{var lb=new Blob([lgSheet(lgRows(),',')],{type:'text/csv'}),la=document.createElement('a');la.href=URL.createObjectURL(lb);la.download='hr2-data-log.csv';document.body.appendChild(la);la.click();setTimeout(function(){URL.revokeObjectURL(la.href);la.remove();},500);toast('CSV downloaded');}catch(err){toast('Download blocked here. Try from a browser tab.');}}
   else if(act==='lgcopy'){var tx=lgSheet(lgRows(),'\t');(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(tx):Promise.reject()).then(function(){toast('Copied '+lgRows().length+' rows. Paste into cell A1 of a Google Sheet.');},function(){toast('Copy blocked here. Use Download CSV instead.');});}
@@ -4866,7 +5043,7 @@ document.addEventListener('click',function(e){
     state.records[qa.id]=state.records[qa.id]||{};
     var qex=rec(qa,qn), qr=qex?JSON.parse(JSON.stringify(qex)):freshRec(qa,qn); qr.c=qr.c||{};
     if(act==='qaway'){qr.present=!qr.present;pushFeed({t:'absent',aid:qa.id,n:qn,here:qr.present});}
-    else{var qt=el.getAttribute('data-tid');qr.r[qt]=+el.getAttribute('data-v');delete qr.c[qt];qr.coach=me();if(qr._autoWork!==false)qr.work=suggestWork(qr.r,SESS[qn-1].foc);pushFeed({t:'rate',aid:qa.id,n:qn,tid:qt,v:qr.r[qt]});}
+    else{var qt=el.getAttribute('data-tid');qr.r[qt]=+el.getAttribute('data-v');delete qr.c[qt];qr.coach=me();if(qr._autoWork!==false)qr.work=suggestWork(qr.r,SESSX(qa.site,qn).foc);pushFeed({t:'rate',aid:qa.id,n:qn,tid:qt,v:qr.r[qt]});}
     state.records[qa.id][qn]=qr; sset('ratings/'+qa.id+'_'+qn,qr); save(); render();
   }
   else if(act==='import'){
@@ -4891,7 +5068,7 @@ document.addEventListener('click',function(e){
   else if(act==='tag'){var tg=el.getAttribute('data-tag'),i=draft.tags.indexOf(tg);if(i>=0)draft.tags.splice(i,1);else draft.tags.push(tg);el.setAttribute('aria-pressed',String(i<0));}
   else if(act==='save'){
     readSheetInputs();
-    var S=SESS[draftN-1];
+    var S=SESSX(draftA.site,draftN);
     if(draft.present){var missing=S.foc.filter(function(id){return draft.r[id]==null||draft.c[id];});if(missing.length){toast('Tap a rating for '+missing.map(function(id){return T_(id).name;}).join(', '));return;}
       if(!draft.work)draft.work=suggestWork(draft.r,S.foc);}
     draft.coach=me(); var auto=!!draft._autoWork; delete draft._autoWork; if(!auto)draft._autoWork=false;
@@ -4911,6 +5088,16 @@ document.addEventListener('click',function(e){
   }
 });
 document.addEventListener('submit',function(e){
+  var fid=e.target.id;
+  if(fid==='campNewForm'){e.preventDefault();var nm=$('#cn_name').value.trim(),lc=$('#cn_loc').value.trim();if(!nm||!lc)return;var L0=((sget('live/camps')||{}).list||[]).slice(),id0='k'+Date.now().toString(36);L0.push({id:id0,name:nm.slice(0,50),loc:lc.slice(0,60),short:lc.slice(0,24),n:+$('#cn_n').value===12?12:8,kind:$('#cn_kind').value,ages:$('#cn_ages').value.trim().slice(0,20)});sset('live/camps',{list:L0});syncCamps();state.site=id0;save();render();toast(nm+' added');return;}
+  if(fid==='campInForm'){e.preventDefault();var em=$('#ci_email').value.trim().toLowerCase(),ac=campAccs()[em];if(!ac){toast('Email or password is incorrect.');return;}hashPw($('#ci_pw').value,ac.salt).then(function(h){if(h!==ac.hash){toast('Email or password is incorrect.');return;}setCampSes({email:em},$('#ci_keep').checked);state.campKid=null;state.campTab='progress';save();render();});return;}
+  if(fid==='campUpForm'){e.preventDefault();var em2=$('#cu_email').value.trim().toLowerCase(),pw2=$('#cu_pw').value,kid=camperByCode($('#cu_code').value),as2=campAccs();if(pw2.length<8){toast('Use at least 8 characters for your password.');return;}if(as2[em2]){toast('That email already has a camp account. Sign in instead.');return;}if(!kid){toast('That camp code was not found. Check with '+HEAD+'.');return;}var salt=Math.random().toString(36).slice(2);hashPw(pw2,salt).then(function(h){as2[em2]={name:$('#cu_name').value.trim().slice(0,60),salt:salt,hash:h,kids:[kid.id],pins:{},created:Date.now()};if(saveCampAccs(as2)){setCampSes({email:em2},$('#cu_keep').checked);state.campTab='progress';save();render();toast('Welcome to the Camp portal');}});return;}
+  if(fid==='campKidForm'){e.preventDefault();var k3=camperByCode($('#ck_code').value),pin=$('#ck_pin').value,A3=campAccs(),hit=null;if(!k3){toast('That camp code was not found.');return;}var cands=Object.keys(A3).filter(function(m){return A3[m].pins&&A3[m].pins[k3.id];});if(!cands.length){toast('Ask your parent to set your PIN in the Camp portal first.');return;}Promise.all(cands.map(function(m){var P=A3[m].pins[k3.id];return hashPw(pin,P.salt).then(function(h){if(h===P.hash)hit=m;});})).then(function(){if(!hit){toast('That PIN is not right.');return;}setCampSes({camper:k3.id},false);render();toast('Let\'s go, '+first(k3.name)+'!');});return;}
+  if(fid==='campAddForm'){e.preventDefault();var s4=campSes(),A4=campAccs(),k4=camperByCode($('#ca_code').value);if(!s4||!A4[s4.email])return;if(!k4){toast('That camp code was not found.');return;}if(A4[s4.email].kids.indexOf(k4.id)>=0){toast(k4.name+' is already on your account.');return;}A4[s4.email].kids.push(k4.id);saveCampAccs(A4);state.campKid=k4.id;save();render();toast(k4.name+' added');return;}
+  if(fid==='campPinForm'){e.preventDefault();var s5=campSes(),A5=campAccs(),pn=$('#cp_pin').value,kd=$('#cp_kid').value;if(!/^[0-9]{4}$/.test(pn)){toast('Use 4 digits.');return;}var sl=Math.random().toString(36).slice(2);hashPw(pn,sl).then(function(h){A5[s5.email].pins=A5[s5.email].pins||{};A5[s5.email].pins[kd]={salt:sl,hash:h};saveCampAccs(A5);render();toast('PIN saved. Camp code: '+campCode(findAth(kd)));});return;}
+  if(fid==='reqForm'){e.preventDefault();var tx=$('#rq_text').value.trim();if(!tx){toast('Write a message first.');return;}var rid=mid('r'),kidId=e.target.getAttribute('data-kid'),src=e.target.getAttribute('data-src');sset('app/req-'+rid,{id:rid,src:src,kid:kidId,from:src==='app'&&state.amode!=='parent'&&!famAccount()?'athlete':'parent',type:state.reqType||'Request',text:tx.slice(0,600),at:Date.now(),st:'new'});var mine=myReqIds();mine.push(rid);try{localStorage.setItem('hr2-my-reqs',JSON.stringify(mine.slice(-50)));}catch(_){}render();toast('Sent to '+HEAD);return;}
+  if(fid==='athInForm'){e.preventDefault();var kc=clientByCode($('#ai_code').value),AA=athAccs();if(!kc||!AA[kc.id]){toast(kc?'No password yet for that code. Tap "First time? Create a password".':'That athlete code was not found.');return;}hashPw($('#ai_pw').value,AA[kc.id].salt).then(function(h){if(h!==AA[kc.id].hash){toast('Code or password is incorrect.');return;}setAthSes(kc.id,$('#ai_keep').checked);state.asec='today';save();render();toast('Welcome back, '+first(kc.name));});return;}
+  if(fid==='athNewForm'){e.preventDefault();var kn=clientByCode($('#an_code').value),AN=athAccs(),pw6=$('#an_pw').value;if(!kn){toast('That athlete code was not found.');return;}if(AN[kn.id]){toast('That code already has a password. Sign in instead.');return;}if(pw6.length<8){toast('Use at least 8 characters.');return;}var sl6=Math.random().toString(36).slice(2);hashPw(pw6,sl6).then(function(h){AN[kn.id]={salt:sl6,hash:h,created:Date.now()};try{localStorage.setItem(ATH_ACC,JSON.stringify(AN));}catch(_){}setAthSes(kn.id,true);state.asec='today';save();render();toast('Password created. Welcome, '+first(kn.name));});return;}
   if(e.target.id==='ctForm'){e.preventDefault();var cv=function(id){return ($('#'+id).value||'').trim();},cu=cv('ct_u');if(cu&&!/^https:\/\//.test(cu)){toast('The source link must start with https://');return;}var nb=contactsBook().concat([{id:mid('ct'),school:cv('ct_s'),name:cv('ct_n'),title:cv('ct_t'),role:$('#ct_r').value,email:cv('ct_e'),source:cu,verified:new Date().toISOString().slice(0,7)}]);sset('hq/contacts',{items:nb.slice(-500)});clean('ct_');toast('Contact saved');return;}
   if(e.target.id==='famInForm'){e.preventDefault();var em=$('#fi_email').value.trim().toLowerCase(),pw=$('#fi_pw').value,keep=$('#fi_keep').checked,ac=accounts()[em];if(!ac){toast('Email or password is incorrect.');return;}hashPw(pw,ac.salt).then(function(h){if(h!==ac.hash){toast('Email or password is incorrect.');return;}setSession(em,keep);state.famKid=ac.kids[0]||null;state.famTab='home';save();render();toast('Welcome back, '+first(ac.name));});return;}
   if(e.target.id==='famUpForm'){e.preventDefault();var nm=$('#fu_name').value.trim(),em2=$('#fu_email').value.trim().toLowerCase(),pw2=$('#fu_pw').value,pl2=+$('#fu_plan').value,kc2=clientByCode($('#fu_code').value),as3=accounts();

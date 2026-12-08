@@ -222,3 +222,24 @@ Theme borrowed from the coach's film-room science portals (layout and feel only;
 - **Copy for Sheets** (tab-separated, paste into A1) and **Download CSV**.
 - Built from the shape of the coach's science-portal log export only; no rows or student information from it were used.
 - Test: `scratchpad/lg.cjs`.
+
+## Round 19: Three separate portals
+
+The top menu is now **Portals · Camp · Performance App · HQ**. Old links (`#coach`, `#parent`, `#athlete`, `#family`) still work.
+
+1. **Camp portal (`#camp`)**: its own accounts, separate from the app.
+   - Parents create an account with a camper code (`CAMP-<number>-<id>`, listed per camp in HQ), add more campers, and set a 4-digit camper PIN.
+   - Campers sign in with their camp code + PIN and see only their own card.
+   - Parent tabs: Progress (the full camp report), Sessions (every one of the camp's 8 or 12 sessions with status and shout-outs), Camper view, Message coach, Account.
+   - The camps set up in HQ are listed on the sign-in screen.
+2. **Sports Performance App (`#app`)**: one sign-in for both.
+   - Athletes use their athlete code and create a password the first time.
+   - Parents use the family account and continue to the parent view (`#family`).
+   - The head coach sees a "Coach preview" with the demo switcher, plus a button to view the sign-in screen.
+3. **Head coach HQ (`#head`)**
+   - **Camps**: every camp and group session with session progress, rating status, average overall, portal codes, and an "Add a camp or group session" form (8 or 12 sessions; type camp or QB/WR/RB/DB/LB/line group; ages).
+   - **App athletes**: climb score and monthly change, workouts vs plan, Mind rating, character, open parent requests. Sort by climb, needs attention or grade.
+   - **Parent voice**: requests and feedback from both portals (Request / Question / Feedback / Concern), reply (families see it in their portal), mark handled; plus this week's family check-ins.
+- 12-session programs use their own session plan (`SESS12`); every 8-session assumption in the camp engine now reads the camp's session count.
+- Limits (prototype): camp, athlete and family accounts are stored on the device that created them. Parent requests use the existing shared `app` collection, so anyone with access to the page could read them. Before real families use it, move accounts to a real sign-in and give requests owner-only read rules.
+- Test: `scratchpad/portals3.cjs`.
