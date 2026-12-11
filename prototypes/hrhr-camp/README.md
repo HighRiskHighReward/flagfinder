@@ -288,3 +288,16 @@ The top menu is now **Portals · Camp · Performance App · HQ**. Old links (`#c
 - Storage: `app/post-`, `cm-`, `ch-`, `pm-`, `rp-`, `fr-`, `dm-`, `fb-` and `fbst-` docs in the existing shared `app` collection. No capability change was needed.
 - Prototype limits (GAP): anyone with the page link can read the shared store, so messages are not truly private. Moderation docs are not owner-locked. Tone detection is a keyword list, not AI. The launch version needs real accounts, server-side access rules and a moderation backend.
 - Test: `scratchpad/team.cjs` covers the feed order, encourage, comments, contact block, held photo, messages, friends, unread badge, feedback with auto tone, HQ filters, reply, approve and pin, the guide, and forest green in both themes.
+
+## Round 23: Living background behind every portal + matching section accents
+
+- **One animated background layer** (`#hrbg`) sits fixed behind Portals, Camp, Performance App, HQ and the Family portal. It uses the same look as the Home hero: a perspective field grid that slowly drifts, a gold constellation of network nodes that twinkle, a scan light sweeping down, rising gold particles and soft gold, blue and forest glows. Dark mode is deep forest black. Light mode is cream with faint green lines. Content sits above it (`z-index:1`). The header and demo bar are slightly see-through and blurred, so the motion shows behind them.
+- **Section accents** are the same design language at low strength. They rotate in a 4-card pattern, so neighboring sections differ:
+  1. Field-grid corner (top right) with a gold-to-green underline.
+  2. Node network (bottom right) with a green top line and a green outline.
+  3. Field-grid corner (bottom left) with an underline on the right.
+  4. Node network (top left) with a gold edge line and a gold outline.
+
+  They apply to every `.card` and HQ `.tile` in every tab. Cards nested inside cards stay plain. Section tab bars get a green-to-gold underline. Special cards (heroes, feedback items, pinned posts) keep their own styling, because the accent rules have zero specificity.
+- Performance and accessibility: only transform and opacity animate. `prefers-reduced-motion` stops all background motion and hides the particles. The art is under 40% opacity, so text contrast is unchanged. The art is inline SVG data (no downloads).
+- Test: `bg.cjs` (scratchpad) covers all 5 portals in dark and light at 390px, the layer order, that the background animates, that the accents render, that guides and sheets still sit on top, and reduced motion. The earlier test scripts lived in the previous session's scratchpad and were not carried over.
