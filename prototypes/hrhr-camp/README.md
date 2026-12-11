@@ -301,3 +301,16 @@ The top menu is now **Portals · Camp · Performance App · HQ**. Old links (`#c
   They apply to every `.card` and HQ `.tile` in every tab. Cards nested inside cards stay plain. Section tab bars get a green-to-gold underline. Special cards (heroes, feedback items, pinned posts) keep their own styling, because the accent rules have zero specificity.
 - Performance and accessibility: only transform and opacity animate. `prefers-reduced-motion` stops all background motion and hides the particles. The art is under 40% opacity, so text contrast is unchanged. The art is inline SVG data (no downloads).
 - Test: `bg.cjs` (scratchpad) covers all 5 portals in dark and light at 390px, the layer order, that the background animates, that the accents render, that guides and sheets still sit on top, and reduced motion. The earlier test scripts lived in the previous session's scratchpad and were not carried over.
+
+## Round 24: Bold labels everywhere + guides corrected
+
+- **Bold "Label:" text across all portals.** One small routine (`lblNode` / `lblScan`) bolds any label that starts a sentence and ends in a colon: "**Train:** workouts", "**Gold GO:** tap fast", "**Targeting:** …", "**For families:** …". It covers guides, game instructions, drills, rules and portal descriptions, including content added later, because a MutationObserver scans only newly added nodes and never re-scans the whole page.
+  - People's own words are never changed: posts, comments, messages, feedback notes, form fields and dropdown options.
+  - Labels are up to 4 words starting with a capital letter, so times like 10:30 are never touched.
+- **Every guide rewritten** in the same "**Tab:** what it does" format, matching the current tab names:
+  - **Home guide:** now includes **Home** and **Team** in the main-tabs step.
+  - **Train guide:** adds **My equipment**.
+  - **Fuel guide:** adds **HR² words**, **Listen** and **Saved**.
+  - **Team guide:** explains **Families** and **Feedback** (parents only).
+  - **HQ guide:** now lists **Community** and **Feedback**.
+- Test: `lbl.cjs` (scratchpad) covers the main-tabs step (all 7 bold), game instructions, posts left as written, the HQ guide, and no JS errors.
